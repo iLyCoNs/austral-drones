@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Cotización Comercial Formal - Remanso Natural | AustralDrone SpA</title>
+  <title>Cotización S/N COT-AD-2026-RN004 | AustralDrone SpA</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap');
 
     @page {
       size: A4 portrait;
@@ -18,11 +18,11 @@
     }
 
     body {
-      font-family: 'Montserrat', sans-serif;
-      color: #1E293B;
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      color: #1F2937;
       background: #FFFFFF;
-      font-size: 8.3pt;
-      line-height: 1.4;
+      font-size: 8.6pt;
+      line-height: 1.42;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -30,532 +30,410 @@
       width: 210mm;
       height: 297mm;
       max-height: 297mm;
-      box-sizing: border-box;
-      page-break-after: always;
-      break-after: page;
       position: relative;
       overflow: hidden;
       background: #FFFFFF;
       margin: 0 auto;
-      padding: 13mm 17mm 13mm 17mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .page:last-child {
-      page-break-after: auto;
-      break-after: auto;
+    /* FRANJA SUPERIOR CURVA ESTILO ERP CORPORATIVO */
+    .erp-header-bg {
+      position: relative;
+      background: #F6F2EA;
+      padding: 9mm 17mm 7mm 17mm;
+      border-bottom-right-radius: 90px 24px;
     }
 
-    .top-gradient-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5.5px;
-      background: linear-gradient(90deg, #0F172A 0%, #DCCBAE 50%, #059669 100%);
-    }
-
-    .bottom-gradient-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 5.5px;
-      background: linear-gradient(90deg, #059669 0%, #DCCBAE 50%, #0F172A 100%);
-    }
-
-    .header-bar {
+    .erp-header-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 9px;
-      border-bottom: 1.5px solid #E2E8F0;
+      align-items: flex-start;
     }
 
-    .logo-img {
+    .erp-logo {
       height: 40px;
       width: auto;
       object-fit: contain;
     }
 
-    .folio-pill {
-      display: inline-block;
-      background: #0F172A;
-      color: #DCCBAE;
-      font-family: 'Orbitron', sans-serif;
+    .erp-emitter-info {
+      text-align: right;
       font-size: 7.5pt;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      padding: 4px 10px;
-      border-radius: 5px;
-      margin-bottom: 3px;
+      color: #374151;
+      line-height: 1.4;
     }
 
-    .page-footer {
-      border-top: 1.5px solid #E2E8F0;
-      padding-top: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 7pt;
-      color: #64748B;
-    }
-
-    .font-orbitron { font-family: 'Orbitron', sans-serif; }
-    .text-emerald { color: #059669; }
-
-    .badge-tag {
-      display: inline-block;
-      background: rgba(5, 150, 105, 0.08);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      color: #047857;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.8pt;
+    .erp-emitter-name {
+      font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      letter-spacing: 1.4px;
-      padding: 3px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      margin-bottom: 7px;
-    }
-
-    .title-main {
-      font-size: 16.5pt;
-      font-weight: 900;
-      color: #0F172A;
-      line-height: 1.18;
-      margin-bottom: 5px;
-    }
-
-    .subtitle-main {
       font-size: 8.5pt;
-      color: #475569;
-      line-height: 1.45;
-      margin-bottom: 11px;
+      color: #111827;
+      letter-spacing: 0.3px;
     }
 
-    .project-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.4pt;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: #64748B;
+    /* CONTENEDOR PRINCIPAL */
+    .erp-body {
+      padding: 4.5mm 17mm 2mm 17mm;
+      flex-grow: 1;
+    }
+
+    .erp-quote-title {
+      text-align: right;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15.5pt;
+      font-weight: 600;
+      color: #9A7B4F;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.2px;
+    }
+
+    .erp-client-block {
+      font-size: 8.2pt;
+      color: #1F2937;
+      line-height: 1.4;
+      margin-bottom: 3.5mm;
+    }
+
+    .erp-client-name {
       font-weight: 700;
-      margin-bottom: 2px;
+      font-size: 9pt;
+      color: #111827;
     }
 
-    .project-info-card {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-left: 4.5px solid #DCCBAE;
-      border-radius: 7px;
-      padding: 9px 14px;
-      margin-bottom: 12px;
-    }
-
-    .project-grid {
+    /* FILA METADATOS HORIZONTALES */
+    .erp-meta-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1.1fr 1fr 1.2fr 1.1fr;
       gap: 10px;
+      margin-bottom: 4mm;
     }
 
-    .project-val {
-      font-size: 8.2pt;
-      font-weight: 800;
-      color: #0F172A;
+    .erp-meta-label {
+      font-weight: 700;
+      font-size: 7.8pt;
+      color: #111827;
+      margin-bottom: 1.5px;
     }
 
-    .module-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 10px 13px;
-      margin-bottom: 8px;
+    .erp-meta-val {
+      font-size: 7.8pt;
+      color: #374151;
     }
 
-    .module-card.highlight {
-      border-left: 4px solid #059669;
-      background: #F8FAFC;
+    /* TABLA ULTRA LIMPIA ESTILO ERP */
+    .erp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2.5mm;
     }
 
-    .module-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      border-bottom: 1px solid #F1F5F9;
-      padding-bottom: 4px;
+    .erp-table thead th {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #9A7B4F;
+      text-align: left;
+      padding: 5px 5px 6px 5px;
+      border-bottom: 1.5px solid #9A7B4F;
+      vertical-align: bottom;
     }
 
-    .module-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 8.2pt;
-      font-weight: 800;
-      color: #0F172A;
-    }
-
-    .module-price {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 8.5pt;
-      font-weight: 800;
-      color: #059669;
+    .erp-table thead th.num,
+    .erp-table tbody td.num {
+      text-align: right;
       white-space: nowrap;
     }
 
-    .module-desc {
-      font-size: 7.6pt;
-      color: #334155;
-      line-height: 1.42;
+    .erp-table tbody td {
+      padding: 5px 5px;
+      font-size: 7.5pt;
+      color: #1F2937;
+      vertical-align: top;
+      border-bottom: 1px solid #E5E7EB;
+      line-height: 1.32;
     }
 
-    .inv-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 11px;
+    .erp-table tbody tr:last-child td {
+      border-bottom: 1.5px solid #9A7B4F;
     }
 
-    .inv-table th {
-      background: #0F172A;
-      color: #FFFFFF;
-      font-family: 'Orbitron', sans-serif;
+    .item-code {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .item-sub {
+      color: #4B5563;
+      display: block;
+      margin-top: 1px;
       font-size: 7pt;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 8px 11px;
-      text-align: left;
     }
 
-    .inv-table td {
-      padding: 7px 11px;
-      border-bottom: 1px solid #E2E8F0;
-      font-size: 7.8pt;
-      color: #1E293B;
+    /* BLOQUE TOTALES DERECHA */
+    .erp-totals-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 3.5mm;
     }
 
-    .inv-table tr:nth-child(even) {
-      background: #F8FAFC;
+    .erp-totals-table {
+      width: 36%;
+      border-collapse: collapse;
     }
 
-    .inv-table tr.discount-row {
-      background: #FEF3C7;
-      color: #92400E;
+    .erp-totals-table td {
+      padding: 3.5px 5px;
+      font-size: 8.1pt;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .erp-totals-table tr.row-total td {
+      border-top: 1.2px solid #9A7B4F;
+      border-bottom: 1.2px solid #9A7B4F;
+      font-weight: 700;
+      font-size: 9pt;
+      color: #111827;
+      padding: 5px 5px;
+    }
+
+    .erp-totals-label {
+      color: #111827;
       font-weight: 600;
     }
 
-    .inv-table tr.subtotal-row {
-      background: #F1F5F9;
+    .erp-totals-val {
+      text-align: right;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    /* CONDICIONES DISCRETAS AL PIE */
+    .erp-terms-section {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 2.5mm;
+      font-size: 6.9pt;
+      color: #4B5563;
+      line-height: 1.34;
+    }
+
+    .erp-terms-title {
+      font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-    }
-
-    .inv-table tr.total-row {
-      background: #ECFDF5;
-      color: #064E3B;
-      font-weight: 900;
-      font-size: 9pt;
-    }
-
-    .legal-box {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-left: 3.5px solid #0F172A;
-      border-radius: 6px;
-      padding: 6.5px 11px;
       font-size: 7.2pt;
-      color: #334155;
+      color: #9A7B4F;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 2.5px;
+    }
+
+    .erp-terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      margin-bottom: 2.5mm;
+    }
+
+    .erp-accept-bar {
+      background: #FAF8F5;
+      border: 1px solid #E5DEC9;
+      border-radius: 4px;
+      padding: 4.5px 9px;
+      font-size: 6.9pt;
+      color: #374151;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* PIE DE PÁGINA MINIMALISTA */
+    .erp-footer {
+      margin: 0 17mm 7.5mm 17mm;
+      padding-top: 5px;
+      border-top: 1.2px solid #9A7B4F;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 7.3pt;
+      color: #374151;
       line-height: 1.38;
-      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       PÁGINA 1: PORTADA EJECUTIVA Y DETALLE DE SERVICIOS
-       ============================================================ -->
   <div class="page">
-    <div class="top-gradient-bar"></div>
 
+    <!-- CABECERA SUPERIOR CURVA -->
     <div>
-      <div class="header-bar">
-        <div>
-          <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Logo AustralDrone SpA" class="logo-img">
-        </div>
-        <div style="text-align: right;">
-          <div class="folio-pill">COT-AD-2026-RN004</div>
-          <div style="font-size: 7.5pt; color: #64748B; font-weight: 600;">Fecha de Emisión: 30 de Noviembre de 2026</div>
+      <div class="erp-header-bg">
+        <div class="erp-header-row">
+          <div>
+            <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="AustralDrone SpA" class="erp-logo">
+          </div>
+          <div class="erp-emitter-info">
+            <div class="erp-emitter-name">AUSTRALDRONE SPA &bull; RUT: 78.450.273-2</div>
+            <div>Giro: Servicios de publicidad audiovisual con drones (Cód. 731001)</div>
+            <div>Puerto Melinka 1186, Altos de Mirasol, Puerto Montt, Los Lagos</div>
+          </div>
         </div>
       </div>
 
-      <div style="margin-top: 12px;">
-        <span class="badge-tag">PRESUPUESTO COMERCIAL FORMAL</span>
-        <h1 class="title-main">ECOSISTEMA DIGITAL INMOBILIARIO "REMANSO NATURAL"<br><span class="text-emerald">PORTAFOLIO DE 4 PROPIEDADES &bull; CHILOÉ Y VILLARRICA</span></h1>
-        <p class="subtitle-main">
-          Propuesta integral de desarrollo web multipágina, posicionamiento en Google y asistentes de Inteligencia Artificial, creación de redes sociales y producción aérea en 4K para comercialización directa de propiedades sin intermediación de corredoras.
-        </p>
+      <!-- CUERPO DE COTIZACIÓN -->
+      <div class="erp-body">
+        <div class="erp-quote-title">Número de cotización COT-AD-2026-RN004</div>
 
-        <!-- DATOS TRIBUTARIOS EMISOR Y RECEPTOR -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 7px; padding: 8px 12px;">
-            <div class="project-label" style="color: #0F172A;">Emisor / Prestador de Servicios</div>
-            <div style="font-size: 8pt; font-weight: 800; color: #0F172A;">AUSTRALDRONE SPA &bull; RUT: 78.450.273-2</div>
-            <div style="font-size: 7.1pt; color: #475569; margin-top: 2px;">Giro: Servicios de publicidad audiovisual y contenido promocional con drones (Cód. 731001 &bull; Afecto a IVA)</div>
-            <div style="font-size: 7.1pt; color: #475569; margin-top: 1px;">Domicilio: Puerto Melinka 1186, Altos de Mirasol, Puerto Montt</div>
-            <div style="font-size: 7.1pt; color: #059669; font-weight: 700; margin-top: 2px;">+56 9 8749 1964 &bull; australdrone.cl@gmail.com &bull; www.australdrone.cl</div>
+        <!-- DATOS DEL CLIENTE -->
+        <div class="erp-client-block">
+          <div class="erp-client-name">Barraza Leemhuis Cristian Rudy</div>
+          <div>Isla Lemuy, Puqueldón</div>
+          <div>Chiloé, Región de Los Lagos</div>
+          <div>Chile</div>
+          <div>RUT: 8.340.587-2</div>
+        </div>
+
+        <!-- METADATOS DE LA COTIZACIÓN -->
+        <div class="erp-meta-grid">
+          <div>
+            <div class="erp-meta-label">Fecha de cotización</div>
+            <div class="erp-meta-val">30/11/2026</div>
           </div>
-
-          <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 7px; padding: 8px 12px;">
-            <div class="project-label" style="color: #059669;">Receptor / Cliente Propietario</div>
-            <div style="font-size: 7.2pt; color: #334155; line-height: 1.55;">
-              <strong>Cliente:</strong> Barraza Leemhuis Cristian Rudy<br>
-              <strong>RUT:</strong> 8.340.587-2 &nbsp;&bull;&nbsp; <strong>Proyecto:</strong> Remanso Natural<br>
-              <strong>Sector / Comuna:</strong> Isla Lemuy (Puqueldón), Chiloé<br>
-              <strong>Contacto:</strong> ______________________________________________
-            </div>
+          <div>
+            <div class="erp-meta-label">Vencimiento</div>
+            <div class="erp-meta-val">15/12/2026</div>
+          </div>
+          <div>
+            <div class="erp-meta-label">Proyecto</div>
+            <div class="erp-meta-val">Remanso Natural (4 Propiedades)</div>
+          </div>
+          <div>
+            <div class="erp-meta-label">Canal de Contacto</div>
+            <div class="erp-meta-val">Equipo Comercial AustralDrone</div>
           </div>
         </div>
 
-        <!-- RESUMEN DEL PROYECTO -->
-        <div class="project-info-card">
-          <div class="project-grid">
-            <div>
-              <div class="project-label">Propiedades Incluidas</div>
-              <div class="project-val">4 Activos (5 Páginas Web)</div>
-            </div>
-            <div>
-              <div class="project-label">Alojamiento Cloud</div>
-              <div class="project-val">Sin Arriendo Mensual</div>
-            </div>
-            <div>
-              <div class="project-label">Cobertura</div>
-              <div class="project-val">Lemuy, Taucolón y Villarrica</div>
-            </div>
-            <div>
-              <div class="project-label">Modalidad Tributaria</div>
-              <div class="project-val text-emerald">Valores Netos (+ 19% IVA)</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- DETALLE RESUMIDO DE MÓDULOS -->
-        <h3 class="font-orbitron" style="font-size: 8.8pt; font-weight: 800; color: #0F172A; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.7px;">
-          Detalle de Servicios Contemplados en el Proyecto
-        </h3>
-
-        <!-- MÓDULO 1 -->
-        <div class="module-card highlight">
-          <div class="module-head">
-            <span class="module-title">1. Diseño Web Multipágina (5 Sitios en 1) + Infraestructura Cloud</span>
-            <span class="module-price">$300.000 Neto</span>
-          </div>
-          <div class="module-desc">
-            <strong>Identidad y Portal Maestro:</strong> Creación de marca "Remanso Natural", emblema vectorial propio, video panorámico de fondo, filtros por categoría, comparador interactivo de propiedades, guía de Isla Lemuy, preguntas frecuentes y contacto WhatsApp.<br>
-            <strong>4 Fichas Independientes de Alta Conversión:</strong> Páginas exclusivas para Parcela 5.200 m² (cabaña y vertiente mayor), Parcela 5 Hectáreas (casa, bodegas y agua potable rural), Fundo Costero 15,93 Ha en Isla Taucolón (410 metros de playa) y Departamento en Villarrica (orillas río Toltén). Incluye 24 tarjetas interactivas 3D, montaje de <strong>54 fotografías con zoom panorámico</strong>, <strong>16 videos en reproductores duales</strong> (horizontal y vertical móvil), <strong>4 estaciones climáticas en vivo</strong> por coordenadas reales y mapas satelitales con navegación directa en Waze y Google Maps. Alojamiento en la nube sin pagos mensuales de servidor ni límites de tráfico.
-          </div>
-        </div>
-
-        <!-- MÓDULO 2 -->
-        <div class="module-card">
-          <div class="module-head">
-            <span class="module-title">2. Optimización SEO y Posicionamiento para Google e Inteligencia Artificial</span>
-            <span class="module-price">$50.000 Neto</span>
-          </div>
-          <div class="module-desc">
-            Estructuración técnica para encabezar búsquedas territoriales de Isla Lemuy, Chiloé y compraventa directa en buscadores y asistentes de Inteligencia Artificial (ChatGPT, Perplexity, Gemini y Claude). Incorpora índice técnico dedicado para IA, actualización integral del mapa de navegación del sitio (incorporando las 4 propiedades y sus fotografías reales), unificación de datos inmobiliarios estructurados con precios vigentes, alta oficial en Google Search Console y Bing Webmaster, y activación definitiva del número telefónico del propietario en botones y formularios.
-          </div>
-        </div>
-
-        <!-- MÓDULO 3 -->
-        <div class="module-card">
-          <div class="module-head">
-            <span class="module-title">3. Creación, Configuración e Integración de Redes Sociales</span>
-            <span class="module-price">$80.000 Neto</span>
-          </div>
-          <div class="module-desc">
-            Apertura desde cero de ecosistema social bajo identidad "Remanso Natural": perfil profesional en <strong>Instagram</strong>, página comercial en <strong>Facebook</strong> (habilitada para difusión inmobiliaria) y <strong>Canal de YouTube</strong> para recorridos en alta definición sin compresión. Incluye diseño de perfil, portadas, biografías optimizadas con palabras clave, historias destacadas por propiedad, carga inicial de lanzamiento e integración directa dentro de las 5 páginas web. <em>(Pago único de montaje; no contempla administración mensual ni pauta pagada).</em>
-          </div>
-        </div>
-
-        <!-- MÓDULO 4 -->
-        <div class="module-card">
-          <div class="module-head">
-            <span class="module-title">4. Producción Audiovisual Aérea Dron 4K — Parcela 5.200 m² ("Casa")</span>
-            <span class="module-price">$59.990 Neto</span>
-          </div>
-          <div class="module-desc">
-            Servicio de grabación aérea profesional en resolución 4K correspondiente a tarifa base hasta 5.000 m². Incluye edición cinematográfica optimizada con música licenciada y rótulos de atributos clave (superficie, cabaña renovada, vertiente mayor, rol propio y acceso asfaltado), más carga e integración directa dentro de su ficha web y redes sociales.
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="page-footer">
-      <div><strong>AUSTRALDRONE SPA</strong> &bull; RUT 78.450.273-2 &bull; Puerto Montt</div>
-      <div>Página 1 de 2</div>
-      <div>www.australdrone.cl</div>
-    </div>
-    <div class="bottom-gradient-bar"></div>
-  </div>
-
-  <!-- ============================================================
-       PÁGINA 2: CUADRO DE INVERSIÓN, CONDICIONES LEGALES Y APROBACIÓN
-       ============================================================ -->
-  <div class="page">
-    <div class="top-gradient-bar"></div>
-
-    <div>
-      <div class="header-bar">
-        <div>
-          <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Logo AustralDrone SpA" class="logo-img">
-        </div>
-        <div style="text-align: right;">
-          <div class="folio-pill">COT-AD-2026-RN004</div>
-          <div style="font-size: 7.5pt; color: #64748B; font-weight: 600;">Resumen Económico & Términos Formales</div>
-        </div>
-      </div>
-
-      <div style="margin-top: 12px;">
-        <span class="badge-tag">INVERSIÓN ECONÓMICA FORMAL</span>
-        <h2 class="title-main" style="font-size: 15.5pt; margin-bottom: 4px;">RESUMEN DE PRESUPUESTO (VALORES NETOS + IVA)</h2>
-        <p class="subtitle-main" style="margin-bottom: 10px;">
-          Presupuesto expresado en Pesos Chilenos (CLP) bajo modalidad comercial formal con emisión de Factura Electrónica Afecta (+ 19% IVA).
-        </p>
-
-        <!-- TABLA DE INVERSIÓN -->
-        <table class="inv-table">
+        <!-- TABLA PRINCIPAL ESTILO ERP -->
+        <table class="erp-table">
           <thead>
             <tr>
-              <th style="width: 8%;">N°</th>
-              <th style="width: 58%;">Descripción del Servicio</th>
-              <th style="width: 16%;">Modalidad</th>
-              <th style="width: 18%; text-align: right;">Valor Neto</th>
+              <th style="width: 50%;">Descripción</th>
+              <th class="num" style="width: 11%;">Cantidad</th>
+              <th class="num" style="width: 11%;">Precio unitario</th>
+              <th class="num" style="width: 8%;">% de desc.</th>
+              <th class="num" style="width: 10%;">Impuestos</th>
+              <th class="num" style="width: 10%;">Importe</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="font-weight: 700;">01</td>
-              <td><strong>Diseño Web Multipágina (Portal + 4 Fichas)</strong> e Infraestructura Cloud sin arriendo</td>
-              <td>Pago único</td>
-              <td style="text-align: right; font-weight: 700; white-space: nowrap;">$300.000</td>
+              <td>
+                <span class="item-code">[WEB-MULTI] Ecosistema Web "Remanso Natural" + Dominio 1 Año</span>
+                <span class="item-sub">Portal Maestro + 4 Sitios Web independientes (Lemuy 5.200 m², 5 ha, Taucolón 15,93 ha y Depto. Villarrica), marca y emblema propio, comparador, 54 fotos con zoom, 16 videos 4K, 4 estaciones de clima en vivo, mapas Waze/GPS y alojamiento Cloud sin arriendo.</span>
+              </td>
+              <td class="num">4,00 Sitio</td>
+              <td class="num">160.000</td>
+              <td class="num">53,13</td>
+              <td class="num">IVA 19% Vta</td>
+              <td class="num" style="font-weight: 600;">$ 300.000</td>
             </tr>
             <tr>
-              <td style="font-weight: 700;">02</td>
-              <td><strong>Posicionamiento SEO y LLMs</strong> (Google, Bing e Indexación para Asistentes IA)</td>
-              <td>Pago único</td>
-              <td style="text-align: right; font-weight: 700; white-space: nowrap;">$50.000</td>
+              <td>
+                <span class="item-code">[SEO-IA] Posicionamiento Google &amp; Motores de Inteligencia Artificial</span>
+                <span class="item-sub">Optimización Isla Lemuy / Chiloé para Google y asistentes IA (ChatGPT, Perplexity, Gemini): índice técnico IA, mapa completo del sitio con precios vigentes, alta Search Console / Bing y activación WhatsApp directo.</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">50.000</td>
+              <td class="num">0,00</td>
+              <td class="num">IVA 19% Vta</td>
+              <td class="num" style="font-weight: 600;">$ 50.000</td>
             </tr>
             <tr>
-              <td style="font-weight: 700;">03</td>
-              <td><strong>Creación e Integración de Redes Sociales</strong> (Instagram, Facebook y YouTube)</td>
-              <td>Pago único</td>
-              <td style="text-align: right; font-weight: 700; white-space: nowrap;">$80.000</td>
+              <td>
+                <span class="item-code">[RRSS-PACK] Creación e Integración de Redes Sociales</span>
+                <span class="item-sub">Apertura y diseño desde cero de Instagram, Facebook y YouTube ("Remanso Natural"), portadas, carga inicial de lanzamiento e integración directa en las 5 páginas web (pago único de montaje; sin gestión mensual).</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">80.000</td>
+              <td class="num">0,00</td>
+              <td class="num">IVA 19% Vta</td>
+              <td class="num" style="font-weight: 600;">$ 80.000</td>
             </tr>
             <tr>
-              <td style="font-weight: 700;">04</td>
-              <td><strong>Filmación Aérea Dron 4K — Parcela "Casa"</strong> (5.200 m², Tarifa Base Austral Drone)</td>
-              <td>Pago único</td>
-              <td style="text-align: right; font-weight: 700; white-space: nowrap;">$59.990</td>
-            </tr>
-            <tr class="subtotal-row">
-              <td></td>
-              <td colspan="2">SUBTOTAL SERVICIOS DESGLOSADOS (NETO)</td>
-              <td style="text-align: right; white-space: nowrap;">$489.990</td>
-            </tr>
-            <tr class="discount-row">
-              <td></td>
-              <td colspan="2">Beneficio Comercial Pack Integral (Por contratación conjunta de los 4 módulos)</td>
-              <td style="text-align: right; white-space: nowrap;">-$39.990</td>
-            </tr>
-            <tr class="subtotal-row">
-              <td></td>
-              <td colspan="2" style="color: #059669;">SUBTOTAL PACK INTEGRAL RECOMENDADO (NETO)</td>
-              <td style="text-align: right; color: #059669; white-space: nowrap;">$450.000</td>
+              <td>
+                <span class="item-code">[DRON-5K] Producción Aérea Dron 4K — Parcela "Casa" (5.200 m²)</span>
+                <span class="item-sub">Captura aérea 4K (tramo hasta 5.000 m²), edición con rótulos de atributos e integración directa en ficha web y redes.</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">59.990</td>
+              <td class="num">0,00</td>
+              <td class="num">IVA 19% Vta</td>
+              <td class="num" style="font-weight: 600;">$ 59.990</td>
             </tr>
             <tr>
-              <td></td>
-              <td colspan="2" style="color: #64748B;">IVA (19% — Impuesto al Valor Agregado SII)</td>
-              <td style="text-align: right; color: #64748B; white-space: nowrap;">$85.500</td>
-            </tr>
-            <tr class="total-row">
-              <td></td>
-              <td colspan="2">TOTAL FACTURADO PACK INTEGRAL (IVA INCLUIDO)</td>
-              <td style="text-align: right; font-family: 'Orbitron', sans-serif; font-size: 11pt; white-space: nowrap;">$535.500</td>
+              <td>
+                <span class="item-code">[BONO-PACK] Descuento Comercial Pack Integral</span>
+                <span class="item-sub">Bonificación aplicada por contratación conjunta de los 4 módulos llave en mano.</span>
+              </td>
+              <td class="num">1,00 Unid.</td>
+              <td class="num">-39.990</td>
+              <td class="num">0,00</td>
+              <td class="num">IVA 19% Vta</td>
+              <td class="num" style="font-weight: 600;">-$ 39.990</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- NOTAS TRANSPARENTES -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px;">
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px;">
-            <div class="project-label" style="color: #0F172A;">Dominio Web Propio</div>
-            <div style="font-size: 7.2pt; color: #475569; line-height: 1.38;">El cliente puede mantener enlace en la nube sin costo anual o inscribir su dominio propio nacional en NIC Chile ($10.990 aprox. anual). La vinculación técnica y certificado SSL están incluidos.</div>
-          </div>
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px;">
-            <div class="project-label" style="color: #0F172A;">Redes & Publicidad Futura</div>
-            <div style="font-size: 7.2pt; color: #475569; line-height: 1.38;">Incluye creación de cuentas y carga inicial. La administración mensual de publicaciones o gestión de campañas pagadas (Meta o Google) son módulos opcionales aparte.</div>
-          </div>
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px;">
-            <div class="project-label" style="color: #0F172A;">Traslado Audiovisual</div>
-            <div style="font-size: 7.2pt; color: #475569; line-height: 1.38;">Valor de filmación corresponde a tarifa base del tramo. En caso de requerir viaje exclusivo adicional a Chiloé fuera de ruta, cualquier viático de traslado se acordará previamente.</div>
-          </div>
+        <!-- TOTALES -->
+        <div class="erp-totals-wrap">
+          <table class="erp-totals-table">
+            <tr>
+              <td class="erp-totals-label">Subtotal</td>
+              <td class="erp-totals-val">$ 450.000</td>
+            </tr>
+            <tr>
+              <td class="erp-totals-label" style="font-weight: 500; color: #4B5563;">IVA 19%</td>
+              <td class="erp-totals-val" style="color: #4B5563;">$ 85.500</td>
+            </tr>
+            <tr class="row-total">
+              <td class="erp-totals-label">Total</td>
+              <td class="erp-totals-val">$ 535.500</td>
+            </tr>
+          </table>
         </div>
 
-        <!-- CONDICIONES COMERCIALES Y RESGUARDOS LEGALES -->
-        <h3 class="font-orbitron" style="font-size: 8.4pt; font-weight: 800; color: #0F172A; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.7px;">
-          Condiciones Operacionales y Marco Legal
-        </h3>
-
-        <div class="legal-box">
-          <strong>1. Plazos y Rondas de Revisión:</strong> Entrega completa y puesta en marcha en <strong>3 a 5 días hábiles</strong> una vez realizado el vuelo pendiente en terreno y confirmados por el Cliente su número WhatsApp oficial y valores definitivos de publicación. Incluye hasta 2 rondas de ajustes menores sin costo dentro de los 10 días posteriores a la entrega.
-        </div>
-        <div class="legal-box" style="border-left-color: #059669;">
-          <strong>2. Garantía Climática en Terreno:</strong> En caso de lluvia, viento intenso o baja visibilidad que impidan una captura aérea segura o estética antes del traslado, la jornada de vuelo se reprogramará de común acuerdo sin cargo adicional.
-        </div>
-        <div class="legal-box">
-          <strong>3. Propiedad Intelectual y Activación (Ley N° 17.336):</strong> La entrega definitiva de accesos totales a las redes sociales, indexación pública definitiva en buscadores y cesión comercial de derechos de uso del material audiovisual y sitio web operarán íntegramente contra el pago del 100% del monto acordado.
-        </div>
-        <div class="legal-box">
-          <strong>4. Forma de Pago, Vigencia y Jurisdicción:</strong> <strong>50% de anticipo</strong> contra factura para iniciar optimización, creación de cuentas sociales y reserva de rodaje; <strong>50% saldo contra entrega</strong> operativa del ecosistema digital. Oferta válida por 15 días corridos conforme al Código de Comercio de Chile. Domicilio legal y jurisdicción fijados en la ciudad de <strong>Puerto Montt</strong>.
-        </div>
-
-        <!-- CUADRO DE ACEPTACIÓN FORMAL -->
-        <div style="border: 1.5px solid #0F172A; border-radius: 8px; padding: 9px 13px; background: #FFFFFF; margin-top: 8px;">
-          <div style="font-family: 'Orbitron', sans-serif; font-size: 7.4pt; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; margin-bottom: 7px;">
-            Aceptación del Presupuesto y Orden de Trabajo
-          </div>
-
-          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 7.3pt; color: #0F172A; font-weight: 700; margin-bottom: 8px; background: #ECFDF5; padding: 5px 8px; border-radius: 5px; border: 1px solid #A7F3D0;">
-            <span>Selección:</span>
-            <span>[ &nbsp; ] Pack Integral Llave en Mano ($450.000 + IVA = $535.500)</span>
-            <span>[ &nbsp; ] Solo Web + SEO ($350.000 + IVA)</span>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 7.2pt; color: #334155; line-height: 1.75;">
+        <!-- CONDICIONES COMERCIALES Y RESGUARDOS LEGALES COMPACTOS -->
+        <div class="erp-terms-section">
+          <div class="erp-terms-title">Condiciones Comerciales y Alcance del Servicio</div>
+          <div class="erp-terms-grid">
             <div>
-              <strong>Nombre / Cliente:</strong> Barraza Leemhuis Cristian Rudy<br>
-              <strong>Teléfono WhatsApp a Conectar:</strong> ________________________
+              <strong>Forma de Pago y Plazo:</strong> 50% de anticipo contra factura SII para iniciar optimización, cuentas sociales y reserva de vuelo; 50% saldo contra entrega operativa en <strong>3 a 5 días hábiles</strong> tras realizar el rodaje pendiente y confirmar WhatsApp oficial. Incluye 2 rondas de ajustes menores en 10 días.
             </div>
             <div>
-              <strong>RUT Cliente:</strong> 8.340.587-2<br>
-              <strong>Fecha y Firma de Aprobación:</strong> ___________________________
+              <strong>Garantía, Propiedad y Notas:</strong> Reprogramación climática sin costo previa al viaje. Cesión comercial y entrega total de accesos sujeta al pago del 100% (Ley N° 17.336). Administración mensual de redes, pauta o traslado especial a Chiloé fuera de ruta se cotizan aparte. Vigencia 15 días; jurisdicción Puerto Montt.
             </div>
+          </div>
+
+          <div class="erp-accept-bar">
+            <span><strong>Aprobación Cliente:</strong> RUT 8.340.587-2</span>
+            <span><strong>N° Orden / WhatsApp:</strong> ______________________</span>
+            <span><strong>Fecha y Firma:</strong> ____________________________</span>
           </div>
         </div>
 
       </div>
     </div>
 
-    <div class="page-footer">
-      <div><strong>AUSTRALDRONE SPA</strong> &bull; RUT 78.450.273-2 &bull; australdrone.cl@gmail.com</div>
-      <div>Página 2 de 2</div>
-      <div>Puerto Montt, Chile</div>
+    <!-- PIE DE PÁGINA MINIMALISTA -->
+    <div class="erp-footer">
+      <div>
+        <div><strong>Correo:</strong> australdrone.cl@gmail.com &nbsp;&bull;&nbsp; <strong>Web:</strong> www.australdrone.cl</div>
+        <div><strong>Celular / WhatsApp:</strong> +56 9 8749 1964 &nbsp;&bull;&nbsp; <strong>Factura Afecta SII:</strong> AUSTRALDRONE SPA</div>
+      </div>
+      <div style="font-weight: 600; color: #4B5563;">Página 1 / 1</div>
     </div>
-    <div class="bottom-gradient-bar"></div>
+
   </div>
 
 </body>
