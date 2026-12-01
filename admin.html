@@ -1460,6 +1460,8 @@
     (function () {
       'use strict';
 
+      const DEFAULT_VERCEL_ORIGIN = 'https://austral-drones.vercel.app';
+
       const STORAGE_KEYS = {
         SESSION_TOKEN: 'ad_admin_session_token',
         API_URL: 'ad_vercel_api_url',
@@ -1467,18 +1469,6 @@
         LAST_DRAFT: 'ad_current_quote_draft_v1',
         SEQ: 'ad_quote_sequence_v1',
       };
-
-      const STATE = {
-        token: sessionStorage.getItem(STORAGE_KEYS.SESSION_TOKEN) || '',
-        apiBase: resolveInitialApiBase(),
-        workspace: null,
-        activeCategory: 'all',
-        searchTerm: '',
-        quote: null,
-        savedQuotes: [],
-      };
-
-      const DEFAULT_VERCEL_ORIGIN = 'https://austral-drones.vercel.app';
 
       function resolveInitialApiBase() {
         const host = (window.location.hostname || '').toLowerCase();
@@ -1491,6 +1481,16 @@
         }
         return DEFAULT_VERCEL_ORIGIN;
       }
+
+      const STATE = {
+        token: sessionStorage.getItem(STORAGE_KEYS.SESSION_TOKEN) || '',
+        apiBase: resolveInitialApiBase(),
+        workspace: null,
+        activeCategory: 'all',
+        searchTerm: '',
+        quote: null,
+        savedQuotes: [],
+      };
 
       function buildApiEndpoint(actionQuery) {
         const base = STATE.apiBase ? STATE.apiBase.replace(/\/+$/, '') : '';
