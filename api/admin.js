@@ -88,7 +88,7 @@ const EMITTER_CONFIG = {
   name: 'AUSTRALDRONE SPA',
   rut: '78.450.273-2',
   address: 'Puerto Melinka 1186, Altos de Mirasol, Puerto Montt, Los Lagos',
-  email: 'australdrone.cl@gmail.com',
+  email: 'info@australdrone.cl',
   web: 'www.australdrone.cl',
   phone: '+56 9 8749 1964',
   jurisdiction: 'Puerto Montt',
