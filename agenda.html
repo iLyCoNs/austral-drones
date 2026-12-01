@@ -399,7 +399,7 @@
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         if (new URLSearchParams(location.search).get('enviado') === '1') {
             document.getElementById('sent-banner').classList.remove('hidden');
         }
