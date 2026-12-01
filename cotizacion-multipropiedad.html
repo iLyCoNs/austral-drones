@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotización Ecosistema Web Multipropiedad | AustralDrone SpA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      color: #1F2937;
+      background: #FFFFFF;
+      font-size: 8.6pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* FRANJA SUPERIOR CURVA ESTILO ERP CORPORATIVO */
+    .erp-header-bg {
+      position: relative;
+      background: #F6F2EA;
+      padding: 10mm 17mm 8mm 17mm;
+      border-bottom-right-radius: 90px 24px;
+    }
+
+    .erp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .erp-logo {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .erp-emitter-info {
+      text-align: right;
+      font-size: 7.8pt;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .erp-emitter-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 9pt;
+      color: #111827;
+      letter-spacing: 0.3px;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .erp-body {
+      padding: 7mm 17mm 4mm 17mm;
+      flex-grow: 1;
+    }
+
+    .erp-quote-title {
+      text-align: right;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16pt;
+      font-weight: 600;
+      color: #9A7B4F;
+      margin-bottom: 6mm;
+      letter-spacing: -0.2px;
+    }
+
+    /* FILA METADATOS HORIZONTALES */
+    .erp-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr 1.2fr;
+      gap: 12px;
+      padding: 8px 0 10px 0;
+      border-top: 1px solid #E5E7EB;
+      border-bottom: 1px solid #E5E7EB;
+      margin-bottom: 6mm;
+    }
+
+    .erp-meta-label {
+      font-weight: 700;
+      font-size: 7.8pt;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .erp-meta-val {
+      font-size: 8pt;
+      color: #374151;
+    }
+
+    /* TABLA ULTRA LIMPIA */
+    .erp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5mm;
+    }
+
+    .erp-table thead th {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #9A7B4F;
+      text-align: left;
+      padding: 6px 6px 7px 6px;
+      border-bottom: 1.5px solid #9A7B4F;
+      vertical-align: bottom;
+    }
+
+    .erp-table thead th.num,
+    .erp-table tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .erp-table tbody td {
+      padding: 7px 6px;
+      font-size: 7.8pt;
+      color: #1F2937;
+      vertical-align: top;
+      border-bottom: 1px solid #E5E7EB;
+      line-height: 1.35;
+    }
+
+    .erp-table tbody tr:last-child td {
+      border-bottom: 1.5px solid #9A7B4F;
+    }
+
+    .item-code {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .item-sub {
+      color: #4B5563;
+      display: block;
+      margin-top: 2px;
+      font-size: 7.3pt;
+    }
+
+    /* BLOQUE TOTALES DERECHA */
+    .erp-totals-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2mm;
+    }
+
+    .erp-totals-table {
+      width: 36%;
+      border-collapse: collapse;
+    }
+
+    .erp-totals-table td {
+      padding: 5px 6px;
+      font-size: 8.5pt;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .erp-totals-table tr.row-total td {
+      border-top: 1.4px solid #9A7B4F;
+      border-bottom: 1.4px solid #9A7B4F;
+      font-weight: 700;
+      font-size: 9.8pt;
+      color: #111827;
+      padding: 7px 6px;
+    }
+
+    .erp-totals-label {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .erp-totals-val {
+      text-align: right;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    /* PIE DE PÁGINA MINIMALISTA */
+    .erp-footer {
+      margin: 0 17mm 8.5mm 17mm;
+      padding-top: 6px;
+      border-top: 1.2px solid #9A7B4F;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 7.5pt;
+      color: #374151;
+      line-height: 1.42;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- CABECERA SUPERIOR CURVA -->
+    <div>
+      <div class="erp-header-bg">
+        <div class="erp-header-row">
+          <div>
+            <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="AustralDrone SpA" class="erp-logo">
+          </div>
+          <div class="erp-emitter-info">
+            <div class="erp-emitter-name">AUSTRALDRONE SPA</div>
+            <div>Puerto Montt, Región de Los Lagos · Chile</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUERPO DE COTIZACIÓN -->
+      <div class="erp-body">
+        <div class="erp-quote-title">Cotización Referencial N° COT-AD-2026-WEB</div>
+
+        <!-- METADATOS DE LA COTIZACIÓN -->
+        <div class="erp-meta-grid">
+          <div>
+            <div class="erp-meta-label">Fecha de emisión</div>
+            <div class="erp-meta-val">01/12/2026</div>
+          </div>
+          <div>
+            <div class="erp-meta-label">Validez referencial</div>
+            <div class="erp-meta-val">15 días</div>
+          </div>
+          <div>
+            <div class="erp-meta-label">Proyecto</div>
+            <div class="erp-meta-val">Ecosistema Web Multipropiedad</div>
+          </div>
+          <div>
+            <div class="erp-meta-label">Canal de Contacto</div>
+            <div class="erp-meta-val">Equipo Comercial AustralDrone</div>
+          </div>
+        </div>
+
+        <!-- TABLA PRINCIPAL -->
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th style="width: 58%;">Descripción</th>
+              <th class="num" style="width: 11%;">Cantidad</th>
+              <th class="num" style="width: 12%;">Precio unitario</th>
+              <th class="num" style="width: 9%;">% de desc.</th>
+              <th class="num" style="width: 10%;">Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="item-code">[WEB-MULTI] Ecosistema Web Multipropiedad (Portal + 4 Sitios)</span>
+                <span class="item-sub">Arquitectura multipropiedad de 5 páginas y +6.300 líneas de desarrollo a medida (no landing individual simple de 1 ficha): Portal Maestro + 4 sub-sitios web independientes, comparador paralelo de propiedades, calculadoras y conversor UF/CLP, galerías con zoom, videos 4K integrados, clima en vivo, mapas Waze/GPS y alojamiento Cloud sin arriendo ($160.000 x 4 = $640.000 &rarr; $300.000 unificado).</span>
+              </td>
+              <td class="num">4,00 Sitio</td>
+              <td class="num">160.000</td>
+              <td class="num">53,13</td>
+              <td class="num" style="font-weight: 600;">$ 300.000</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-code">[DOM-CL-1A] Registro Dominio Oficial .CL por 1 Año (NIC Chile)</span>
+                <span class="item-sub">Inscripción oficial de dominio propio .cl ante NIC Chile (nic.cl) por 1 año a nombre del titular con configuración DNS y SSL automático. Tarifa oficial NIC Chile: $9.990 por 1 año (opción 2 años: $19.980).</span>
+              </td>
+              <td class="num">1,00 Año</td>
+              <td class="num">9.990</td>
+              <td class="num">0,00</td>
+              <td class="num" style="font-weight: 600;">$ 9.990</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-code">[SEO-IA] Posicionamiento Google &amp; Motores de Inteligencia Artificial</span>
+                <span class="item-sub">Optimización territorial para Google y asistentes IA (ChatGPT, Perplexity, Gemini): índice técnico estructurado, mapa del sitio con valores actualizados, alta en Search Console / Bing y activación de WhatsApp directo.</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">50.000</td>
+              <td class="num">0,00</td>
+              <td class="num" style="font-weight: 600;">$ 50.000</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-code">[RRSS-PACK] Creación, Carga e Integración de Redes Sociales (Facebook e Instagram)</span>
+                <span class="item-sub">Apertura, diseño y configuración desde cero de Facebook e Instagram, carga inicial con subida de 2 reels y 5 fotografías para publicaciones, e integración directa de ambas redes en la página web (pago único de montaje; sin administración mensual).</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">80.000</td>
+              <td class="num">0,00</td>
+              <td class="num" style="font-weight: 600;">$ 80.000</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-code">[DRON-5K] Producción Aérea Dron 4K — Sitio / Parcela hasta 5.000 m²</span>
+                <span class="item-sub">Captura aérea 4K en terreno (tramo hasta 5.000 m²), edición vertical optimizada con rótulos de atributos clave e integración directa en ficha web y redes sociales.</span>
+              </td>
+              <td class="num">1,00 Serv.</td>
+              <td class="num">59.990</td>
+              <td class="num">0,00</td>
+              <td class="num" style="font-weight: 600;">$ 59.990</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="item-code">[BONO-PACK] Descuento Comercial Pack Integral</span>
+                <span class="item-sub">Bonificación aplicada por contratación conjunta de los módulos del proyecto llave en mano.</span>
+              </td>
+              <td class="num">1,00 Unid.</td>
+              <td class="num">-39.990</td>
+              <td class="num">0,00</td>
+              <td class="num" style="font-weight: 600;">-$ 39.990</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TOTALES -->
+        <div class="erp-totals-wrap">
+          <table class="erp-totals-table">
+            <tr>
+              <td class="erp-totals-label">Subtotal</td>
+              <td class="erp-totals-val">$ 459.990</td>
+            </tr>
+            <tr class="row-total">
+              <td class="erp-totals-label">Total</td>
+              <td class="erp-totals-val">$ 459.990</td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PIE DE PÁGINA MINIMALISTA -->
+    <div class="erp-footer">
+      <div>
+        <div><strong>Correo:</strong> info@australdrone.cl &nbsp;&bull;&nbsp; <strong>Web:</strong> www.australdrone.cl</div>
+        <div><strong>Celular / WhatsApp:</strong> +56 9 8749 1964 &nbsp;&bull;&nbsp; <strong>AUSTRALDRONE SPA</strong></div>
+      </div>
+      <div style="font-weight: 600; color: #4B5563;">Página 1 / 1</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
