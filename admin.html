@@ -18,19 +18,19 @@
     }
 
     :root {
-      --bg-dark: #070B12;
-      --bg-panel: #0E1522;
-      --bg-card: #131C2D;
-      --bg-input: #0A101B;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(220, 203, 174, 0.35);
-      --sand: #DCCBAE;
+      --bg-dark: #FFFFFF;
+      --bg-panel: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-input: #FFFFFF;
+      --border: #E5E7EB;
+      --border-strong: #D6C3A5;
+      --sand: #8C6D3F;
       --sand-dark: #9A7B4F;
-      --text: #F3F4F6;
-      --text-muted: #9CA3AF;
-      --green: #34D399;
-      --amber: #FBBF24;
-      --red: #F87171;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --green: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
     }
 
     * {
@@ -41,7 +41,7 @@
 
     html, body {
       min-height: 100%;
-      background: var(--bg-dark);
+      background: #FFFFFF;
       color: var(--text);
       font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -51,7 +51,7 @@
       display: none !important;
     }
 
-    /* ==================== PANTALLA LOGIN ==================== */
+    /* ==================== PANTALLA LOGIN BLANCA MINIMALISTA ==================== */
     #login-view {
       min-height: 100vh;
       display: flex;
@@ -59,39 +59,38 @@
       justify-content: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 20% 20%, rgba(220, 203, 174, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08), transparent 45%),
-        var(--bg-dark);
+        radial-gradient(circle at 18% 18%, rgba(220, 203, 174, 0.22), transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(243, 244, 246, 0.9), transparent 50%),
+        #FFFFFF;
     }
 
     .login-card {
       width: 100%;
-      max-width: 440px;
-      background: rgba(14, 21, 34, 0.92);
-      border: 1px solid var(--border-strong);
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       border-radius: 20px;
       padding: 32px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #F1F5F9;
     }
 
     .login-badge {
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.16em;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--sand);
-      border: 1px solid var(--border-strong);
-      background: rgba(220, 203, 174, 0.08);
+      color: #8C6D3F;
+      border: 1px solid #E5DEC9;
+      background: #FAF8F5;
       padding: 5px 10px;
       border-radius: 999px;
       display: inline-flex;
@@ -101,21 +100,21 @@
 
     .login-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      color: #fff;
+      color: #111827;
       margin-bottom: 6px;
     }
 
     .login-sub {
       font-size: 13px;
-      color: var(--text-muted);
+      color: #6B7280;
       line-height: 1.5;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .field-label {
@@ -123,20 +122,20 @@
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--sand);
+      color: #4B5563;
       margin-bottom: 6px;
     }
 
     .input-ctrl, .select-ctrl, .textarea-ctrl {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
       border-radius: 10px;
       padding: 10px 12px;
-      color: #fff;
+      color: #111827;
       font-size: 13px;
       font-family: inherit;
       outline: none;
@@ -144,8 +143,8 @@
     }
 
     .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
-      border-color: var(--sand);
-      box-shadow: 0 0 0 3px rgba(220, 203, 174, 0.12);
+      border-color: #9A7B4F;
+      box-shadow: 0 0 0 3px rgba(154, 123, 79, 0.14);
     }
 
     .textarea-ctrl {
@@ -159,19 +158,19 @@
       border: none;
       border-radius: 11px;
       padding: 12px 18px;
-      background: linear-gradient(135deg, #DCCBAE, #B89B6E);
-      color: #0B111A;
+      background: #111827;
+      color: #FFFFFF;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.15s, filter 0.15s;
+      transition: transform 0.15s, background 0.15s;
     }
 
     .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
+      background: #1F2937;
       transform: translateY(-1px);
     }
 
@@ -186,30 +185,30 @@
       border-radius: 10px;
       font-size: 12.5px;
       line-height: 1.45;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      background: rgba(248, 113, 113, 0.1);
-      color: #FECACA;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
     }
 
     .alert-box.info {
-      border-color: rgba(220, 203, 174, 0.35);
-      background: rgba(220, 203, 174, 0.08);
-      color: #FDE68A;
+      border-color: #E5DEC9;
+      background: #FAF8F5;
+      color: #785B32;
     }
 
     .login-footer {
       margin-top: 20px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #F1F5F9;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       font-size: 12px;
-      color: var(--text-muted);
+      color: #6B7280;
     }
 
     .text-link {
-      color: var(--sand);
+      color: #6B7280;
       text-decoration: none;
       font-weight: 600;
       background: none;
@@ -220,23 +219,25 @@
     }
 
     .text-link:hover {
+      color: #111827;
       text-decoration: underline;
     }
 
-    /* ==================== WORKSPACE ADMIN ==================== */
+    /* ==================== WORKSPACE ADMIN BLANCO ==================== */
     #workspace-view {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      background: #FFFFFF;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 11, 18, 0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #E5E7EB;
       padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
@@ -258,18 +259,18 @@
       gap: 8px;
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.12em;
-      color: var(--sand);
+      color: #8C6D3F;
     }
 
     .status-chip {
       font-size: 11px;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #4B5563;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -283,9 +284,9 @@
     }
 
     .btn-sm {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      color: #1F2937;
       padding: 7px 12px;
       border-radius: 9px;
       font-size: 12px;
@@ -298,28 +299,29 @@
     }
 
     .btn-sm:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.25);
+      background: #F3F4F6;
+      border-color: #9CA3AF;
     }
 
     .btn-sm.gold {
-      background: linear-gradient(135deg, #DCCBAE, #B89B6E);
-      color: #0B111A;
-      border-color: transparent;
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #111827;
+      border-color: #C4A87B;
       font-weight: 700;
     }
 
     .btn-sm.gold:hover {
-      filter: brightness(1.06);
+      filter: brightness(0.97);
     }
 
     .btn-sm.danger {
-      border-color: rgba(248, 113, 113, 0.35);
-      color: #FCA5A5;
+      border-color: #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
     }
 
     .btn-sm.danger:hover {
-      background: rgba(248, 113, 113, 0.15);
+      background: #FEE2E2;
     }
 
     .main-split {
@@ -338,8 +340,8 @@
 
     .editor-pane {
       padding: 18px 20px 40px;
-      border-right: 1px solid var(--border);
-      background: var(--bg-panel);
+      border-right: 1px solid #E5E7EB;
+      background: #FAF9F6;
       overflow-y: auto;
       max-height: calc(100vh - 58px);
     }
@@ -348,16 +350,17 @@
       .editor-pane {
         max-height: none;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid #E5E7EB;
       }
     }
 
     .panel-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .section-head {
@@ -425,9 +428,9 @@
     }
 
     .cat-tab {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #4B5563;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11.5px;
@@ -437,9 +440,9 @@
     }
 
     .cat-tab.active {
-      background: rgba(220, 203, 174, 0.16);
-      border-color: var(--sand);
-      color: var(--sand);
+      background: #FAF8F5;
+      border-color: #9A7B4F;
+      color: #8C6D3F;
     }
 
     .catalog-list {
@@ -458,14 +461,14 @@
       gap: 10px;
       padding: 9px 11px;
       border-radius: 10px;
-      background: rgba(10, 16, 27, 0.72);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       transition: border-color 0.15s;
     }
 
     .catalog-item.in-quote {
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(16, 185, 129, 0.06);
+      border-color: #6EE7B7;
+      background: #ECFDF5;
     }
 
     .catalog-meta {
@@ -485,8 +488,8 @@
       font-family: monospace;
       font-size: 11px;
       font-weight: 700;
-      color: var(--sand);
-      background: rgba(220, 203, 174, 0.1);
+      color: #8C6D3F;
+      background: #F6F2EA;
       padding: 1px 6px;
       border-radius: 5px;
     }
@@ -494,8 +497,8 @@
     .info-tag {
       font-size: 10px;
       font-weight: 600;
-      color: #CBD5E1;
-      background: rgba(255, 255, 255, 0.07);
+      color: #4B5563;
+      background: #F3F4F6;
       padding: 1px 6px;
       border-radius: 5px;
     }
@@ -503,7 +506,7 @@
     .catalog-title {
       font-size: 12.5px;
       font-weight: 600;
-      color: #fff;
+      color: #111827;
     }
 
     .catalog-prices {
@@ -521,8 +524,8 @@
 
     /* Líneas Activas */
     .line-card {
-      background: rgba(10, 16, 27, 0.78);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       border-radius: 11px;
       padding: 11px;
       margin-bottom: 9px;
@@ -540,7 +543,7 @@
       width: 110px;
       font-family: monospace;
       font-weight: 700;
-      color: var(--sand);
+      color: #8C6D3F;
     }
 
     .line-title-input {
@@ -550,9 +553,9 @@
     }
 
     .icon-btn {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #4B5563;
       width: 28px;
       height: 28px;
       border-radius: 7px;
@@ -564,14 +567,14 @@
     }
 
     .icon-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
+      color: #111827;
+      background: #F3F4F6;
     }
 
     .icon-btn.del:hover {
-      color: #FCA5A5;
-      border-color: rgba(248, 113, 113, 0.4);
-      background: rgba(248, 113, 113, 0.14);
+      color: #B91C1C;
+      border-color: #FECACA;
+      background: #FEF2F2;
     }
 
     .line-nums {
@@ -592,14 +595,15 @@
       margin-top: 8px;
       padding: 7px 10px;
       border-radius: 8px;
-      background: rgba(220, 203, 174, 0.08);
-      border: 1px solid rgba(220, 203, 174, 0.25);
+      background: #FAF8F5;
+      border: 1px solid #E5DEC9;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 11.5px;
+      color: #374151;
     }
 
     .line-footer-bar {
@@ -615,9 +619,9 @@
       margin-top: 6px;
       padding: 5px 9px;
       border-radius: 7px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #FDE68A;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
       font-size: 11px;
       display: flex;
       align-items: center;
@@ -639,8 +643,8 @@
     }
 
     .kpi-box {
-      background: rgba(10, 16, 27, 0.8);
-      border: 1px solid var(--border);
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
       border-radius: 10px;
       padding: 9px 10px;
     }
@@ -657,12 +661,12 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      color: #fff;
+      color: #111827;
     }
 
     /* ==================== VISTA PREVIA A4 ERP ==================== */
     .preview-pane {
-      background: #1B2332;
+      background: #F3F4F6;
       display: flex;
       flex-direction: column;
       max-height: calc(100vh - 58px);
@@ -677,8 +681,8 @@
 
     .preview-toolbar {
       padding: 10px 16px;
-      background: rgba(11, 17, 26, 0.88);
-      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -697,7 +701,7 @@
 
     .preview-scale-wrap {
       transform-origin: top center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
       background: #fff;
     }
 
@@ -964,8 +968,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(5px);
       z-index: 80;
       display: flex;
       align-items: center;
@@ -977,9 +981,10 @@
       width: 100%;
       max-width: 720px;
       max-height: 84vh;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -987,7 +992,7 @@
 
     .modal-head {
       padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #E5E7EB;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -999,6 +1004,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      background: #FAF9F6;
     }
 
     .history-row {
@@ -1008,8 +1014,8 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
       flex-wrap: wrap;
     }
 
@@ -1018,13 +1024,14 @@
       bottom: 20px;
       right: 20px;
       z-index: 99;
-      background: #0F172A;
-      border: 1px solid var(--sand);
-      color: #fff;
+      background: #FFFFFF;
+      border: 1px solid #D6C3A5;
+      color: #111827;
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 12.5px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
     /* ==================== ESTILOS DE IMPRESIÓN PDF ==================== */
@@ -1091,39 +1098,30 @@
   <section id="login-view">
     <div class="login-card">
       <div class="login-brand">
-        <img src="logobanner.png" alt="AustralDrone SpA" style="height: 32px; width: auto;" onerror="this.style.display='none'">
-        <span class="login-badge">Acceso Protegido</span>
+        <img src="logobanner.png" alt="AustralDrone SpA" style="height: 36px; width: auto;" onerror="this.style.display='none'">
+        <span class="login-badge">Acceso Privado</span>
       </div>
 
-      <h1 class="login-title">Panel Administrador</h1>
+      <h1 class="login-title">AustralDrone SpA</h1>
       <p class="login-sub">
-        Generador Corporativo de Cotizaciones ERP. La sesión se valida del lado del servidor mediante llave privada en Vercel.
+        Área restringida. Ingresa tu clave de autorización para continuar.
       </p>
 
       <form id="login-form" onsubmit="return false;">
         <div class="field-group">
           <label class="field-label" for="admin-key-input">
-            <span>Clave Maestra de Administrador</span>
+            <span>Contraseña</span>
           </label>
-          <input id="admin-key-input" type="password" class="input-ctrl" placeholder="Ingresa ADMIN_KEY" autocomplete="current-password" required>
+          <input id="admin-key-input" type="password" class="input-ctrl" placeholder="••••••••••••" autocomplete="current-password" required>
         </div>
 
-        <div id="vercel-url-group" class="field-group hidden">
-          <label class="field-label" for="vercel-url-input">
-            <span>URL Servidor Vercel (API)</span>
-            <span style="font-weight: 400; color: var(--text-muted); text-transform: none; letter-spacing: 0;">Necesaria desde GitHub Pages</span>
-          </label>
-          <input id="vercel-url-input" type="url" class="input-ctrl" placeholder="https://tu-proyecto.vercel.app">
-        </div>
-
-        <button id="login-submit-btn" type="submit" class="btn-primary">Desbloquear Panel ERP</button>
+        <button id="login-submit-btn" type="submit" class="btn-primary">Ingresar</button>
       </form>
 
       <div id="login-status" class="alert-box hidden"></div>
 
       <div class="login-footer">
-        <button id="toggle-server-btn" type="button" class="text-link">Configurar URL Vercel</button>
-        <a href="index.html" class="text-link">Volver al Sitio Público</a>
+        <a href="index.html" class="text-link">Volver al Sitio</a>
       </div>
     </div>
   </section>
@@ -1289,7 +1287,7 @@
         </div>
 
         <!-- 5. Panel Privado de Rentabilidad (NUNCA se imprime) -->
-        <div class="panel-section" style="border-color: rgba(52, 211, 153, 0.35);">
+        <div class="panel-section" style="border-color: #A7F3D0;">
           <div class="section-head">
             <span class="section-title" style="color: var(--green);">5. Control Privado de Costos y Margen (Solo Admin)</span>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -1480,14 +1478,18 @@
         savedQuotes: [],
       };
 
+      const DEFAULT_VERCEL_ORIGIN = 'https://austral-drones.vercel.app';
+
       function resolveInitialApiBase() {
+        const host = (window.location.hostname || '').toLowerCase();
         const params = new URLSearchParams(window.location.search);
         const fromParam = (params.get('api') || '').trim().replace(/\/+$/, '');
-        if (fromParam) {
-          localStorage.setItem(STORAGE_KEYS.API_URL, fromParam);
-          return fromParam;
+        if (fromParam) return fromParam;
+
+        if (host.endsWith('.vercel.app') || host === 'localhost' || host === '127.0.0.1') {
+          return '';
         }
-        return (localStorage.getItem(STORAGE_KEYS.API_URL) || '').trim().replace(/\/+$/, '');
+        return DEFAULT_VERCEL_ORIGIN;
       }
 
       function buildApiEndpoint(actionQuery) {
@@ -1771,45 +1773,27 @@
         STATE.savedQuotes = [...map.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
       }
 
-      document.getElementById('toggle-server-btn').addEventListener('click', () => {
-        const grp = document.getElementById('vercel-url-group');
-        grp.classList.toggle('hidden');
-        const inp = document.getElementById('vercel-url-input');
-        if (!inp.value && STATE.apiBase) inp.value = STATE.apiBase;
-      });
-
       document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         clearLoginError();
 
         const key = document.getElementById('admin-key-input').value.trim();
-        const urlInput = document.getElementById('vercel-url-input').value.trim().replace(/\/+$/, '');
-        if (urlInput) {
-          STATE.apiBase = urlInput;
-          localStorage.setItem(STORAGE_KEYS.API_URL, urlInput);
-        }
-
         const btn = document.getElementById('login-submit-btn');
         btn.disabled = true;
-        btn.textContent = 'Validando en Vercel...';
+        btn.textContent = 'Verificando...';
 
         try {
           const data = await apiFetch('auth', { method: 'POST', adminKey: key, body: {} });
           document.getElementById('admin-key-input').value = '';
           await handleAuthSuccess(data);
         } catch (err) {
-          if (err.isMissingApi) {
-            document.getElementById('vercel-url-group').classList.remove('hidden');
-            showLoginError(
-              'Este dominio actual sirve archivos estáticos (GitHub Pages) sin servidor /api/admin. Ingresa arriba la URL de tu despliegue en Vercel (ej: https://austral-drones.vercel.app) o abre /admin directamente desde Vercel.',
-              true
-            );
-          } else {
-            showLoginError(err.message || 'No se pudo autenticar.', false);
-          }
+          showLoginError(
+            err && err.status === 401 ? 'Clave de acceso incorrecta.' : 'No fue posible validar el acceso. Intenta nuevamente.',
+            false
+          );
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Desbloquear Panel ERP';
+          btn.textContent = 'Ingresar';
         }
       });
 
@@ -1817,9 +1801,6 @@
 
       // Auto-restaurar sesión activa
       (async function tryAutoRestoreSession() {
-        if (STATE.apiBase) {
-          document.getElementById('vercel-url-input').value = STATE.apiBase;
-        }
         if (!STATE.token) return;
         try {
           const data = await apiFetch('bootstrap', { method: 'GET', query: 'action=bootstrap' });
@@ -1836,7 +1817,7 @@
       function initWorkspaceUI() {
         const ws = STATE.workspace;
         const badge = document.getElementById('storage-badge');
-        badge.textContent = ws.storageMode === 'supabase' ? 'Vercel + Nube Activa' : 'Vercel Auth + Local';
+        badge.textContent = ws.storageMode === 'supabase' ? 'Nube Activa' : 'Sesión Activa';
 
         // Presets
         const presetSel = document.getElementById('preset-select');
@@ -1964,8 +1945,8 @@
           if (count > 0) {
             const badge = document.createElement('span');
             badge.className = 'code-tag';
-            badge.style.color = '#34D399';
-            badge.style.background = 'rgba(52, 211, 153, 0.14)';
+            badge.style.color = '#047857';
+            badge.style.background = '#D1FAE5';
             badge.textContent = `Check x${count}`;
             actions.appendChild(badge);
 
@@ -2218,7 +2199,7 @@
           lineFoot.className = 'line-footer-bar';
           function updateLineFooter() {
             const imp = computeLineImport(item);
-            lineFoot.innerHTML = `<span>Importe línea neto: <strong style="color:#DCCBAE;">${formatCLP(imp)}</strong></span>` +
+            lineFoot.innerHTML = `<span>Importe línea neto: <strong style="color:#8C6D3F;">${formatCLP(imp)}</strong></span>` +
               `<span>Costo interno línea: ${formatCLP((Number(item.qty) || 0) * (Number(item.internalCost) || 0))}</span>`;
           }
           updateLineFooter();
@@ -2435,12 +2416,12 @@
         const overflows = page.scrollHeight > page.clientHeight + 2;
         if (overflows) {
           badge.textContent = 'Aviso: Excede 1 hoja (Activa Compacto o resume texto)';
-          badge.style.color = '#FCA5A5';
-          badge.style.borderColor = 'rgba(248, 113, 113, 0.5)';
+          badge.style.color = '#B91C1C';
+          badge.style.borderColor = '#FECACA';
         } else {
           badge.textContent = 'Página 1 / 1 OK';
-          badge.style.color = '#34D399';
-          badge.style.borderColor = 'rgba(52, 211, 153, 0.35)';
+          badge.style.color = '#047857';
+          badge.style.borderColor = '#A7F3D0';
         }
       }
 
@@ -2513,7 +2494,7 @@
           const info = document.createElement('div');
           const clientName = (q.client && q.client.name) || 'Sin cliente';
           info.innerHTML = `
-            <div style="font-weight:700; font-size:13px; color:#fff;">${escapeHtml(q.number || 'S/N')} — ${escapeHtml(clientName)}</div>
+            <div style="font-weight:700; font-size:13px; color:#111827;">${escapeHtml(q.number || 'S/N')} — ${escapeHtml(clientName)}</div>
             <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.project || '')} • ${formatDisplayDate(q.date)} • Total: <strong style="color:var(--sand);">${formatCLP(q._total || 0)}</strong></div>
           `;
           const btns = document.createElement('div');
