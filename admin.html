@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AustralDrone Admin | Cotizador Corporativo ERP</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg-dark: #070B12;
+      --bg-panel: #0E1522;
+      --bg-card: #131C2D;
+      --bg-input: #0A101B;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(220, 203, 174, 0.35);
+      --sand: #DCCBAE;
+      --sand-dark: #9A7B4F;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --green: #34D399;
+      --amber: #FBBF24;
+      --red: #F87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== PANTALLA LOGIN ==================== */
+    #login-view {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(220, 203, 174, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08), transparent 45%),
+        var(--bg-dark);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(14, 21, 34, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .login-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sand);
+      border: 1px solid var(--border-strong);
+      background: rgba(220, 203, 174, 0.08);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .login-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sand);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl, .select-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--sand);
+      box-shadow: 0 0 0 3px rgba(220, 203, 174, 0.12);
+    }
+
+    .textarea-ctrl {
+      resize: vertical;
+      min-height: 54px;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #DCCBAE, #B89B6E);
+      color: #0B111A;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.1);
+      color: #FECACA;
+    }
+
+    .alert-box.info {
+      border-color: rgba(220, 203, 174, 0.35);
+      background: rgba(220, 203, 174, 0.08);
+      color: #FDE68A;
+    }
+
+    .login-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .text-link {
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: inherit;
+      padding: 0;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==================== WORKSPACE ADMIN ==================== */
+    #workspace-view {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 18, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--sand);
+    }
+
+    .status-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-sm.gold {
+      background: linear-gradient(135deg, #DCCBAE, #B89B6E);
+      color: #0B111A;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-sm.gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-sm.danger {
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #FCA5A5;
+    }
+
+    .btn-sm.danger:hover {
+      background: rgba(248, 113, 113, 0.15);
+    }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: minmax(440px, 52%) minmax(420px, 48%);
+      gap: 0;
+      flex: 1;
+      min-height: calc(100vh - 58px);
+    }
+
+    @media (max-width: 1180px) {
+      .main-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-pane {
+      padding: 18px 20px 40px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-panel);
+      overflow-y: auto;
+      max-height: calc(100vh - 58px);
+    }
+
+    @media (max-width: 1180px) {
+      .editor-pane {
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .panel-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sand);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .mini-input {
+      padding: 7px 9px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Checklist Catálogo */
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cat-tab {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-tab.active {
+      background: rgba(220, 203, 174, 0.16);
+      border-color: var(--sand);
+      color: var(--sand);
+    }
+
+    .catalog-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .catalog-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(10, 16, 27, 0.72);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .catalog-item.in-quote {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .catalog-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .catalog-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .code-tag {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sand);
+      background: rgba(220, 203, 174, 0.1);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .info-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .catalog-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .catalog-prices {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .catalog-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Líneas Activas */
+    .line-card {
+      background: rgba(10, 16, 27, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 9px;
+    }
+
+    .line-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .line-code-input {
+      width: 110px;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .line-title-input {
+      flex: 1;
+      min-width: 180px;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .icon-btn.del:hover {
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .line-nums {
+      display: grid;
+      grid-template-columns: 0.7fr 0.7fr 1.15fr 0.8fr 1fr 0.95fr;
+      gap: 7px;
+      margin-top: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .line-nums {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .floor-bar {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(220, 203, 174, 0.08);
+      border: 1px solid rgba(220, 203, 174, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .line-footer-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .rule-warn {
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #FDE68A;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Panel Rentabilidad Privado */
+    .margin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .margin-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: rgba(10, 16, 27, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .kpi-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ==================== VISTA PREVIA A4 ERP ==================== */
+    .preview-pane {
+      background: #1B2332;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 58px);
+      overflow: hidden;
+    }
+
+    @media (max-width: 1180px) {
+      .preview-pane {
+        max-height: none;
+      }
+    }
+
+    .preview-toolbar {
+      padding: 10px 16px;
+      background: rgba(11, 17, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .preview-scale-wrap {
+      transform-origin: top center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+
+    /* ==================== DOCUMENTO ERP IMPRIMIBLE A4 (EXACTO AL FORMATO APROBADO) ==================== */
+    .erp-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #1F2937;
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.42;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .erp-header-bg {
+      position: relative;
+      background: #F6F2EA;
+      padding: 9mm 17mm 7mm 17mm;
+      border-bottom-right-radius: 90px 24px;
+    }
+
+    .erp-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .erp-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .erp-emitter-info {
+      text-align: right;
+      font-size: 7.5pt;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .erp-emitter-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 8.5pt;
+      color: #111827;
+      letter-spacing: 0.3px;
+    }
+
+    .erp-body {
+      padding: 4.5mm 17mm 2mm 17mm;
+      flex-grow: 1;
+    }
+
+    .erp-quote-title {
+      text-align: right;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15.5pt;
+      font-weight: 600;
+      color: #9A7B4F;
+      margin-bottom: 3.5mm;
+      letter-spacing: -0.2px;
+    }
+
+    .erp-client-block {
+      font-size: 8.2pt;
+      color: #1F2937;
+      line-height: 1.4;
+      margin-bottom: 3.5mm;
+    }
+
+    .erp-client-name {
+      font-weight: 700;
+      font-size: 9pt;
+      color: #111827;
+    }
+
+    .erp-meta-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.2fr 1.1fr;
+      gap: 10px;
+      margin-bottom: 4mm;
+    }
+
+    .erp-meta-label {
+      font-weight: 700;
+      font-size: 7.8pt;
+      color: #111827;
+      margin-bottom: 1.5px;
+    }
+
+    .erp-meta-val {
+      font-size: 7.8pt;
+      color: #374151;
+    }
+
+    .erp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2.5mm;
+    }
+
+    .erp-table thead th {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #9A7B4F;
+      text-align: left;
+      padding: 5px 5px 6px 5px;
+      border-bottom: 1.5px solid #9A7B4F;
+      vertical-align: bottom;
+    }
+
+    .erp-table thead th.num,
+    .erp-table tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .erp-table tbody td {
+      padding: 5px 5px;
+      font-size: 7.5pt;
+      color: #1F2937;
+      vertical-align: top;
+      border-bottom: 1px solid #E5E7EB;
+      line-height: 1.32;
+    }
+
+    .erp-table tbody tr:last-child td {
+      border-bottom: 1.5px solid #9A7B4F;
+    }
+
+    .item-code {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .item-sub {
+      color: #4B5563;
+      display: block;
+      margin-top: 1px;
+      font-size: 7pt;
+    }
+
+    .erp-totals-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 3.5mm;
+    }
+
+    .erp-totals-table {
+      width: 38%;
+      border-collapse: collapse;
+    }
+
+    .erp-totals-table td {
+      padding: 3.5px 5px;
+      font-size: 8.1pt;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .erp-totals-table tr.row-total td {
+      border-top: 1.2px solid #9A7B4F;
+      border-bottom: 1.2px solid #9A7B4F;
+      font-weight: 700;
+      font-size: 9pt;
+      color: #111827;
+      padding: 5px 5px;
+    }
+
+    .erp-totals-label {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .erp-totals-val {
+      text-align: right;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .erp-terms-section {
+      border-top: 1px solid #E5E7EB;
+      padding-top: 2.5mm;
+      font-size: 6.9pt;
+      color: #4B5563;
+      line-height: 1.34;
+    }
+
+    .erp-terms-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 7.2pt;
+      color: #9A7B4F;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 2.5px;
+    }
+
+    .erp-terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      margin-bottom: 2.5mm;
+    }
+
+    .erp-bank-note {
+      background: #F9F7F2;
+      border: 1px solid #EAE3D2;
+      border-radius: 4px;
+      padding: 3.5px 8px;
+      font-size: 6.7pt;
+      color: #374151;
+      margin-bottom: 2mm;
+    }
+
+    .erp-accept-bar {
+      background: #FAF8F5;
+      border: 1px solid #E5DEC9;
+      border-radius: 4px;
+      padding: 4.5px 9px;
+      font-size: 6.9pt;
+      color: #374151;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .erp-footer {
+      margin: 0 17mm 7.5mm 17mm;
+      padding-top: 5px;
+      border-top: 1.2px solid #9A7B4F;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 7.3pt;
+      color: #374151;
+      line-height: 1.38;
+    }
+
+    /* Modo Compacto Automático cuando hay muchos ítems */
+    .erp-page.erp-compact .erp-header-bg { padding: 7mm 15mm 5.5mm 15mm; }
+    .erp-page.erp-compact .erp-body { padding: 3mm 15mm 1.5mm 15mm; }
+    .erp-page.erp-compact .erp-quote-title { font-size: 13.5pt; margin-bottom: 2.5mm; }
+    .erp-page.erp-compact .erp-client-block { font-size: 7.6pt; margin-bottom: 2.5mm; line-height: 1.3; }
+    .erp-page.erp-compact .erp-meta-grid { margin-bottom: 2.5mm; }
+    .erp-page.erp-compact .erp-table tbody td { padding: 3.2px 4px; font-size: 7pt; line-height: 1.24; }
+    .erp-page.erp-compact .item-sub { font-size: 6.5pt; }
+    .erp-page.erp-compact .erp-totals-wrap { margin-bottom: 2mm; }
+    .erp-page.erp-compact .erp-totals-table td { padding: 2.5px 4px; font-size: 7.6pt; }
+    .erp-page.erp-compact .erp-terms-section { padding-top: 2mm; font-size: 6.4pt; line-height: 1.26; }
+    .erp-page.erp-compact .erp-footer { margin: 0 15mm 5.5mm 15mm; font-size: 6.9pt; }
+
+    /* Modal Historial */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 84vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99;
+      background: #0F172A;
+      border: 1px solid var(--sand);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==================== ESTILOS DE IMPRESIÓN PDF ==================== */
+    @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .no-print,
+      #login-view,
+      .topbar,
+      .editor-pane,
+      .preview-toolbar,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      #workspace-view {
+        display: block !important;
+        min-height: 0 !important;
+      }
+
+      .main-split,
+      .preview-pane,
+      .preview-viewport {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+
+      .preview-scale-wrap {
+        transform: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .erp-page {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== VISTA LOGIN ==================== -->
+  <section id="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="logobanner.png" alt="AustralDrone SpA" style="height: 32px; width: auto;" onerror="this.style.display='none'">
+        <span class="login-badge">Acceso Protegido</span>
+      </div>
+
+      <h1 class="login-title">Panel Administrador</h1>
+      <p class="login-sub">
+        Generador Corporativo de Cotizaciones ERP. La sesión se valida del lado del servidor mediante llave privada en Vercel.
+      </p>
+
+      <form id="login-form" onsubmit="return false;">
+        <div class="field-group">
+          <label class="field-label" for="admin-key-input">
+            <span>Clave Maestra de Administrador</span>
+          </label>
+          <input id="admin-key-input" type="password" class="input-ctrl" placeholder="Ingresa ADMIN_KEY" autocomplete="current-password" required>
+        </div>
+
+        <div id="vercel-url-group" class="field-group hidden">
+          <label class="field-label" for="vercel-url-input">
+            <span>URL Servidor Vercel (API)</span>
+            <span style="font-weight: 400; color: var(--text-muted); text-transform: none; letter-spacing: 0;">Necesaria desde GitHub Pages</span>
+          </label>
+          <input id="vercel-url-input" type="url" class="input-ctrl" placeholder="https://tu-proyecto.vercel.app">
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="btn-primary">Desbloquear Panel ERP</button>
+      </form>
+
+      <div id="login-status" class="alert-box hidden"></div>
+
+      <div class="login-footer">
+        <button id="toggle-server-btn" type="button" class="text-link">Configurar URL Vercel</button>
+        <a href="index.html" class="text-link">Volver al Sitio Público</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKSPACE AUTENTICADO ==================== -->
+  <section id="workspace-view" class="hidden">
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <span class="brand-pill">AUSTRALDRONE ERP</span>
+        <span class="status-chip"><span class="status-dot"></span><span id="storage-badge">Conectado</span></span>
+        <select id="preset-select" class="select-ctrl mini-input" style="width: auto; min-width: 240px;">
+          <option value="">Cargar plantilla rápida...</option>
+        </select>
+        <button id="btn-new-quote" type="button" class="btn-sm">+ Nueva en Blanco</button>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-open-history" type="button" class="btn-sm">Historial (<span id="history-count">0</span>)</button>
+        <button id="btn-save-quote" type="button" class="btn-sm">Guardar Cotización</button>
+        <button id="btn-copy-wa" type="button" class="btn-sm">Copiar WhatsApp</button>
+        <button id="btn-print-pdf" type="button" class="btn-sm gold">Descargar PDF A4</button>
+        <button id="btn-logout" type="button" class="btn-sm danger">Salir</button>
+      </div>
+    </header>
+
+    <div class="main-split">
+      <!-- COLUMNA IZQUIERDA: EDITOR Y CHECKLIST -->
+      <aside class="editor-pane no-print">
+
+        <!-- 1. Datos Cliente & Documento -->
+        <div class="panel-section">
+          <div class="section-head">
+            <span class="section-title">1. Cliente y Encabezado ERP</span>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-auto-folio" type="button" class="btn-sm" style="padding:4px 8px; font-size:11px;">+1 Folio</button>
+              <button id="btn-today-15" type="button" class="btn-sm" style="padding:4px 8px; font-size:11px;">Hoy + 15d</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">N° Cotización</label>
+              <input id="q-number" type="text" class="input-ctrl mini-input" placeholder="COT-AD-2026-001">
+            </div>
+            <div>
+              <label class="mini-label">Fecha Emisión</label>
+              <input id="q-date" type="date" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Vencimiento</label>
+              <input id="q-expiry" type="date" class="input-ctrl mini-input">
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">Nombre / Razón Social Cliente</label>
+              <input id="c-name" type="text" class="input-ctrl mini-input" placeholder="Ej. Barraza Leemhuis Cristian Rudy">
+            </div>
+            <div>
+              <label class="mini-label">RUT Cliente</label>
+              <input id="c-rut" type="text" class="input-ctrl mini-input" placeholder="12.345.678-9">
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">Dirección / Sector</label>
+              <input id="c-address" type="text" class="input-ctrl mini-input" placeholder="Ej. Isla Lemuy, Puqueldón">
+            </div>
+            <div>
+              <label class="mini-label">Ciudad / Región</label>
+              <input id="c-city" type="text" class="input-ctrl mini-input" placeholder="Chiloé, Región de Los Lagos">
+            </div>
+            <div>
+              <label class="mini-label">País</label>
+              <input id="c-country" type="text" class="input-ctrl mini-input" value="Chile">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="mini-label">Proyecto / Referencia</label>
+              <input id="q-project" type="text" class="input-ctrl mini-input" placeholder="Nombre del proyecto o propiedad">
+            </div>
+            <div>
+              <label class="mini-label">Canal de Contacto</label>
+              <input id="q-contact" type="text" class="input-ctrl mini-input" value="Equipo Comercial AustralDrone">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Checklist de Servicios & Costos Operacionales -->
+        <div class="panel-section">
+          <div class="section-head">
+            <span class="section-title">2. Checklist Servicios y Costos Operacionales</span>
+            <input id="catalog-search" type="search" class="input-ctrl mini-input" style="width: 195px;" placeholder="Buscar servicio o código...">
+          </div>
+          <div id="catalog-tabs" class="cat-tabs"></div>
+          <div id="catalog-list" class="catalog-list"></div>
+        </div>
+
+        <!-- 3. Ítems Activos Totalmente Manipulables -->
+        <div class="panel-section">
+          <div class="section-head">
+            <span class="section-title">3. Ítems en Cotización (<span id="items-count">0</span>)</span>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-add-custom" type="button" class="btn-sm" style="padding:5px 9px; font-size:11px;">+ Ítem Libre</button>
+              <button id="btn-clear-items" type="button" class="btn-sm danger" style="padding:5px 9px; font-size:11px;">Vaciar</button>
+            </div>
+          </div>
+          <div id="active-items-list"></div>
+        </div>
+
+        <!-- 4. Impuestos, Condiciones Comerciales y Ajustes PDF -->
+        <div class="panel-section">
+          <div class="section-head">
+            <span class="section-title">4. Impuestos, Condiciones y Formato PDF</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <div>
+              <label class="mini-label">Régimen Tributario Documento</label>
+              <select id="q-tax-mode" class="select-ctrl mini-input">
+                <option value="afecta">Factura Afecta SII (+IVA 19%)</option>
+                <option value="neto_sin_iva">Valores Netos (Sin línea IVA)</option>
+                <option value="exento">Documento Exento (0% IVA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="mini-label">Densidad Hoja A4</label>
+              <select id="q-compact-mode" class="select-ctrl mini-input">
+                <option value="auto">Automática (Compacta desde 6 ítems)</option>
+                <option value="normal">Estándar</option>
+                <option value="compact">Forzar Compacto 1 Hoja</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:10px; font-size:12px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="q-show-accept" type="checkbox" checked> Incluir barra Aprobación Cliente
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input id="q-show-bank" type="checkbox"> Incluir nota Transferencia Bancaria
+            </label>
+          </div>
+
+          <div id="bank-note-wrap" class="hidden" style="margin-bottom: 10px;">
+            <label class="mini-label">Nota Bancaria (Visible en PDF)</label>
+            <input id="q-bank-note" type="text" class="input-ctrl mini-input">
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="mini-label">Columna 1 — Pago y Plazos</label>
+              <textarea id="t-payment" class="textarea-ctrl mini-input"></textarea>
+            </div>
+            <div>
+              <label class="mini-label">Columna 2 — Garantías y Legal</label>
+              <textarea id="t-warranty" class="textarea-ctrl mini-input"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Panel Privado de Rentabilidad (NUNCA se imprime) -->
+        <div class="panel-section" style="border-color: rgba(52, 211, 153, 0.35);">
+          <div class="section-head">
+            <span class="section-title" style="color: var(--green);">5. Control Privado de Costos y Margen (Solo Admin)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="mini-label" style="margin:0;">Costo Extra Terreno ($):</span>
+              <input id="q-extra-cost" type="number" min="0" step="1000" class="input-ctrl mini-input" style="width: 110px;">
+            </div>
+          </div>
+          <div class="margin-grid">
+            <div class="kpi-box">
+              <div class="kpi-lbl">Subtotal Neto</div>
+              <div id="kpi-neto" class="kpi-val">$ 0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-lbl">Total IVA Inc.</div>
+              <div id="kpi-total" class="kpi-val">$ 0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-lbl">Costos Est.</div>
+              <div id="kpi-cost" class="kpi-val" style="color: var(--amber);">$ 0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-lbl">Margen Real</div>
+              <div id="kpi-margin" class="kpi-val" style="color: var(--green);">$ 0 (0%)</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLUMNA DERECHA: PREVIEW A4 EN VIVO -->
+      <main class="preview-pane">
+        <div class="preview-toolbar no-print">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12px; font-weight:600; color:var(--sand);">Vista Previa PDF A4</span>
+            <span id="pdf-fit-badge" class="status-chip" style="font-size:11px;">Página 1 / 1 OK</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11px; color:var(--text-muted);">Zoom:</span>
+            <select id="preview-zoom" class="select-ctrl mini-input" style="width:auto; padding:4px 8px;">
+              <option value="auto" selected>Ajustar</option>
+              <option value="0.65">65%</option>
+              <option value="0.78">78%</option>
+              <option value="0.9">90%</option>
+              <option value="1">100%</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="preview-viewport" class="preview-viewport">
+          <div id="preview-scale-wrap" class="preview-scale-wrap">
+            <!-- DOCUMENTO IMPRIMIBLE ERP -->
+            <div id="quote-print-sheet" class="erp-page">
+              <div>
+                <div class="erp-header-bg">
+                  <div class="erp-header-row">
+                    <div>
+                      <img id="p-logo" src="logobanner.png" alt="AustralDrone SpA" class="erp-logo">
+                    </div>
+                    <div class="erp-emitter-info">
+                      <div class="erp-emitter-name"><span id="p-emitter-name">AUSTRALDRONE SPA</span> &bull; RUT: <span id="p-emitter-rut">78.450.273-2</span></div>
+                      <div id="p-emitter-addr">Puerto Melinka 1186, Altos de Mirasol, Puerto Montt, Los Lagos</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="erp-body">
+                  <div class="erp-quote-title">Número de cotización <span id="p-number">COT-AD-2026-001</span></div>
+
+                  <div class="erp-client-block">
+                    <div id="p-client-name" class="erp-client-name">Cliente por definir</div>
+                    <div id="p-client-address">Dirección / Sector</div>
+                    <div id="p-client-city">Región de Los Lagos</div>
+                    <div id="p-client-country">Chile</div>
+                    <div id="p-client-rut">RUT: Por definir</div>
+                  </div>
+
+                  <div class="erp-meta-grid">
+                    <div>
+                      <div class="erp-meta-label">Fecha de cotización</div>
+                      <div id="p-date" class="erp-meta-val">--/--/----</div>
+                    </div>
+                    <div>
+                      <div class="erp-meta-label">Vencimiento</div>
+                      <div id="p-expiry" class="erp-meta-val">--/--/----</div>
+                    </div>
+                    <div>
+                      <div class="erp-meta-label">Proyecto</div>
+                      <div id="p-project" class="erp-meta-val">Producción Digital e Inmobiliaria</div>
+                    </div>
+                    <div>
+                      <div class="erp-meta-label">Canal de Contacto</div>
+                      <div id="p-contact" class="erp-meta-val">Equipo Comercial AustralDrone</div>
+                    </div>
+                  </div>
+
+                  <table class="erp-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 50%;">Descripción</th>
+                        <th class="num" style="width: 11%;">Cantidad</th>
+                        <th class="num" style="width: 11%;">Precio unitario</th>
+                        <th class="num" style="width: 8%;">% de desc.</th>
+                        <th class="num" style="width: 10%;">Impuestos</th>
+                        <th class="num" style="width: 10%;">Importe</th>
+                      </tr>
+                    </thead>
+                    <tbody id="p-items-body"></tbody>
+                  </table>
+
+                  <div class="erp-totals-wrap">
+                    <table class="erp-totals-table" id="p-totals-table"></table>
+                  </div>
+
+                  <div class="erp-terms-section">
+                    <div class="erp-terms-title">Condiciones Comerciales y Alcance del Servicio</div>
+                    <div class="erp-terms-grid">
+                      <div>
+                        <strong id="p-pay-title">Forma de Pago y Plazo:</strong> <span id="p-pay-text"></span>
+                      </div>
+                      <div>
+                        <strong id="p-war-title">Garantía, Propiedad y Notas:</strong> <span id="p-war-text"></span>
+                      </div>
+                    </div>
+
+                    <div id="p-bank-box" class="erp-bank-note hidden"></div>
+
+                    <div id="p-accept-bar" class="erp-accept-bar">
+                      <span><strong>Aprobación Cliente:</strong> <span id="p-accept-rut">RUT Por definir</span></span>
+                      <span><strong>N° Orden / WhatsApp:</strong> ______________________</span>
+                      <span><strong>Fecha y Firma:</strong> ____________________________</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="erp-footer">
+                <div>
+                  <div><strong>Correo:</strong> <span id="p-footer-email">australdrone.cl@gmail.com</span> &nbsp;&bull;&nbsp; <strong>Web:</strong> <span id="p-footer-web">www.australdrone.cl</span></div>
+                  <div><strong>Celular / WhatsApp:</strong> <span id="p-footer-phone">+56 9 8749 1964</span> &nbsp;&bull;&nbsp; <strong id="p-footer-tax-label">Factura Afecta SII:</strong> <span id="p-footer-emitter">AUSTRALDRONE SPA</span></div>
+                </div>
+                <div style="font-weight: 600; color: #4B5563;">Página 1 / 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- MODAL HISTORIAL DE COTIZACIONES -->
+  <div id="history-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="section-title">Historial de Cotizaciones Guardadas</span>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-export-json" type="button" class="btn-sm">Exportar Respaldo</button>
+          <label class="btn-sm" style="cursor:pointer;">
+            Importar Respaldo
+            <input id="input-import-json" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+          <button id="btn-close-history" type="button" class="btn-sm danger">Cerrar</button>
+        </div>
+      </div>
+      <div id="history-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        SESSION_TOKEN: 'ad_admin_session_token',
+        API_URL: 'ad_vercel_api_url',
+        QUOTES: 'ad_saved_quotes_v1',
+        LAST_DRAFT: 'ad_current_quote_draft_v1',
+        SEQ: 'ad_quote_sequence_v1',
+      };
+
+      const STATE = {
+        token: sessionStorage.getItem(STORAGE_KEYS.SESSION_TOKEN) || '',
+        apiBase: resolveInitialApiBase(),
+        workspace: null,
+        activeCategory: 'all',
+        searchTerm: '',
+        quote: null,
+        savedQuotes: [],
+      };
+
+      function resolveInitialApiBase() {
+        const params = new URLSearchParams(window.location.search);
+        const fromParam = (params.get('api') || '').trim().replace(/\/+$/, '');
+        if (fromParam) {
+          localStorage.setItem(STORAGE_KEYS.API_URL, fromParam);
+          return fromParam;
+        }
+        return (localStorage.getItem(STORAGE_KEYS.API_URL) || '').trim().replace(/\/+$/, '');
+      }
+
+      function buildApiEndpoint(actionQuery) {
+        const base = STATE.apiBase ? STATE.apiBase.replace(/\/+$/, '') : '';
+        return `${base}/api/admin${actionQuery ? `?${actionQuery}` : ''}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function showLoginError(msg, isInfo) {
+        const box = document.getElementById('login-status');
+        box.textContent = msg;
+        box.classList.remove('hidden', 'info');
+        if (isInfo) box.classList.add('info');
+      }
+
+      function clearLoginError() {
+        document.getElementById('login-status').classList.add('hidden');
+      }
+
+      function toIsoDate(d) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function addDaysIso(isoStr, days) {
+        const parts = String(isoStr || '').split('-').map(Number);
+        const dt = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+        dt.setDate(dt.getDate() + days);
+        return toIsoDate(dt);
+      }
+
+      function formatDisplayDate(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '--/--/----';
+        const [y, m, d] = isoStr.split('-');
+        return `${d}/${m}/${y}`;
+      }
+
+      function formatCLP(num) {
+        const n = Math.round(Number(num) || 0);
+        const abs = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return n < 0 ? `-$ ${abs}` : `$ ${abs}`;
+      }
+
+      function formatPlainNum(num) {
+        const n = Math.round(Number(num) || 0);
+        const abs = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return n < 0 ? `-${abs}` : abs;
+      }
+
+      function formatCommaDec(num, decimals) {
+        const n = Number(num) || 0;
+        return n.toFixed(decimals).replace('.', ',');
+      }
+
+      function getNextFolio() {
+        const seq = Number(localStorage.getItem(STORAGE_KEYS.SEQ) || '4') + 1;
+        localStorage.setItem(STORAGE_KEYS.SEQ, String(seq));
+        const year = new Date().getFullYear();
+        return `COT-AD-${year}-${String(seq).padStart(3, '0')}`;
+      }
+
+      function catalogItemToLine(catItem) {
+        const line = {
+          uid: `ln-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          code: catItem.code,
+          title: catItem.title,
+          desc: catItem.defaultDesc,
+          qty: Number(catItem.defaultQty) || 1,
+          unit: catItem.unit || 'Serv.',
+          unitPrice: Number(catItem.unitPrice) || 0,
+          discountPct: 0,
+          floorEnabled: Boolean(catItem.floorEnabled),
+          floorTotal: Number(catItem.floorTotal) || 0,
+          tax: catItem.defaultTax || 'IVA 19% Vta',
+          internalCost: Number(catItem.internalCost) || 0,
+        };
+        recalcFloorDiscount(line);
+        return line;
+      }
+
+      function recalcFloorDiscount(line) {
+        if (!line.floorEnabled) return;
+        const qty = Number(line.qty) || 0;
+        const price = Number(line.unitPrice) || 0;
+        const gross = qty * price;
+        const floor = Number(line.floorTotal) || 0;
+        if (qty >= 2 && gross > floor && floor >= 0) {
+          const pct = (1 - floor / gross) * 100;
+          line.discountPct = Math.round(pct * 100) / 100;
+        } else {
+          line.discountPct = 0;
+        }
+      }
+
+      function computeLineImport(line) {
+        const qty = Number(line.qty) || 0;
+        const price = Number(line.unitPrice) || 0;
+        const gross = qty * price;
+        if (line.floorEnabled && qty >= 2 && gross > (Number(line.floorTotal) || 0)) {
+          return Math.round(Number(line.floorTotal) || 0);
+        }
+        const desc = Number(line.discountPct) || 0;
+        return Math.round(gross * (1 - desc / 100));
+      }
+
+      function computeQuoteTotals(quote) {
+        let netoAfecto = 0;
+        let netoExento = 0;
+        let estCost = Number(quote.extraCost) || 0;
+
+        for (const item of quote.items) {
+          const imp = computeLineImport(item);
+          if (quote.taxMode === 'exento' || item.tax === 'Exento') {
+            netoExento += imp;
+          } else {
+            netoAfecto += imp;
+          }
+          const q = Number(item.qty) || 0;
+          const unitCost = Number(item.internalCost) || 0;
+          if (unitCost > 0) {
+            estCost += q * unitCost;
+          }
+        }
+
+        const subtotal = netoAfecto + netoExento;
+        const iva = quote.taxMode === 'afecta' ? Math.max(0, Math.round(netoAfecto * 0.19)) : 0;
+        const total = subtotal + iva;
+        const margin = subtotal - estCost;
+        const marginPct = subtotal > 0 ? (margin / subtotal) * 100 : 0;
+
+        return { netoAfecto, netoExento, subtotal, iva, total, estCost, margin, marginPct };
+      }
+
+      function detectPdfRuleViolations(text) {
+        const str = String(text || '');
+        const issues = [];
+        if (/\b\S+\.(html|htm|txt|xml|pdf|svg|mp4|mov|mkv|js|css|json)\b/i.test(str)) {
+          issues.push('extensiones de archivo');
+        }
+        if (/\bdgac\b/i.test(str)) {
+          issues.push('mención DGAC');
+        }
+        if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(str)) {
+          issues.push('emojis');
+        }
+        return issues;
+      }
+
+      function sanitizePdfText(text) {
+        return String(text || '')
+          .replace(/\b([a-zA-Z0-9_-]+)\.(html|htm|txt|xml|pdf|svg|mp4|mov|mkv|js|css|json)\b/gi, '$1')
+          .replace(/\bdgac\b/gi, 'normativa vigente')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function buildQuoteFromPreset(preset) {
+        const ws = STATE.workspace;
+        const today = toIsoDate(new Date());
+        const expiry = addDaysIso(today, 15);
+        const base = JSON.parse(JSON.stringify(preset.quote));
+
+        let items = [];
+        if (Array.isArray(base.items) && base.items.length > 0) {
+          items = base.items.map((it) => ({
+            ...it,
+            uid: `ln-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          }));
+        } else if (Array.isArray(base.catalogCodes)) {
+          for (const code of base.catalogCodes) {
+            const found = ws.catalog.find((c) => c.code === code);
+            if (found) items.push(catalogItemToLine(found));
+          }
+        }
+
+        return {
+          id: `qt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          number: base.number || `COT-AD-${new Date().getFullYear()}-005`,
+          date: base.date || today,
+          expiry: base.expiry || expiry,
+          project: base.project || 'Producción Digital e Inmobiliaria',
+          contact: base.contact || 'Equipo Comercial AustralDrone',
+          taxMode: base.taxMode || 'afecta',
+          compactMode: base.compactMode || 'auto',
+          showAcceptBar: base.showAcceptBar !== false,
+          showBankNote: Boolean(base.showBankNote),
+          bankNote: ws.defaultTerms.bankNote,
+          extraCost: Number(base.extraCost) || 0,
+          client: {
+            name: (base.client && base.client.name) || '',
+            rut: (base.client && base.client.rut) || '',
+            address: (base.client && base.client.address) || '',
+            cityRegion: (base.client && base.client.cityRegion) || 'Región de Los Lagos',
+            country: (base.client && base.client.country) || 'Chile',
+          },
+          terms: {
+            paymentTitle: ws.defaultTerms.paymentTitle,
+            paymentText: ws.defaultTerms.paymentText,
+            warrantyTitle: ws.defaultTerms.warrantyTitle,
+            warrantyText: ws.defaultTerms.warrantyText,
+          },
+          items,
+        };
+      }
+
+      // ==================== AUTENTICACIÓN CON VERCEL ====================
+      async function apiFetch(action, options = {}) {
+        const headers = { ...(options.headers || {}) };
+        if (options.adminKey) {
+          headers['x-admin-key'] = options.adminKey;
+        } else if (STATE.token) {
+          headers['Authorization'] = `Bearer ${STATE.token}`;
+        }
+        if (options.body) {
+          headers['Content-Type'] = 'application/json';
+        }
+
+        const resp = await fetch(buildApiEndpoint(options.query || ''), {
+          method: options.method || 'POST',
+          headers,
+          body: options.body ? JSON.stringify({ action, ...options.body }) : undefined,
+        });
+
+        const contentType = resp.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          const err = new Error('NO_API_ON_ORIGIN');
+          err.isMissingApi = true;
+          throw err;
+        }
+
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          const err = new Error(data.error || `Error HTTP ${resp.status}`);
+          err.status = resp.status;
+          err.code = data.code;
+          throw err;
+        }
+        return data;
+      }
+
+      async function handleAuthSuccess(data) {
+        STATE.token = data.token;
+        STATE.workspace = data.workspace;
+        sessionStorage.setItem(STORAGE_KEYS.SESSION_TOKEN, data.token);
+
+        // Combinar historial local + cloud si existe Supabase
+        loadSavedQuotes(data.workspace.cloudQuotes || []);
+
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('workspace-view').classList.remove('hidden');
+
+        initWorkspaceUI();
+      }
+
+      function loadSavedQuotes(cloudQuotes) {
+        let localQuotes = [];
+        try {
+          localQuotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUOTES) || '[]');
+          if (!Array.isArray(localQuotes)) localQuotes = [];
+        } catch (_) {
+          localQuotes = [];
+        }
+
+        const map = new Map();
+        for (const q of localQuotes) {
+          if (q && q.id) map.set(q.id, q);
+        }
+        for (const q of cloudQuotes) {
+          if (q && q.id) map.set(q.id, q);
+        }
+        STATE.savedQuotes = [...map.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+      }
+
+      document.getElementById('toggle-server-btn').addEventListener('click', () => {
+        const grp = document.getElementById('vercel-url-group');
+        grp.classList.toggle('hidden');
+        const inp = document.getElementById('vercel-url-input');
+        if (!inp.value && STATE.apiBase) inp.value = STATE.apiBase;
+      });
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearLoginError();
+
+        const key = document.getElementById('admin-key-input').value.trim();
+        const urlInput = document.getElementById('vercel-url-input').value.trim().replace(/\/+$/, '');
+        if (urlInput) {
+          STATE.apiBase = urlInput;
+          localStorage.setItem(STORAGE_KEYS.API_URL, urlInput);
+        }
+
+        const btn = document.getElementById('login-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Validando en Vercel...';
+
+        try {
+          const data = await apiFetch('auth', { method: 'POST', adminKey: key, body: {} });
+          document.getElementById('admin-key-input').value = '';
+          await handleAuthSuccess(data);
+        } catch (err) {
+          if (err.isMissingApi) {
+            document.getElementById('vercel-url-group').classList.remove('hidden');
+            showLoginError(
+              'Este dominio actual sirve archivos estáticos (GitHub Pages) sin servidor /api/admin. Ingresa arriba la URL de tu despliegue en Vercel (ej: https://austral-drones.vercel.app) o abre /admin directamente desde Vercel.',
+              true
+            );
+          } else {
+            showLoginError(err.message || 'No se pudo autenticar.', false);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Desbloquear Panel ERP';
+        }
+      });
+
+      window.__AD_READY = true;
+
+      // Auto-restaurar sesión activa
+      (async function tryAutoRestoreSession() {
+        if (STATE.apiBase) {
+          document.getElementById('vercel-url-input').value = STATE.apiBase;
+        }
+        if (!STATE.token) return;
+        try {
+          const data = await apiFetch('bootstrap', { method: 'GET', query: 'action=bootstrap' });
+          await handleAuthSuccess(data);
+        } catch (_) {
+          STATE.token = '';
+          sessionStorage.removeItem(STORAGE_KEYS.SESSION_TOKEN);
+        }
+      })();
+
+      // ==================== INICIALIZACIÓN UI DEL WORKSPACE ====================
+      let uiBound = false;
+
+      function initWorkspaceUI() {
+        const ws = STATE.workspace;
+        const badge = document.getElementById('storage-badge');
+        badge.textContent = ws.storageMode === 'supabase' ? 'Vercel + Nube Activa' : 'Vercel Auth + Local';
+
+        // Presets
+        const presetSel = document.getElementById('preset-select');
+        presetSel.innerHTML = '<option value="">Cargar plantilla rápida...</option>';
+        for (const p of ws.presets) {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          presetSel.appendChild(opt);
+        }
+
+        // Cargar borrador previo o preset por defecto (Lemuy como ejemplo editable inicial)
+        let loaded = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.LAST_DRAFT);
+          if (raw) loaded = JSON.parse(raw);
+        } catch (_) {}
+
+        if (loaded && Array.isArray(loaded.items)) {
+          STATE.quote = loaded;
+        } else {
+          const lemuyPreset = ws.presets.find((p) => p.id === 'lemuy') || ws.presets[0];
+          STATE.quote = buildQuoteFromPreset(lemuyPreset);
+        }
+
+        renderEmitterStatic();
+        renderCategoryTabs();
+        renderCatalogChecklist();
+        bindEventsOnce();
+        syncFormFromQuote();
+        renderActiveItems();
+        renderAllOutputs();
+        updateHistoryCount();
+      }
+
+      function renderEmitterStatic() {
+        const em = STATE.workspace.emitter;
+        document.getElementById('p-emitter-name').textContent = em.name;
+        document.getElementById('p-emitter-rut').textContent = em.rut;
+        document.getElementById('p-emitter-addr').textContent = em.address;
+        document.getElementById('p-footer-email').textContent = em.email;
+        document.getElementById('p-footer-web').textContent = em.web;
+        document.getElementById('p-footer-phone').textContent = em.phone;
+        document.getElementById('p-footer-emitter').textContent = em.name;
+
+        const logoEl = document.getElementById('p-logo');
+        logoEl.src = em.logoUrl;
+        logoEl.onerror = () => {
+          if (em.logoFallbackUrl && logoEl.src !== em.logoFallbackUrl) {
+            logoEl.src = em.logoFallbackUrl;
+          }
+        };
+      }
+
+      function renderCategoryTabs() {
+        const tabsEl = document.getElementById('catalog-tabs');
+        const allCats = [{ id: 'all', label: 'Todos' }, ...STATE.workspace.categories];
+        tabsEl.innerHTML = '';
+        for (const cat of allCats) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cat-tab${STATE.activeCategory === cat.id ? ' active' : ''}`;
+          btn.textContent = cat.label;
+          btn.addEventListener('click', () => {
+            STATE.activeCategory = cat.id;
+            renderCategoryTabs();
+            renderCatalogChecklist();
+          });
+          tabsEl.appendChild(btn);
+        }
+      }
+
+      function renderCatalogChecklist() {
+        const listEl = document.getElementById('catalog-list');
+        const qTerm = STATE.searchTerm.trim().toLowerCase();
+        const activeCounts = new Map();
+        for (const it of STATE.quote.items) {
+          activeCounts.set(it.code, (activeCounts.get(it.code) || 0) + 1);
+        }
+
+        const filtered = STATE.workspace.catalog.filter((item) => {
+          if (STATE.activeCategory !== 'all' && item.category !== STATE.activeCategory) return false;
+          if (!qTerm) return true;
+          return (
+            item.code.toLowerCase().includes(qTerm) ||
+            item.title.toLowerCase().includes(qTerm) ||
+            item.defaultDesc.toLowerCase().includes(qTerm)
+          );
+        });
+
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:10px;">Sin coincidencias para este filtro.</div>';
+          return;
+        }
+
+        for (const item of filtered) {
+          const count = activeCounts.get(item.code) || 0;
+          const row = document.createElement('div');
+          row.className = `catalog-item${count > 0 ? ' in-quote' : ''}`;
+
+          const meta = document.createElement('div');
+          meta.className = 'catalog-meta';
+
+          const top = document.createElement('div');
+          top.className = 'catalog-top';
+          top.innerHTML = `<span class="code-tag">${escapeHtml(item.code)}</span>` +
+            `<span class="catalog-title">${escapeHtml(item.title)}</span>` +
+            (item.badge ? `<span class="info-tag">${escapeHtml(item.badge)}</span>` : '');
+
+          const priceText = item.floorEnabled
+            ? `${formatCLP(item.unitPrice)} / ${item.unit} (Base Multipropiedad desde ${formatCLP(item.floorTotal)})`
+            : `${formatCLP(item.unitPrice)} / ${item.unit}`;
+
+          const prices = document.createElement('div');
+          prices.className = 'catalog-prices';
+          prices.textContent = `Tarifa neta: ${priceText} • Costo interno ref: ${formatCLP(item.internalCost)}`;
+
+          meta.appendChild(top);
+          meta.appendChild(prices);
+
+          const actions = document.createElement('div');
+          actions.className = 'catalog-actions';
+
+          if (count > 0) {
+            const badge = document.createElement('span');
+            badge.className = 'code-tag';
+            badge.style.color = '#34D399';
+            badge.style.background = 'rgba(52, 211, 153, 0.14)';
+            badge.textContent = `Check x${count}`;
+            actions.appendChild(badge);
+
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'btn-sm danger';
+            rmBtn.style.padding = '5px 8px';
+            rmBtn.style.fontSize = '11px';
+            rmBtn.textContent = 'Quitar';
+            rmBtn.addEventListener('click', () => {
+              const idx = STATE.quote.items.map((x) => x.code).lastIndexOf(item.code);
+              if (idx !== -1) {
+                STATE.quote.items.splice(idx, 1);
+                onItemsMutated();
+              }
+            });
+            actions.appendChild(rmBtn);
+          }
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn-sm gold';
+          addBtn.style.padding = '5px 10px';
+          addBtn.style.fontSize = '11px';
+          addBtn.textContent = count > 0 ? '+ Otro' : '+ Agregar';
+          addBtn.addEventListener('click', () => {
+            STATE.quote.items.push(catalogItemToLine(item));
+            onItemsMutated();
+          });
+          actions.appendChild(addBtn);
+
+          row.appendChild(meta);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        }
+      }
+
+      function renderActiveItems() {
+        const container = document.getElementById('active-items-list');
+        const items = STATE.quote.items;
+        document.getElementById('items-count').textContent = String(items.length);
+        container.innerHTML = '';
+
+        if (items.length === 0) {
+          container.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:12px; border:1px dashed var(--border); border-radius:10px; text-align:center;">No hay servicios cargados. Haz clic en "+ Agregar" en el checklist superior.</div>';
+          return;
+        }
+
+        items.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'line-card';
+
+          // Cabecera
+          const head = document.createElement('div');
+          head.className = 'line-head';
+
+          const codeIn = document.createElement('input');
+          codeIn.type = 'text';
+          codeIn.className = 'input-ctrl mini-input line-code-input';
+          codeIn.value = item.code;
+          codeIn.placeholder = 'CÓDIGO';
+          codeIn.addEventListener('input', (e) => {
+            item.code = e.target.value;
+            renderAllOutputs();
+          });
+
+          const titleIn = document.createElement('input');
+          titleIn.type = 'text';
+          titleIn.className = 'input-ctrl mini-input line-title-input';
+          titleIn.value = item.title;
+          titleIn.placeholder = 'Nombre visible del servicio';
+          titleIn.addEventListener('input', (e) => {
+            item.title = e.target.value;
+            renderAllOutputs();
+            updateWarnBox();
+          });
+
+          const upBtn = makeIconBtn('↑', 'Subir', () => {
+            if (index === 0) return;
+            [items[index - 1], items[index]] = [items[index], items[index - 1]];
+            onItemsMutated();
+          });
+          const downBtn = makeIconBtn('↓', 'Bajar', () => {
+            if (index === items.length - 1) return;
+            [items[index + 1], items[index]] = [items[index], items[index + 1]];
+            onItemsMutated();
+          });
+          const dupBtn = makeIconBtn('+', 'Duplicar', () => {
+            const copy = { ...item, uid: `ln-${Date.now()}-${Math.random().toString(36).slice(2, 6)}` };
+            items.splice(index + 1, 0, copy);
+            onItemsMutated();
+          });
+          const delBtn = makeIconBtn('×', 'Eliminar', () => {
+            items.splice(index, 1);
+            onItemsMutated();
+          }, true);
+
+          head.append(codeIn, titleIn, upBtn, downBtn, dupBtn, delBtn);
+
+          // Descripción
+          const descIn = document.createElement('textarea');
+          descIn.className = 'textarea-ctrl mini-input';
+          descIn.value = item.desc;
+          descIn.placeholder = 'Detalle técnico comercial visible en el PDF...';
+          descIn.addEventListener('input', (e) => {
+            item.desc = e.target.value;
+            renderAllOutputs();
+            updateWarnBox();
+          });
+
+          // Regla aviso PDF
+          const warnBox = document.createElement('div');
+          warnBox.className = 'rule-warn hidden';
+          function updateWarnBox() {
+            const issues = detectPdfRuleViolations(`${item.title} ${item.desc}`);
+            if (issues.length === 0) {
+              warnBox.classList.add('hidden');
+              return;
+            }
+            warnBox.classList.remove('hidden');
+            warnBox.innerHTML = '';
+            const span = document.createElement('span');
+            span.textContent = `Alerta PDF: detectado ${issues.join(', ')}.`;
+            const cleanBtn = document.createElement('button');
+            cleanBtn.type = 'button';
+            cleanBtn.className = 'btn-sm';
+            cleanBtn.style.padding = '2px 7px';
+            cleanBtn.style.fontSize = '10.5px';
+            cleanBtn.textContent = 'Limpiar';
+            cleanBtn.addEventListener('click', () => {
+              item.title = sanitizePdfText(item.title);
+              item.desc = sanitizePdfText(item.desc);
+              titleIn.value = item.title;
+              descIn.value = item.desc;
+              updateWarnBox();
+              renderAllOutputs();
+            });
+            warnBox.append(span, cleanBtn);
+          }
+          updateWarnBox();
+
+          // Grilla numérica
+          const nums = document.createElement('div');
+          nums.className = 'line-nums';
+
+          const qtyIn = makeNumField('Cantidad', item.qty, '0.25', (val) => {
+            item.qty = Number(val) || 0;
+            recalcFloorDiscount(item);
+            discIn.value = String(item.discountPct);
+            updateLineFooter();
+            renderAllOutputs();
+          });
+
+          const unitIn = makeTextField('Unidad', item.unit, (val) => {
+            item.unit = val;
+            renderAllOutputs();
+          });
+
+          const priceIn = makeNumField('Precio Unit. ($)', item.unitPrice, '100', (val) => {
+            item.unitPrice = Number(val) || 0;
+            recalcFloorDiscount(item);
+            discIn.value = String(item.discountPct);
+            updateLineFooter();
+            renderAllOutputs();
+          });
+
+          const discInObj = makeNumField('% Desc.', item.discountPct, '0.01', (val) => {
+            item.floorEnabled = false;
+            if (floorChk) floorChk.checked = false;
+            item.discountPct = Number(val) || 0;
+            updateLineFooter();
+            renderAllOutputs();
+          });
+          const discIn = discInObj.input;
+
+          const taxWrap = document.createElement('div');
+          const taxLbl = document.createElement('label');
+          taxLbl.className = 'mini-label';
+          taxLbl.textContent = 'Impuesto';
+          const taxSel = document.createElement('select');
+          taxSel.className = 'select-ctrl mini-input';
+          for (const optVal of ['IVA 19% Vta', 'Exento']) {
+            const o = document.createElement('option');
+            o.value = optVal;
+            o.textContent = optVal;
+            if (item.tax === optVal) o.selected = true;
+            taxSel.appendChild(o);
+          }
+          taxSel.addEventListener('change', (e) => {
+            item.tax = e.target.value;
+            renderAllOutputs();
+          });
+          taxWrap.append(taxLbl, taxSel);
+
+          const costIn = makeNumField('Costo Int. ($)', item.internalCost, '500', (val) => {
+            item.internalCost = Number(val) || 0;
+            renderAllOutputs();
+          });
+
+          nums.append(qtyIn.wrap, unitIn.wrap, priceIn.wrap, discInObj.wrap, taxWrap, costIn.wrap);
+
+          card.append(head, descIn, warnBox, nums);
+
+          // Barra Tope Multipropiedad (especialmente útil para WEB-MULTI)
+          let floorChk = null;
+          if (item.code === 'WEB-MULTI' || item.floorEnabled || item.floorTotal > 0) {
+            const floorBar = document.createElement('div');
+            floorBar.className = 'floor-bar';
+
+            const leftLabel = document.createElement('label');
+            leftLabel.style.display = 'inline-flex';
+            leftLabel.style.alignItems = 'center';
+            leftLabel.style.gap = '6px';
+            leftLabel.style.cursor = 'pointer';
+            floorChk = document.createElement('input');
+            floorChk.type = 'checkbox';
+            floorChk.checked = Boolean(item.floorEnabled);
+            floorChk.addEventListener('change', (e) => {
+              item.floorEnabled = e.target.checked;
+              if (item.floorEnabled && !item.floorTotal) item.floorTotal = 300000;
+              recalcFloorDiscount(item);
+              discIn.value = String(item.discountPct);
+              updateLineFooter();
+              renderAllOutputs();
+            });
+            leftLabel.append(floorChk, document.createTextNode('Aplicar Tope Multipropiedad desde $:'));
+
+            const floorIn = document.createElement('input');
+            floorIn.type = 'number';
+            floorIn.step = '5000';
+            floorIn.min = '0';
+            floorIn.className = 'input-ctrl mini-input';
+            floorIn.style.width = '120px';
+            floorIn.value = String(item.floorTotal || 300000);
+            floorIn.addEventListener('input', (e) => {
+              item.floorTotal = Number(e.target.value) || 0;
+              item.floorEnabled = true;
+              floorChk.checked = true;
+              recalcFloorDiscount(item);
+              discIn.value = String(item.discountPct);
+              updateLineFooter();
+              renderAllOutputs();
+            });
+
+            floorBar.append(leftLabel, floorIn);
+            card.appendChild(floorBar);
+          }
+
+          const lineFoot = document.createElement('div');
+          lineFoot.className = 'line-footer-bar';
+          function updateLineFooter() {
+            const imp = computeLineImport(item);
+            lineFoot.innerHTML = `<span>Importe línea neto: <strong style="color:#DCCBAE;">${formatCLP(imp)}</strong></span>` +
+              `<span>Costo interno línea: ${formatCLP((Number(item.qty) || 0) * (Number(item.internalCost) || 0))}</span>`;
+          }
+          updateLineFooter();
+
+          card.appendChild(lineFoot);
+          container.appendChild(card);
+        });
+      }
+
+      function makeIconBtn(label, title, onClick, isDel) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `icon-btn${isDel ? ' del' : ''}`;
+        b.textContent = label;
+        b.title = title;
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      function makeNumField(label, val, step, onInput) {
+        const wrap = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.className = 'mini-label';
+        lbl.textContent = label;
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.step = step;
+        input.className = 'input-ctrl mini-input';
+        input.value = String(val ?? 0);
+        input.addEventListener('input', (e) => onInput(e.target.value));
+        wrap.append(lbl, input);
+        return { wrap, input };
+      }
+
+      function makeTextField(label, val, onInput) {
+        const wrap = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.className = 'mini-label';
+        lbl.textContent = label;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'input-ctrl mini-input';
+        input.value = val || '';
+        input.addEventListener('input', (e) => onInput(e.target.value));
+        wrap.append(lbl, input);
+        return { wrap, input };
+      }
+
+      function onItemsMutated() {
+        renderCatalogChecklist();
+        renderActiveItems();
+        renderAllOutputs();
+      }
+
+      function syncFormFromQuote() {
+        const q = STATE.quote;
+        document.getElementById('q-number').value = q.number || '';
+        document.getElementById('q-date').value = q.date || '';
+        document.getElementById('q-expiry').value = q.expiry || '';
+        document.getElementById('q-project').value = q.project || '';
+        document.getElementById('q-contact').value = q.contact || '';
+
+        document.getElementById('c-name').value = q.client.name || '';
+        document.getElementById('c-rut').value = q.client.rut || '';
+        document.getElementById('c-address').value = q.client.address || '';
+        document.getElementById('c-city').value = q.client.cityRegion || '';
+        document.getElementById('c-country').value = q.client.country || 'Chile';
+
+        document.getElementById('q-tax-mode').value = q.taxMode || 'afecta';
+        document.getElementById('q-compact-mode').value = q.compactMode || 'auto';
+        document.getElementById('q-show-accept').checked = q.showAcceptBar !== false;
+        document.getElementById('q-show-bank').checked = Boolean(q.showBankNote);
+        document.getElementById('q-bank-note').value = q.bankNote || STATE.workspace.defaultTerms.bankNote;
+        document.getElementById('bank-note-wrap').classList.toggle('hidden', !q.showBankNote);
+
+        document.getElementById('t-payment').value = q.terms.paymentText || '';
+        document.getElementById('t-warranty').value = q.terms.warrantyText || '';
+        document.getElementById('q-extra-cost').value = String(q.extraCost || 0);
+      }
+
+      function renderAllOutputs() {
+        const q = STATE.quote;
+        const totals = computeQuoteTotals(q);
+
+        // Persistir borrador automáticamente
+        try {
+          localStorage.setItem(STORAGE_KEYS.LAST_DRAFT, JSON.stringify(q));
+        } catch (_) {}
+
+        // KPIs internos
+        document.getElementById('kpi-neto').textContent = formatCLP(totals.subtotal);
+        document.getElementById('kpi-total').textContent = formatCLP(totals.total);
+        document.getElementById('kpi-cost').textContent = formatCLP(totals.estCost);
+        const marginEl = document.getElementById('kpi-margin');
+        marginEl.textContent = `${formatCLP(totals.margin)} (${Math.round(totals.marginPct)}%)`;
+        marginEl.style.color = totals.marginPct >= 50 ? 'var(--green)' : totals.marginPct >= 30 ? 'var(--amber)' : 'var(--red)';
+
+        // Preview ERP A4
+        const sheet = document.getElementById('quote-print-sheet');
+        const shouldCompact = q.compactMode === 'compact' || (q.compactMode === 'auto' && q.items.length >= 6);
+        sheet.classList.toggle('erp-compact', shouldCompact);
+
+        document.getElementById('p-number').textContent = q.number || 'COT-AD-2026-001';
+        document.getElementById('p-client-name').textContent = q.client.name || 'Cliente por definir';
+        document.getElementById('p-client-address').textContent = q.client.address || '';
+        document.getElementById('p-client-city').textContent = q.client.cityRegion || '';
+        document.getElementById('p-client-country').textContent = q.client.country || 'Chile';
+        document.getElementById('p-client-rut').textContent = q.client.rut ? `RUT: ${q.client.rut}` : '';
+
+        document.getElementById('p-date').textContent = formatDisplayDate(q.date);
+        document.getElementById('p-expiry').textContent = formatDisplayDate(q.expiry);
+        document.getElementById('p-project').textContent = q.project || 'Producción Digital e Inmobiliaria';
+        document.getElementById('p-contact').textContent = q.contact || 'Equipo Comercial AustralDrone';
+
+        // Tabla ERP
+        const tbody = document.getElementById('p-items-body');
+        tbody.innerHTML = '';
+
+        if (q.items.length === 0) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = '<td colspan="6" style="text-align:center; padding:18px; color:#9CA3AF;">Agrega servicios desde el checklist lateral para construir la cotización.</td>';
+          tbody.appendChild(emptyTr);
+        } else {
+          for (const item of q.items) {
+            const tr = document.createElement('tr');
+            const imp = computeLineImport(item);
+            const taxLabel = q.taxMode === 'exento' ? 'Exento' : q.taxMode === 'neto_sin_iva' ? 'Neto' : (item.tax || 'IVA 19% Vta');
+
+            tr.innerHTML = `
+              <td>
+                <span class="item-code">[${escapeHtml(item.code)}] ${escapeHtml(item.title)}</span>
+                <span class="item-sub">${escapeHtml(item.desc)}</span>
+              </td>
+              <td class="num">${formatCommaDec(item.qty, 2)} ${escapeHtml(item.unit)}</td>
+              <td class="num">${formatPlainNum(item.unitPrice)}</td>
+              <td class="num">${formatCommaDec(item.discountPct, 2)}</td>
+              <td class="num">${escapeHtml(taxLabel)}</td>
+              <td class="num" style="font-weight: 600;">${formatCLP(imp)}</td>
+            `;
+            tbody.appendChild(tr);
+          }
+        }
+
+        // Totales ERP
+        const totTable = document.getElementById('p-totals-table');
+        if (q.taxMode === 'exento') {
+          totTable.innerHTML = `
+            <tr class="row-total">
+              <td class="erp-totals-label">Total Exento</td>
+              <td class="erp-totals-val">${formatCLP(totals.subtotal)}</td>
+            </tr>
+          `;
+          document.getElementById('p-footer-tax-label').textContent = 'Factura Exenta SII:';
+        } else if (q.taxMode === 'neto_sin_iva') {
+          totTable.innerHTML = `
+            <tr class="row-total">
+              <td class="erp-totals-label">Total Neto (+IVA)</td>
+              <td class="erp-totals-val">${formatCLP(totals.subtotal)}</td>
+            </tr>
+          `;
+          document.getElementById('p-footer-tax-label').textContent = 'Factura Afecta SII:';
+        } else {
+          let rowsHtml = `
+            <tr>
+              <td class="erp-totals-label">Subtotal</td>
+              <td class="erp-totals-val">${formatCLP(totals.subtotal)}</td>
+            </tr>
+          `;
+          if (totals.netoExento !== 0) {
+            rowsHtml += `
+              <tr>
+                <td class="erp-totals-label" style="font-weight:500; color:#4B5563;">Tramo Exento</td>
+                <td class="erp-totals-val" style="color:#4B5563;">${formatCLP(totals.netoExento)}</td>
+              </tr>
+            `;
+          }
+          rowsHtml += `
+            <tr>
+              <td class="erp-totals-label" style="font-weight: 500; color: #4B5563;">IVA 19%</td>
+              <td class="erp-totals-val" style="color: #4B5563;">${formatCLP(totals.iva)}</td>
+            </tr>
+            <tr class="row-total">
+              <td class="erp-totals-label">Total</td>
+              <td class="erp-totals-val">${formatCLP(totals.total)}</td>
+            </tr>
+          `;
+          totTable.innerHTML = rowsHtml;
+          document.getElementById('p-footer-tax-label').textContent = 'Factura Afecta SII:';
+        }
+
+        // Condiciones y cajas inferiores
+        document.getElementById('p-pay-title').textContent = q.terms.paymentTitle;
+        document.getElementById('p-pay-text').textContent = q.terms.paymentText;
+        document.getElementById('p-war-title').textContent = q.terms.warrantyTitle;
+        document.getElementById('p-war-text').textContent = q.terms.warrantyText;
+
+        const bankEl = document.getElementById('p-bank-box');
+        bankEl.classList.toggle('hidden', !q.showBankNote);
+        if (q.showBankNote) {
+          bankEl.innerHTML = `<strong>Datos Facturación / Transferencia:</strong> ${escapeHtml(q.bankNote || '')}`;
+        }
+
+        const acceptEl = document.getElementById('p-accept-bar');
+        acceptEl.classList.toggle('hidden', q.showAcceptBar === false);
+        document.getElementById('p-accept-rut').textContent = q.client.rut ? `RUT ${q.client.rut}` : 'RUT Cliente _________________';
+
+        checkA4Fit();
+        applyPreviewZoom();
+      }
+
+      function checkA4Fit() {
+        const page = document.getElementById('quote-print-sheet');
+        const badge = document.getElementById('pdf-fit-badge');
+        const overflows = page.scrollHeight > page.clientHeight + 2;
+        if (overflows) {
+          badge.textContent = 'Aviso: Excede 1 hoja (Activa Compacto o resume texto)';
+          badge.style.color = '#FCA5A5';
+          badge.style.borderColor = 'rgba(248, 113, 113, 0.5)';
+        } else {
+          badge.textContent = 'Página 1 / 1 OK';
+          badge.style.color = '#34D399';
+          badge.style.borderColor = 'rgba(52, 211, 153, 0.35)';
+        }
+      }
+
+      function applyPreviewZoom() {
+        const vp = document.getElementById('preview-viewport');
+        const wrap = document.getElementById('preview-scale-wrap');
+        const sel = document.getElementById('preview-zoom').value;
+        const pagePxWidth = 794; // ~210mm at 96dpi
+        let scale = 1;
+        if (sel === 'auto') {
+          const avail = Math.max(320, vp.clientWidth - 48);
+          scale = Math.min(0.92, Math.max(0.45, avail / pagePxWidth));
+        } else {
+          scale = Number(sel) || 0.78;
+        }
+        wrap.style.transform = `scale(${scale})`;
+        const scaledH = Math.round(1123 * scale);
+        wrap.style.marginBottom = `-${Math.max(0, 1123 - scaledH)}px`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ==================== HISTORIAL Y EXPORTACIÓN ====================
+      function updateHistoryCount() {
+        document.getElementById('history-count').textContent = String(STATE.savedQuotes.length);
+      }
+
+      async function saveCurrentQuote() {
+        const q = JSON.parse(JSON.stringify(STATE.quote));
+        const totals = computeQuoteTotals(q);
+        q._total = totals.total;
+        q._subtotal = totals.subtotal;
+        q.savedAt = Date.now();
+        if (!q.id) q.id = `qt-${Date.now()}`;
+
+        const idx = STATE.savedQuotes.findIndex((x) => x.id === q.id);
+        if (idx >= 0) STATE.savedQuotes[idx] = q;
+        else STATE.savedQuotes.unshift(q);
+
+        localStorage.setItem(STORAGE_KEYS.QUOTES, JSON.stringify(STATE.savedQuotes));
+        updateHistoryCount();
+
+        if (STATE.workspace.storageMode === 'supabase') {
+          try {
+            await apiFetch('save_quote', { method: 'POST', body: { quote: q } });
+            showToast('Cotización guardada localmente y en nube Vercel.');
+            return;
+          } catch (_) {}
+        }
+        showToast('Cotización guardada en historial del navegador.');
+      }
+
+      function renderHistoryModal() {
+        const list = document.getElementById('history-list');
+        list.innerHTML = '';
+        if (STATE.savedQuotes.length === 0) {
+          list.innerHTML = '<div style="text-align:center; padding:24px; color:var(--text-muted);">Aún no hay cotizaciones guardadas. Presiona "Guardar Cotización".</div>';
+          return;
+        }
+        for (const q of STATE.savedQuotes) {
+          const row = document.createElement('div');
+          row.className = 'history-row';
+          const info = document.createElement('div');
+          const clientName = (q.client && q.client.name) || 'Sin cliente';
+          info.innerHTML = `
+            <div style="font-weight:700; font-size:13px; color:#fff;">${escapeHtml(q.number || 'S/N')} — ${escapeHtml(clientName)}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.project || '')} • ${formatDisplayDate(q.date)} • Total: <strong style="color:var(--sand);">${formatCLP(q._total || 0)}</strong></div>
+          `;
+          const btns = document.createElement('div');
+          btns.style.display = 'flex';
+          btns.style.gap = '6px';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'btn-sm gold';
+          loadBtn.textContent = 'Abrir';
+          loadBtn.addEventListener('click', () => {
+            STATE.quote = JSON.parse(JSON.stringify(q));
+            document.getElementById('history-modal').classList.add('hidden');
+            syncFormFromQuote();
+            renderCatalogChecklist();
+            renderActiveItems();
+            renderAllOutputs();
+            showToast(`Cargada ${q.number}`);
+          });
+
+          const dupBtn = document.createElement('button');
+          dupBtn.type = 'button';
+          dupBtn.className = 'btn-sm';
+          dupBtn.textContent = 'Duplicar Folio';
+          dupBtn.addEventListener('click', () => {
+            const copy = JSON.parse(JSON.stringify(q));
+            copy.id = `qt-${Date.now()}`;
+            copy.number = getNextFolio();
+            copy.date = toIsoDate(new Date());
+            copy.expiry = addDaysIso(copy.date, 15);
+            STATE.quote = copy;
+            document.getElementById('history-modal').classList.add('hidden');
+            syncFormFromQuote();
+            renderCatalogChecklist();
+            renderActiveItems();
+            renderAllOutputs();
+            showToast(`Duplicada como ${copy.number}`);
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-sm danger';
+          delBtn.textContent = 'Eliminar';
+          delBtn.addEventListener('click', async () => {
+            STATE.savedQuotes = STATE.savedQuotes.filter((x) => x.id !== q.id);
+            localStorage.setItem(STORAGE_KEYS.QUOTES, JSON.stringify(STATE.savedQuotes));
+            if (STATE.workspace.storageMode === 'supabase') {
+              apiFetch('delete_quote', { method: 'POST', body: { id: q.id } }).catch(() => {});
+            }
+            updateHistoryCount();
+            renderHistoryModal();
+          });
+
+          btns.append(loadBtn, dupBtn, delBtn);
+          row.append(info, btns);
+          list.appendChild(row);
+        }
+      }
+
+      // ==================== BINDING EVENTOS ====================
+      function bindEventsOnce() {
+        if (uiBound) return;
+        uiBound = true;
+
+        const bindInput = (id, setter) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            setter(e.target.value);
+            renderAllOutputs();
+          });
+        };
+
+        bindInput('q-number', (v) => (STATE.quote.number = v));
+        bindInput('q-date', (v) => (STATE.quote.date = v));
+        bindInput('q-expiry', (v) => (STATE.quote.expiry = v));
+        bindInput('q-project', (v) => (STATE.quote.project = v));
+        bindInput('q-contact', (v) => (STATE.quote.contact = v));
+
+        bindInput('c-name', (v) => (STATE.quote.client.name = v));
+        bindInput('c-rut', (v) => (STATE.quote.client.rut = v));
+        bindInput('c-address', (v) => (STATE.quote.client.address = v));
+        bindInput('c-city', (v) => (STATE.quote.client.cityRegion = v));
+        bindInput('c-country', (v) => (STATE.quote.client.country = v));
+
+        bindInput('t-payment', (v) => (STATE.quote.terms.paymentText = v));
+        bindInput('t-warranty', (v) => (STATE.quote.terms.warrantyText = v));
+        bindInput('q-bank-note', (v) => (STATE.quote.bankNote = v));
+        bindInput('q-extra-cost', (v) => (STATE.quote.extraCost = Number(v) || 0));
+
+        document.getElementById('q-tax-mode').addEventListener('change', (e) => {
+          STATE.quote.taxMode = e.target.value;
+          renderAllOutputs();
+        });
+        document.getElementById('q-compact-mode').addEventListener('change', (e) => {
+          STATE.quote.compactMode = e.target.value;
+          renderAllOutputs();
+        });
+        document.getElementById('q-show-accept').addEventListener('change', (e) => {
+          STATE.quote.showAcceptBar = e.target.checked;
+          renderAllOutputs();
+        });
+        document.getElementById('q-show-bank').addEventListener('change', (e) => {
+          STATE.quote.showBankNote = e.target.checked;
+          document.getElementById('bank-note-wrap').classList.toggle('hidden', !e.target.checked);
+          renderAllOutputs();
+        });
+
+        document.getElementById('catalog-search').addEventListener('input', (e) => {
+          STATE.searchTerm = e.target.value;
+          renderCatalogChecklist();
+        });
+
+        document.getElementById('preset-select').addEventListener('change', (e) => {
+          const presetId = e.target.value;
+          if (!presetId) return;
+          const preset = STATE.workspace.presets.find((p) => p.id === presetId);
+          if (!preset) return;
+          STATE.quote = buildQuoteFromPreset(preset);
+          syncFormFromQuote();
+          renderCatalogChecklist();
+          renderActiveItems();
+          renderAllOutputs();
+          e.target.value = '';
+          showToast(`Plantilla "${preset.name}" cargada.`);
+        });
+
+        document.getElementById('btn-new-quote').addEventListener('click', () => {
+          const blank = STATE.workspace.presets.find((p) => p.id === 'blank') || STATE.workspace.presets[0];
+          STATE.quote = buildQuoteFromPreset(blank);
+          STATE.quote.number = getNextFolio();
+          syncFormFromQuote();
+          renderCatalogChecklist();
+          renderActiveItems();
+          renderAllOutputs();
+          showToast(`Nueva cotización ${STATE.quote.number}`);
+        });
+
+        document.getElementById('btn-auto-folio').addEventListener('click', () => {
+          STATE.quote.number = getNextFolio();
+          document.getElementById('q-number').value = STATE.quote.number;
+          renderAllOutputs();
+        });
+
+        document.getElementById('btn-today-15').addEventListener('click', () => {
+          const today = toIsoDate(new Date());
+          STATE.quote.date = today;
+          STATE.quote.expiry = addDaysIso(today, 15);
+          document.getElementById('q-date').value = today;
+          document.getElementById('q-expiry').value = STATE.quote.expiry;
+          renderAllOutputs();
+        });
+
+        document.getElementById('btn-add-custom').addEventListener('click', () => {
+          const customTemplate = STATE.workspace.catalog.find((c) => c.code === 'ITEM-CUSTOM');
+          STATE.quote.items.push(
+            customTemplate
+              ? catalogItemToLine(customTemplate)
+              : {
+                  uid: `ln-${Date.now()}`,
+                  code: 'SERV-ESP',
+                  title: 'Servicio Especial Personalizado',
+                  desc: 'Descripción técnica editable del servicio.',
+                  qty: 1,
+                  unit: 'Serv.',
+                  unitPrice: 0,
+                  discountPct: 0,
+                  floorEnabled: false,
+                  floorTotal: 0,
+                  tax: 'IVA 19% Vta',
+                  internalCost: 0,
+                }
+          );
+          onItemsMutated();
+        });
+
+        document.getElementById('btn-clear-items').addEventListener('click', () => {
+          STATE.quote.items = [];
+          onItemsMutated();
+        });
+
+        document.getElementById('preview-zoom').addEventListener('change', applyPreviewZoom);
+        window.addEventListener('resize', applyPreviewZoom);
+
+        document.getElementById('btn-print-pdf').addEventListener('click', () => {
+          const prevTitle = document.title;
+          const cleanSlug = (STATE.quote.project || STATE.quote.client.name || 'Cliente')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-zA-Z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+            .slice(0, 32);
+          document.title = `Cotizacion-${STATE.quote.number || 'AD'}-${cleanSlug}`;
+          window.print();
+          setTimeout(() => {
+            document.title = prevTitle;
+          }, 800);
+        });
+
+        document.getElementById('btn-copy-wa').addEventListener('click', async () => {
+          const q = STATE.quote;
+          const tot = computeQuoteTotals(q);
+          const lines = q.items.map((it) => `- [${it.code}] ${it.title}: ${formatCLP(computeLineImport(it))} neto`).join('\n');
+          const msg = [
+            `*AUSTRALDRONE SPA — ${q.number}*`,
+            `Cliente: ${q.client.name || 'Por confirmar'}${q.client.rut ? ` (RUT ${q.client.rut})` : ''}`,
+            `Proyecto: ${q.project}`,
+            '',
+            '*Detalle de servicios:*',
+            lines || '- Sin ítems',
+            '',
+            q.taxMode === 'afecta'
+              ? `Subtotal Neto: ${formatCLP(tot.subtotal)}\nIVA 19%: ${formatCLP(tot.iva)}\n*Total con IVA: ${formatCLP(tot.total)}*`
+              : `*Total: ${formatCLP(tot.total)}*`,
+            `Vigencia hasta: ${formatDisplayDate(q.expiry)}`,
+            'Consultas: www.australdrone.cl | +56 9 8749 1964',
+          ].join('\n');
+          try {
+            await navigator.clipboard.writeText(msg);
+            showToast('Resumen comercial copiado para WhatsApp.');
+          } catch (_) {
+            showToast('No se pudo copiar automáticamente al portapapeles.');
+          }
+        });
+
+        document.getElementById('btn-save-quote').addEventListener('click', saveCurrentQuote);
+
+        document.getElementById('btn-open-history').addEventListener('click', () => {
+          renderHistoryModal();
+          document.getElementById('history-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-history').addEventListener('click', () => {
+          document.getElementById('history-modal').classList.add('hidden');
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(STATE.savedQuotes, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `australdrone-cotizaciones-${toIsoDate(new Date())}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const imported = JSON.parse(String(reader.result || '[]'));
+              if (!Array.isArray(imported)) throw new Error('Formato inválido');
+              loadSavedQuotes(imported);
+              localStorage.setItem(STORAGE_KEYS.QUOTES, JSON.stringify(STATE.savedQuotes));
+              updateHistoryCount();
+              renderHistoryModal();
+              showToast(`Importadas ${imported.length} cotizaciones.`);
+            } catch (_) {
+              showToast('Archivo de respaldo inválido.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          STATE.token = '';
+          STATE.workspace = null;
+          sessionStorage.removeItem(STORAGE_KEYS.SESSION_TOKEN);
+          document.getElementById('workspace-view').classList.add('hidden');
+          document.getElementById('login-view').classList.remove('hidden');
+          showToast('Sesión cerrada.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
