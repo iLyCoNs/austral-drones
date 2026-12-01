@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="AGq1xu6dbUdurv-RqKOYuRWFprQI91zmqoDrL4ZDGlE" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="geo.region" content="CL-LL" />
+    <meta name="geo.placename" content="Puerto Montt, Región de Los Lagos, Chile" />
+
+    <title>Agenda Climática de Vuelo Dron | Simula Mapa, Clima y Fecha en Chile - Austral Drone</title>
+    <meta name="description" content="Simula el agendamiento de tu grabación con dron 4K o MasterPlan 360° en Chile. Ubica un pin en tu parcela o propiedad, consulta viento por altura (10m/80m), ráfagas, lluvia y hora dorada para los próximos 7 a 14 días reales o pre-reserva el mes completo.">
+    <meta name="keywords" content="clima para volar drones chile, viento para drones puerto montt, agendar grabacion con dron puerto varas, simulador clima drone chile, hora dorada puerto montt, condiciones vuelo dron sur de chile">
+    <link rel="canonical" href="https://australdrone.cl/agenda.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:url" content="https://australdrone.cl/agenda.html">
+    <meta property="og:title" content="Agenda Climática de Vuelo Dron | Simula Pin y Clima Real - Austral Drone">
+    <meta property="og:description" content="Pon un pin sobre tu terreno en el mapa y simula al instante los mejores días y horarios operacionales de vuelo con datos climáticos reales para Chile.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png">
+
+    <link rel="icon" type="image/png" sizes="512x512" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
+    <link rel="apple-touch-icon" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Simulador de Agendamiento Climático de Vuelo Dron — Austral Drone",
+      "url": "https://australdrone.cl/agenda.html",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-CL",
+      "description": "Herramienta interactiva de simulación de agenda y condiciones operacionales de vuelo para drones DJI en Chile basada en coordenadas GPS exactas y pronóstico horario real (viento 10m/80m, ráfagas, lluvia, visibilidad, luz solar y Kp).",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "Austral Drone SpA",
+        "url": "https://australdrone.cl/",
+        "telephone": "+56987491964",
+        "email": "info@australdrone.cl",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Puerto Montt",
+          "addressRegion": "Región de Los Lagos",
+          "addressCountry": "CL"
+        }
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAF9; color: #1F2937; overflow-x: hidden; }
+        .font-orbitron { font-family: 'Montserrat', sans-serif; }
+        .mac-dock-wrapper { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 96%; max-width: 1220px; }
+        .mac-dock {
+            display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.75rem; border-radius: 9999px;
+            background: rgba(24, 28, 34, 0.80); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.28);
+        }
+        .dock-text { color: rgba(255,255,255,0.85); transition: color 0.25s; }
+        .dock-text:hover { color: #FFFFFF; }
+        .btn-luxury-sand { background: linear-gradient(135deg, #DCCBAE 0%, #CBB99C 100%); color: #111827; box-shadow: 0 4px 15px rgba(220,203,174,0.3); }
+        #drone-map { height: 390px; width: 100%; border-radius: 1.25rem; z-index: 10; }
+        @media (min-width: 1024px) { #drone-map { height: 430px; } }
+        .leaflet-container { font-family: 'Inter', sans-serif; background: #0f172a; }
+        .day-card { transition: all 0.2s ease; cursor: pointer; }
+        .day-card:hover { transform: translateY(-2px); }
+        .day-card.active { ring: 2px; border-color: #111827 !important; box-shadow: 0 10px 25px rgba(17,24,39,0.12); transform: translateY(-2px); }
+        .hour-pill { transition: all 0.18s ease; cursor: pointer; }
+        .hour-pill.active { outline: 2px solid #111827; outline-offset: 2px; font-weight: 700; transform: scale(1.03); }
+        .stat-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 1rem; padding: 0.9rem; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
+        .status-op { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+        .status-warn { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+        .status-no { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+        .status-tentative { background: #F8FAFC; color: #334155; border-color: #CBD5E1; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVEGACIÓN SUPERIOR -->
+    <div class="mac-dock-wrapper">
+        <nav class="mac-dock">
+            <a href="index.html" class="flex items-center bg-white px-3.5 py-1.5 rounded-full shadow-sm shrink-0">
+                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
+                <span class="font-orbitron text-[10px] sm:text-xs font-extrabold tracking-tight text-gray-900 pl-2.5 ml-2.5 border-l border-gray-300">
+                    AUSTRAL<span class="text-[#8CA3B0] font-normal">DRONE.CL</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-4 px-2">
+                <a href="index.html" class="font-orbitron text-[10px] font-semibold dock-text tracking-wider">INICIO</a>
+                <a href="masterplan360.html" class="font-orbitron text-[10px] font-bold text-[#FFD700] tracking-wider flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3 h-3"></i> MASTERPLAN
+                </a>
+                <a href="ai-solutions.html" class="font-orbitron text-[10px] font-bold text-purple-300 tracking-wider">SIN CORREDORA</a>
+                <a href="#simulador" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-orbitron text-[10px] font-bold text-emerald-300 tracking-wider flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> AGENDA CLIMA
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="index.html#cotizador" class="hidden sm:inline-flex px-3.5 py-2 rounded-full border border-white/15 text-white/90 hover:text-white font-orbitron text-[10px] font-semibold tracking-wider">COTIZADOR</a>
+                <a href="https://wa.me/56987491964" target="_blank" class="btn-luxury-sand px-4 py-2 rounded-full font-bold text-[10px] font-orbitron tracking-widest">WHATSAPP</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HERO COMPACTO -->
+    <header class="pt-28 pb-10 px-4 sm:px-6 bg-gradient-to-b from-white via-[#F9FAFB] to-[#F3F4F6] border-b border-gray-200">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-orbitron text-[10px] font-bold uppercase tracking-[0.2em] text-gray-700">Radar &amp; Simulador de Vuelo Chile &bull; Datos Horarios Reales</span>
+            </div>
+            <h1 class="font-orbitron text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight max-w-4xl mx-auto">
+                SIMULA TU <span class="text-[#059669]">AGENDAMIENTO DE VUELO</span> CON CLIMA REAL EN EL MAPA
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                Ubica un pin exacto sobre tu parcela, casa o loteo en Chile, evalúa <strong class="text-gray-900">viento a 10 m y 80 m, ráfagas, lluvia, visibilidad y Hora Dorada</strong> para los próximos <strong>7 a 14 días</strong> (o pre-reserva otra fecha del mes con Garantía Climática sin costo) y envía tu simulación lista por WhatsApp o correo.
+            </p>
+        </div>
+    </header>
+
+    <!-- ALERTA ENVÍO CORREO -->
+    <div id="sent-banner" class="hidden max-w-6xl mx-auto px-4 sm:px-6 mt-6">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-center justify-between gap-4 text-emerald-900 text-sm">
+            <div class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                <span><strong>¡Simulación enviada con éxito a info@australdrone.cl!</strong> Revisaremos tu ventana climática y te responderemos a la brevedad.</span>
+            </div>
+            <button type="button" onclick="document.getElementById('sent-banner').classList.add('hidden')" class="text-xs font-bold underline">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- SIMULADOR PRINCIPAL -->
+    <main id="simulador" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+        <!-- PASO 1: MAPA + UBICACIÓN -->
+        <section class="bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                <div>
+                    <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Paso 1 &bull; Ubicación GPS del Proyecto</span>
+                    <h2 class="font-orbitron text-xl sm:text-2xl font-bold text-gray-900 mt-2">Coloca el pin donde quieres volar</h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1">Haz clic o arrastra el pin sobre tu terreno, busca una localidad de Chile o elige una zona rápida.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-layer-sat" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-900 text-white transition-all flex items-center gap-1.5">
+                        <i data-lucide="satellite" class="w-3.5 h-3.5"></i> Satélite
+                    </button>
+                    <button type="button" id="btn-layer-osm" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all flex items-center gap-1.5">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i> Mapa Calles
+                    </button>
+                    <button type="button" id="btn-my-gps" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all flex items-center gap-1.5">
+                        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i> Mi GPS
+                    </button>
+                </div>
+            </div>
+
+            <!-- BUSCADOR Y ACCESOS RÁPIDOS -->
+            <div class="grid lg:grid-cols-12 gap-4 mb-4">
+                <div class="lg:col-span-5 relative">
+                    <div class="flex gap-2">
+                        <input id="location-search" type="text" placeholder="Buscar sector o comuna en Chile (ej. Puerto Varas, Castro, Ensenada...)" class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
+                        <button type="button" id="btn-search-loc" class="px-4 py-2.5 bg-gray-900 hover:bg-emerald-700 text-white rounded-xl text-xs font-orbitron font-bold transition-colors shrink-0">Buscar</button>
+                    </div>
+                    <div id="search-results" class="hidden absolute left-0 right-0 top-12 bg-white border border-gray-200 rounded-xl shadow-xl z-50 divide-y divide-gray-100 max-h-60 overflow-y-auto"></div>
+                </div>
+                <div class="lg:col-span-7 flex flex-wrap items-center gap-1.5" id="preset-communes"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 relative">
+                    <div id="drone-map" class="border border-gray-200 shadow-inner"></div>
+                </div>
+
+                <!-- FICHA DE UBICACIÓN Y LOGÍSTICA -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5">
+                        <div class="text-[11px] font-orbitron font-bold uppercase tracking-wider text-gray-500 mb-1">Pin Seleccionado</div>
+                        <div id="pin-title" class="text-lg font-bold text-gray-900">Puerto Varas</div>
+                        <div id="pin-coords" class="text-xs text-gray-500 font-mono mt-0.5">-41.3177, -72.9854</div>
+                        <div class="mt-3 pt-3 border-t border-gray-200 flex items-center justify-between text-xs">
+                            <span class="text-gray-600">Distancia base P. Montt:</span>
+                            <strong id="pin-distance" class="text-gray-900">~21 km</strong>
+                        </div>
+                        <div class="mt-2 flex items-center justify-between text-xs">
+                            <span class="text-gray-600">Logística Operacional ref.:</span>
+                            <strong id="pin-logistics" class="text-emerald-700">+$10.000 CLP</strong>
+                        </div>
+                        <p id="pin-logistics-note" class="text-[11px] text-gray-500 mt-2 leading-snug">
+                            Tarifa operacional unificada sujeta a confirmación exacta de ruta. Garantía climática incluida sin costo.
+                        </p>
+                        <a id="pin-gmaps" href="https://www.google.com/maps?q=-41.3177,-72.9854" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir pin en Google Maps
+                        </a>
+                    </div>
+
+                    <div class="bg-[#0F172A] text-white rounded-2xl p-5 shadow-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-orbitron font-bold uppercase tracking-wider text-[#DCCBAE]">Recomendación Automática</span>
+                            <i data-lucide="sparkles" class="w-4 h-4 text-[#DCCBAE]"></i>
+                        </div>
+                        <p id="best-window-text" class="text-xs text-gray-300 leading-relaxed mb-3">Calculando mejor ventana de vuelo para tu pin...</p>
+                        <button type="button" id="btn-jump-best" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-orbitron text-[11px] font-bold uppercase tracking-wider transition-all">
+                            Saltar al Mejor Día y Hora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 2 Y 3: CALENDARIO + CLIMA DETALLADO TIPO DRONE WEATHER -->
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA: CALENDARIO + HORAS -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-7 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Paso 2 &bull; Ventana Climática y Horario</span>
+                        <h2 class="font-orbitron text-lg sm:text-xl font-bold text-gray-900 mt-2">Elige Día y Bloque Horario</h2>
+                    </div>
+                    <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200 self-start">
+                        <button type="button" data-range="7" class="range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm">7 Días</button>
+                        <button type="button" data-range="14" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900">14 Días</button>
+                        <button type="button" data-range="30" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900">Mes (30d)</button>
+                    </div>
+                </div>
+
+                <!-- LEYENDA SEMÁFORO -->
+                <div class="flex flex-wrap gap-3 text-[11px] font-medium text-gray-600 bg-gray-50 px-3.5 py-2.5 rounded-xl border border-gray-100">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Operacional (viento y lluvia óptimos)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Precaución (ráfagas o nubes bajas)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> No Operacional (lluvia o viento fuerte)</span>
+                </div>
+
+                <!-- GRID DE DÍAS -->
+                <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+
+                <!-- SELECTOR DE HORAS DEL DÍA SELECCIONADO -->
+                <div class="pt-4 border-t border-gray-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 id="hours-title" class="font-orbitron text-xs font-bold uppercase tracking-wider text-gray-800">Horas disponibles</h3>
+                        <span id="sun-window-badge" class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200"></span>
+                    </div>
+                    <div id="hours-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: DASHBOARD MÉTRICAS + FORMULARIO SIMULACIÓN -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- TABLERO CLIMA DRONE WEATHER CHILE -->
+                <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-6">
+                    <div id="verdict-banner" class="rounded-2xl border p-4 mb-4 status-op">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="verdict-badge" class="font-orbitron text-xs font-extrabold uppercase tracking-wider">OPERACIONAL</span>
+                            <span id="verdict-datetime" class="text-xs font-semibold">Cargando...</span>
+                        </div>
+                        <p id="verdict-desc" class="text-xs mt-1.5 leading-relaxed">Consultando datos reales de viento por altura, ráfagas y precipitación...</p>
+                    </div>
+
+                    <div id="weather-metrics-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Viento 10m</div>
+                            <div id="m-wind10" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-winddir" class="text-[11px] text-gray-500">Dir: --</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Viento 80m (Dron)</div>
+                            <div id="m-wind80" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-wind120" class="text-[11px] text-gray-500">120m: --</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Ráfagas Máx.</div>
+                            <div id="m-gust" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div class="text-[11px] text-gray-500">Límite seg.: &lt; 42 km/h</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Lluvia / Prob.</div>
+                            <div id="m-rain" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-rainprob" class="text-[11px] text-gray-500">Prob: --</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Nubes &amp; Visib.</div>
+                            <div id="m-cloud" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-vis" class="text-[11px] text-gray-500">Visib: --</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Temp / Rocío</div>
+                            <div id="m-temp" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-hum" class="text-[11px] text-gray-500">Hum: --</div>
+                        </div>
+                        <div class="stat-card col-span-2 sm:col-span-2">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Ventana Solar / Hora Dorada</div>
+                            <div id="m-sun" class="text-sm font-bold text-gray-900 mt-1">--</div>
+                            <div id="m-uv" class="text-[11px] text-gray-500 mt-0.5">Índice UV: --</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">KP Index (NOAA)</div>
+                            <div id="m-kp" class="text-lg font-extrabold text-gray-900 mt-0.5">--</div>
+                            <div id="m-kpnote" class="text-[11px] text-gray-500">GPS Solar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASO 3: SOLICITAR / SIMULAR AGENDAMIENTO -->
+                <div class="bg-[#111827] text-white rounded-3xl p-6 shadow-xl border border-gray-800">
+                    <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-[#DCCBAE]">Paso 3 &bull; Enviar Simulación de Agenda</span>
+                    <h3 class="font-orbitron text-lg font-bold mt-1 mb-4">Coordinar este Pin y Horario</h3>
+
+                    <form id="sim-form" action="https://formsubmit.co/info@australdrone.cl" method="POST" class="space-y-3.5">
+                        <input type="hidden" name="_subject" value="Nueva Simulación de Agendamiento Climático - AustralDrone.cl">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="https://australdrone.cl/agenda.html?enviado=1">
+                        <input type="hidden" id="f-hidden-summary" name="simulacion_completa" value="">
+
+                        <div>
+                            <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Nombre</label>
+                            <input id="f-name" name="nombre" type="text" required placeholder="Ej. Rodrigo Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu WhatsApp / Teléfono</label>
+                                <input id="f-phone" name="telefono" type="tel" required placeholder="+56 9 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Servicio / Tramo</label>
+                                <select id="f-service" name="servicio" class="w-full px-3 py-2.5 rounded-xl bg-[#1F2937] border border-white/15 text-xs text-white focus:outline-none focus:border-[#DCCBAE]">
+                                    <option value="Grabación Dron hasta 5.000 m² ($59.999)" data-price="59999">Sitio hasta 5.000 m² ($59.999)</option>
+                                    <option value="Pack Parcelas 4K 0,5 a 2 ha ($129.999)" data-price="129999" selected>Pack Parcelas 4K 0,5-2 ha ($129.999)</option>
+                                    <option value="Campo 2 a 5 ha ($199.999)" data-price="199999">Campo 2 a 5 ha ($199.999)</option>
+                                    <option value="Campo 5 a 20 ha ($299.999)" data-price="299999">Campo 5 a 20 ha ($299.999)</option>
+                                    <option value="Cinematográfico + Deslindes ($220.000)" data-price="220000">Cinematográfico 4K ($220.000)</option>
+                                    <option value="Tour FPV / Cabañas ($260.000)" data-price="260000">FPV / Cabañas ($260.000)</option>
+                                    <option value="Pack Dueño Pro Sin Corredora ($320.000)" data-price="320000">Pack Dueño Pro Web + Dron ($320.000)</option>
+                                    <option value="MasterPlan 360° Loteo (desde $490.000)" data-price="490000">MasterPlan 360° (desde $490.000)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- RESUMEN EN VIVO -->
+                        <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5 text-xs space-y-1">
+                            <div class="text-[10px] font-orbitron font-bold uppercase tracking-wider text-[#DCCBAE] mb-1">Resumen Simulado</div>
+                            <div id="sum-line-loc" class="text-gray-200">📍 Ubicación: --</div>
+                            <div id="sum-line-time" class="text-gray-200">📅 Ventana: --</div>
+                            <div id="sum-line-wx" class="text-gray-200">🌦️ Condición: --</div>
+                            <div id="sum-line-est" class="text-emerald-400 font-bold pt-1">💰 Estimado ref.: --</div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <a id="btn-send-wa" href="https://wa.me/56987491964" target="_blank" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-emerald-400 text-[#0A192F] font-orbitron font-bold text-[11px] uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp
+                            </a>
+                            <button type="submit" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-orbitron font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="mail" class="w-4 h-4"></i> Enviar por Correo
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-gray-400 text-center">Contacto oficial: +56 9 8749 1964 &bull; info@australdrone.cl</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTA TÉCNICA DE CONFIANZA -->
+        <section class="bg-white rounded-2xl border border-gray-200 p-5 text-xs text-gray-600 leading-relaxed flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <strong class="text-gray-900">Nota operacional en el Sur de Chile:</strong> Los próximos <strong>7 a 14 días</strong> muestran el pronóstico horario real de Open-Meteo (viento a 10 m, 80 m, ráfagas, nubosidad y lluvia) junto al índice Kp de la NOAA. Las fechas posteriores del mes se muestran como <strong>pre-reserva tentativa</strong> y se revalidan climáticamente 7 días antes, siempre cubiertas por nuestra <strong>Garantía Climática de reagendamiento sin costo</strong>.
+            </div>
+            <a href="index.html#precios" class="shrink-0 px-4 py-2 rounded-full bg-gray-900 text-white font-orbitron text-[10px] font-bold uppercase tracking-wider hover:bg-emerald-700 transition-colors">Ver Tarifas Completas</a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-200 py-10 px-6 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div><strong class="font-orbitron text-gray-900">AUSTRALDRONE.CL</strong> &bull; Puerto Montt, Región de Los Lagos</div>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="https://wa.me/56987491964" target="_blank" class="hover:text-emerald-700 font-semibold">+56 9 8749 1964</a>
+                <a href="mailto:info@australdrone.cl" class="hover:text-gray-900 font-semibold">info@australdrone.cl</a>
+                <a href="index.html" class="hover:text-gray-900">Inicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        if (new URLSearchParams(location.search).get('enviado') === '1') {
+            document.getElementById('sent-banner').classList.remove('hidden');
+        }
+
+        const BASE_COORDS = { lat: -41.4693, lon: -72.9424 };
+        const PRESET_ROUTES = [
+            { name: 'Puerto Montt', lat: -41.4693, lon: -72.9424, km: 6, fee: 0 },
+            { name: 'Puerto Varas', lat: -41.3177, lon: -72.9854, km: 21, fee: 10000 },
+            { name: 'Llanquihue', lat: -41.2583, lon: -73.0086, km: 29, fee: 15000 },
+            { name: 'Frutillar', lat: -41.1269, lon: -73.0606, km: 46, fee: 40000 },
+            { name: 'Ensenada', lat: -41.2094, lon: -72.5361, km: 63, fee: 45000 },
+            { name: 'Calbuco', lat: -41.7731, lon: -73.1303, km: 57, fee: 45000 },
+            { name: 'Ancud (Chiloé)', lat: -41.8682, lon: -73.8286, km: 96, fee: 100000 },
+            { name: 'Castro (Chiloé)', lat: -42.4824, lon: -73.7642, km: 165, fee: 155000 },
+            { name: 'Osorno', lat: -40.5739, lon: -73.1335, km: 108, fee: 80000 },
+            { name: 'Valdivia', lat: -39.8142, lon: -73.2459, km: 210, fee: 155000 },
+            { name: 'Pucón / Villarrica', lat: -39.2822, lon: -71.9543, km: 330, fee: 275000 },
+            { name: 'Temuco', lat: -38.7359, lon: -72.5904, km: 342, fee: 280000 }
+        ];
+
+        const STATE = {
+            lat: -41.3177,
+            lon: -72.9854,
+            label: 'Puerto Varas',
+            logisticsFee: 10000,
+            distanceKm: 21,
+            rangeDays: 7,
+            selectedDate: '',
+            selectedHour: 11,
+            hourlyByDate: {},
+            dailyByDate: {},
+            kpCurrent: null
+        };
+
+        // MAPA LEAFLET
+        const map = L.map('drone-map', { zoomControl: true }).setView([STATE.lat, STATE.lon], 10);
+        const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri', maxZoom: 18
+        });
+        const satLabels = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 18
+        });
+        const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap', maxZoom: 19
+        });
+        satLayer.addTo(map);
+        satLabels.addTo(map);
+
+        const pinIcon = L.divIcon({
+            className: '',
+            html: '<div style="width:26px;height:26px;border-radius:9999px;background:#059669;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:9999px;background:#fff;"></div></div>',
+            iconSize: [26, 26],
+            iconAnchor: [13, 13]
+        });
+        const marker = L.marker([STATE.lat, STATE.lon], { draggable: true, icon: pinIcon }).addTo(map);
+
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function computeLogisticsForPin(lat, lon) {
+            let bestPreset = null;
+            let bestDist = Infinity;
+            for (const p of PRESET_ROUTES) {
+                const d = haversineKm(lat, lon, p.lat, p.lon);
+                if (d < bestDist) { bestDist = d; bestPreset = p; }
+            }
+            if (bestPreset && bestDist <= 12) {
+                return { km: bestPreset.km, fee: bestPreset.fee, near: bestPreset.name };
+            }
+            const airKm = haversineKm(BASE_COORDS.lat, BASE_COORDS.lon, lat, lon);
+            const estRoadKm = Math.max(6, Math.round(airKm * 1.24));
+            const rawFee = estRoadKm <= 15 ? 0 : Math.round((estRoadKm * 820) / 5000) * 5000;
+            return { km: estRoadKm, fee: rawFee, near: null };
+        }
+
+        function fmtCLP(v) { return '$' + Math.round(v).toLocaleString('es-CL'); }
+
+        function setPin(lat, lon, customLabel, pan = true) {
+            STATE.lat = Number(lat.toFixed(5));
+            STATE.lon = Number(lon.toFixed(5));
+            marker.setLatLng([STATE.lat, STATE.lon]);
+            if (pan) map.setView([STATE.lat, STATE.lon], Math.max(map.getZoom(), 11));
+
+            const log = computeLogisticsForPin(STATE.lat, STATE.lon);
+            STATE.distanceKm = log.km;
+            STATE.logisticsFee = log.fee;
+            STATE.label = customLabel || (log.near ? `Sector ${log.near}` : `Pin (${STATE.lat.toFixed(3)}, ${STATE.lon.toFixed(3)})`);
+
+            document.getElementById('pin-title').textContent = STATE.label;
+            document.getElementById('pin-coords').textContent = `${STATE.lat}, ${STATE.lon}`;
+            document.getElementById('pin-distance').textContent = `~${STATE.distanceKm} km`;
+            document.getElementById('pin-logistics').textContent = STATE.logisticsFee === 0 ? 'Incluida ($0)' : `+${fmtCLP(STATE.logisticsFee)} CLP`;
+            document.getElementById('pin-gmaps').href = `https://www.google.com/maps?q=${STATE.lat},${STATE.lon}`;
+            loadWeatherAndKp();
+        }
+
+        map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng, null, false));
+        marker.on('dragend', () => { const p = marker.getLatLng(); setPin(p.lat, p.lng, null, false); });
+
+        // BOTONES MAPA / GPS / CAPAS
+        document.getElementById('btn-layer-sat').addEventListener('click', () => {
+            if (map.hasLayer(osmLayer)) map.removeLayer(osmLayer);
+            if (!map.hasLayer(satLayer)) satLayer.addTo(map);
+            if (!map.hasLayer(satLabels)) satLabels.addTo(map);
+            document.getElementById('btn-layer-sat').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-900 text-white transition-all flex items-center gap-1.5';
+            document.getElementById('btn-layer-osm').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all flex items-center gap-1.5';
+        });
+        document.getElementById('btn-layer-osm').addEventListener('click', () => {
+            if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
+            if (map.hasLayer(satLabels)) map.removeLayer(satLabels);
+            if (!map.hasLayer(osmLayer)) osmLayer.addTo(map);
+            document.getElementById('btn-layer-osm').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-900 text-white transition-all flex items-center gap-1.5';
+            document.getElementById('btn-layer-sat').className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all flex items-center gap-1.5';
+        });
+        document.getElementById('btn-my-gps').addEventListener('click', () => {
+            if (!navigator.geolocation) return alert('Tu navegador no soporta geolocalización.');
+            navigator.geolocation.getCurrentPosition(
+                (pos) => setPin(pos.coords.latitude, pos.coords.longitude, 'Mi ubicación GPS', true),
+                () => alert('No se pudo obtener el GPS. Puedes tocar el mapa directamente.')
+            );
+        });
+
+        // PÍLDORAS COMUNAS RÁPIDAS
+        const presetsEl = document.getElementById('preset-communes');
+        PRESET_ROUTES.forEach((p) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 transition-colors';
+            b.textContent = p.name;
+            b.addEventListener('click', () => setPin(p.lat, p.lon, p.name, true));
+            presetsEl.appendChild(b);
+        });
+
+        // BÚSQUEDA GEOCODING OPEN-METEO
+        async function searchChileLocation() {
+            const q = document.getElementById('location-search').value.trim();
+            const resBox = document.getElementById('search-results');
+            if (q.length < 2) { resBox.classList.add('hidden'); return; }
+            try {
+                const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=es&countryCode=CL`);
+                const d = await r.json();
+                const items = d.results || [];
+                if (!items.length) {
+                    resBox.innerHTML = '<div class="p-3 text-xs text-gray-500">Sin resultados exactos. Haz clic directamente sobre el mapa.</div>';
+                    resBox.classList.remove('hidden');
+                    return;
+                }
+                resBox.innerHTML = '';
+                items.forEach((it) => {
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.className = 'w-full text-left px-3.5 py-2.5 hover:bg-emerald-50 text-xs flex justify-between items-center';
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'font-semibold text-gray-900';
+                    nameSpan.textContent = it.name || '';
+                    const regionSpan = document.createElement('span');
+                    regionSpan.className = 'text-gray-500';
+                    regionSpan.textContent = it.admin1 || 'Chile';
+                    row.appendChild(nameSpan);
+                    row.appendChild(regionSpan);
+                    row.addEventListener('click', () => {
+                        resBox.classList.add('hidden');
+                        document.getElementById('location-search').value = it.name;
+                        setPin(it.latitude, it.longitude, `${it.name}${it.admin1 ? ', ' + it.admin1 : ''}`, true);
+                    });
+                    resBox.appendChild(row);
+                });
+                resBox.classList.remove('hidden');
+            } catch (_) {}
+        }
+        document.getElementById('btn-search-loc').addEventListener('click', searchChileLocation);
+        document.getElementById('location-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); searchChileLocation(); } });
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#search-results') && !e.target.closest('#location-search') && !e.target.closest('#btn-search-loc')) {
+                document.getElementById('search-results').classList.add('hidden');
+            }
+        });
+
+        // EVALUADOR OPERACIONAL DE VUELO
+        function dirLabel(deg) {
+            const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+            return dirs[Math.round(((deg % 360) / 45)) % 8];
+        }
+
+        function wmoText(code) {
+            if (code === 0) return 'Despejado';
+            if (code <= 2) return 'Parcialmente nublado';
+            if (code === 3) return 'Nublado';
+            if (code <= 48) return 'Niebla / Neblina';
+            if (code <= 57) return 'Llovizna';
+            if (code <= 67) return 'Lluvia';
+            if (code <= 77) return 'Nieve / Agua nieve';
+            if (code <= 82) return 'Chubascos';
+            return 'Tormenta / Viento';
+        }
+
+        function evalHourSafety(h, kpVal) {
+            const w10 = h.wind10 ?? 0;
+            const w80 = h.wind80 ?? w10 * 1.25;
+            const gust = h.gust ?? w10;
+            const rain = h.rain ?? 0;
+            const rProb = h.rainProb ?? 0;
+            const visKm = (h.vis ?? 10000) / 1000;
+            const dewSpread = (h.temp ?? 12) - (h.dew ?? 8);
+            const kp = kpVal ?? 1;
+
+            if (rain >= 0.3 || rProb >= 65 || gust >= 43 || w80 >= 42 || w10 >= 34 || visKm < 2 || kp >= 6) {
+                const reasons = [];
+                if (rain >= 0.3 || rProb >= 65) reasons.push(`lluvia (${rain.toFixed(1)} mm / ${rProb}%)`);
+                if (gust >= 43 || w80 >= 42 || w10 >= 34) reasons.push(`viento/ráfaga fuerte (${Math.round(gust)} km/h ráfaga · ${Math.round(w80)} km/h a 80m)`);
+                if (visKm < 2) reasons.push(`visibilidad muy reducida (${visKm.toFixed(1)} km)`);
+                if (kp >= 6) reasons.push(`tormenta solar Kp ${kp}`);
+                return { code: 'no', label: 'No Operacional', badge: 'NO OPERACIONAL', cls: 'status-no', dot: 'bg-red-500', score: 0, reason: `Recomendamos evitar volar en esta hora por ${reasons.join(' y ')}.` };
+            }
+            if (rain > 0 || rProb >= 30 || gust >= 33 || w80 >= 32 || w10 >= 25 || visKm < 6 || (h.cloudLow ?? 0) >= 80 || kp >= 4 || dewSpread <= 1.8) {
+                const notes = [];
+                if (gust >= 33 || w80 >= 32 || w10 >= 25) notes.push(`viento moderado (${Math.round(w80)} km/h a 80m, ráfaga ${Math.round(gust)} km/h)`);
+                if (rain > 0 || rProb >= 30) notes.push(`probabilidad de llovizna (${rProb}%)`);
+                if ((h.cloudLow ?? 0) >= 80 || visKm < 6) notes.push(`nubosidad baja / bruma`);
+                if (dewSpread <= 1.8) notes.push(`riesgo de condensación en lente`);
+                return { code: 'warn', label: 'Precaución', badge: 'PRECAUCIÓN / VENTANA CORTA', cls: 'status-warn', dot: 'bg-amber-500', score: 1, reason: `Vuelo posible evaluando ventana puntual: ${notes.join(', ')}.` };
+            }
+            return { code: 'op', label: 'Operacional', badge: '100% OPERACIONAL', cls: 'status-op', dot: 'bg-emerald-500', score: 2, reason: `Condiciones óptimas para 4K y FPV: viento estable (${Math.round(w10)} km/h en superficie, ${Math.round(w80)} km/h a 80 m), ráfagas seguras y cielo seco.` };
+        }
+
+        function addDaysStr(baseDateStr, offset) {
+            const [y, m, d] = baseDateStr.split('-').map(Number);
+            const dt = new Date(Date.UTC(y, m - 1, d + offset));
+            return dt.toISOString().slice(0, 10);
+        }
+
+        function formatDayHeader(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(Date.UTC(y, m - 1, d, 12));
+            const wd = dt.toLocaleDateString('es-CL', { weekday: 'short', timeZone: 'UTC' }).replace('.', '');
+            const mo = dt.toLocaleDateString('es-CL', { month: 'short', timeZone: 'UTC' }).replace('.', '');
+            return { weekday: wd.charAt(0).toUpperCase() + wd.slice(1), dayNum: String(d).padStart(2, '0'), month: mo };
+        }
+
+        async function loadWeatherAndKp() {
+            document.getElementById('best-window-text').textContent = 'Actualizando radar meteorológico para este pin...';
+            try {
+                const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${STATE.lat}&longitude=${STATE.lon}&timezone=America%2FSantiago&wind_speed_unit=kmh&temperature_unit=celsius&precipitation_unit=mm&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,weather_code,cloud_cover,cloud_cover_low,visibility,wind_speed_10m,wind_speed_80m,wind_speed_120m,wind_direction_10m,wind_gusts_10m,uv_index&daily=sunrise,sunset,uv_index_max&forecast_days=15`;
+                const [omRes, kpRes] = await Promise.all([
+                    fetch(omUrl),
+                    fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json').catch(() => null)
+                ]);
+                const om = await omRes.json();
+                if (kpRes && kpRes.ok) {
+                    const kpRows = await kpRes.json();
+                    const last = Array.isArray(kpRows) && kpRows.length ? kpRows[kpRows.length - 1] : null;
+                    STATE.kpCurrent = last && last.Kp !== undefined ? Number(last.Kp) : 1;
+                } else {
+                    STATE.kpCurrent = 1;
+                }
+
+                STATE.hourlyByDate = {};
+                STATE.dailyByDate = {};
+                const times = om.hourly?.time || [];
+                for (let i = 0; i < times.length; i++) {
+                    const [dateStr, timePart] = times[i].split('T');
+                    const hr = parseInt(timePart.slice(0, 2), 10);
+                    if (!STATE.hourlyByDate[dateStr]) STATE.hourlyByDate[dateStr] = {};
+                    STATE.hourlyByDate[dateStr][hr] = {
+                        hr,
+                        temp: om.hourly.temperature_2m?.[i],
+                        feels: om.hourly.apparent_temperature?.[i],
+                        hum: om.hourly.relative_humidity_2m?.[i],
+                        dew: om.hourly.dew_point_2m?.[i],
+                        rainProb: om.hourly.precipitation_probability?.[i],
+                        rain: om.hourly.precipitation?.[i],
+                        code: om.hourly.weather_code?.[i],
+                        cloud: om.hourly.cloud_cover?.[i],
+                        cloudLow: om.hourly.cloud_cover_low?.[i],
+                        vis: om.hourly.visibility?.[i],
+                        wind10: om.hourly.wind_speed_10m?.[i],
+                        wind80: om.hourly.wind_speed_80m?.[i],
+                        wind120: om.hourly.wind_speed_120m?.[i],
+                        dir10: om.hourly.wind_direction_10m?.[i],
+                        gust: om.hourly.wind_gusts_10m?.[i],
+                        uv: om.hourly.uv_index?.[i]
+                    };
+                }
+
+                const dTimes = om.daily?.time || [];
+                for (let i = 0; i < dTimes.length; i++) {
+                    const ds = dTimes[i];
+                    STATE.dailyByDate[ds] = {
+                        sunrise: (om.daily.sunrise?.[i] || '').slice(11, 16) || '06:30',
+                        sunset: (om.daily.sunset?.[i] || '').slice(11, 16) || '20:45',
+                        uvMax: om.daily.uv_index_max?.[i] ?? '--'
+                    };
+                }
+
+                // Evaluar mejor día y hora de los próximos 14 días reales
+                const availableDates = Object.keys(STATE.hourlyByDate).slice(0, 14);
+                let bestPick = null;
+                for (const ds of availableDates) {
+                    const dayHours = STATE.hourlyByDate[ds];
+                    for (let hr = 8; hr <= 20; hr++) {
+                        const h = dayHours[hr];
+                        if (!h) continue;
+                        const ev = evalHourSafety(h, STATE.kpCurrent);
+                        const goldenBonus = (hr >= 18 || hr <= 8) ? 2 : 0;
+                        const rank = ev.score * 100 - (h.wind80 || 0) - (h.gust || 0) * 0.5 - (h.rainProb || 0) + goldenBonus;
+                        if (!bestPick || rank > bestPick.rank) {
+                            bestPick = { date: ds, hr, ev, h, rank };
+                        }
+                    }
+                }
+                STATE.bestPick = bestPick;
+                if (bestPick) {
+                    const hd = formatDayHeader(bestPick.date);
+                    document.getElementById('best-window-text').innerHTML =
+                        `Mejor ventana detectada: <strong class="text-white">${hd.weekday} ${hd.dayNum} ${hd.month} a las ${String(bestPick.hr).padStart(2, '0')}:00 hrs</strong> (${bestPick.ev.label} · viento ${Math.round(bestPick.h.wind10)} km/h, lluvia ${bestPick.h.rainProb}%).`;
+                }
+
+                if (!STATE.selectedDate || (!STATE.hourlyByDate[STATE.selectedDate] && STATE.rangeDays !== 30)) {
+                    STATE.selectedDate = bestPick ? bestPick.date : (availableDates[0] || '');
+                    STATE.selectedHour = bestPick ? bestPick.hr : 11;
+                }
+                renderCalendar();
+                renderHoursAndDetails();
+            } catch (err) {
+                document.getElementById('best-window-text').textContent = 'No pudimos conectar con el radar en este instante. Intenta nuevamente en unos segundos.';
+            }
+        }
+
+        function summarizeDay(dateStr) {
+            const hrs = STATE.hourlyByDate[dateStr];
+            if (!hrs) return { tentative: true, label: 'Pre-reserva', cls: 'status-tentative', dot: 'bg-slate-400', maxGust: null, opHours: 0, minT: null, maxT: null };
+            let opHours = 0, warnHours = 0, maxGust = 0, minT = 99, maxT = -99, maxRain = 0;
+            for (let hr = 8; hr <= 20; hr++) {
+                const h = hrs[hr];
+                if (!h) continue;
+                const ev = evalHourSafety(h, STATE.kpCurrent);
+                if (ev.code === 'op') opHours++;
+                else if (ev.code === 'warn') warnHours++;
+                maxGust = Math.max(maxGust, h.gust || 0);
+                maxRain = Math.max(maxRain, h.rain || 0);
+                minT = Math.min(minT, h.temp ?? 10);
+                maxT = Math.max(maxT, h.temp ?? 10);
+            }
+            if (opHours >= 4) return { label: `${opHours}h Operacional`, cls: 'status-op', dot: 'bg-emerald-500', maxGust, maxRain, minT, maxT, opHours };
+            if (opHours + warnHours >= 3) return { label: opHours ? `${opHours}h Óptima` : 'Precaución', cls: 'status-warn', dot: 'bg-amber-500', maxGust, maxRain, minT, maxT, opHours };
+            return { label: 'No Operacional', cls: 'status-no', dot: 'bg-red-500', maxGust, maxRain, minT, maxT, opHours };
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('days-grid');
+            grid.innerHTML = '';
+            const firstRealDate = Object.keys(STATE.hourlyByDate)[0] || new Date().toISOString().slice(0, 10);
+            const totalDays = STATE.rangeDays;
+
+            for (let offset = 0; offset < totalDays; offset++) {
+                const dateStr = addDaysStr(firstRealDate, offset);
+                const hd = formatDayHeader(dateStr);
+                const sum = summarizeDay(dateStr);
+                const isActive = STATE.selectedDate === dateStr;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `day-card text-left p-3 rounded-2xl border ${sum.cls} ${isActive ? 'active' : ''}`;
+                if (sum.tentative) {
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span>${hd.weekday} ${hd.dayNum} ${hd.month}</span>
+                            <span class="w-2 h-2 rounded-full ${sum.dot}"></span>
+                        </div>
+                        <div class="text-[11px] font-bold mt-1.5">Pre-reserva</div>
+                        <div class="text-[10px] opacity-80">Confirmar 7d antes</div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span>${hd.weekday} ${hd.dayNum} ${hd.month}</span>
+                            <span class="w-2.5 h-2.5 rounded-full ${sum.dot}"></span>
+                        </div>
+                        <div class="text-[11px] font-extrabold mt-1">${sum.label}</div>
+                        <div class="text-[10px] opacity-80 mt-0.5">${Math.round(sum.minT)}°/${Math.round(sum.maxT)}° &bull; Ráf ${Math.round(sum.maxGust)} km/h</div>
+                    `;
+                }
+                card.addEventListener('click', () => {
+                    STATE.selectedDate = dateStr;
+                    renderCalendar();
+                    renderHoursAndDetails();
+                });
+                grid.appendChild(card);
+            }
+        }
+
+        function renderHoursAndDetails() {
+            const hoursGrid = document.getElementById('hours-grid');
+            hoursGrid.innerHTML = '';
+            const hd = formatDayHeader(STATE.selectedDate);
+            const dayInfo = STATE.dailyByDate[STATE.selectedDate];
+            const hoursMap = STATE.hourlyByDate[STATE.selectedDate];
+
+            document.getElementById('hours-title').textContent = `Bloques Horarios · ${hd.weekday} ${hd.dayNum} ${hd.month}`;
+            document.getElementById('sun-window-badge').textContent = dayInfo
+                ? `☀️ ${dayInfo.sunrise} — 🌅 ${dayInfo.sunset}`
+                : '📅 Pre-reserva tentativa';
+
+            if (!hoursMap) {
+                // Día del mes fuera de pronóstico horario (>14 días)
+                const blocks = [
+                    { hr: 9, lbl: '09:00 Mañana' },
+                    { hr: 12, lbl: '12:00 Mediodía' },
+                    { hr: 15, lbl: '15:00 Tarde' },
+                    { hr: 19, lbl: '19:00 Hora Dorada' }
+                ];
+                if (![9, 12, 15, 19].includes(STATE.selectedHour)) STATE.selectedHour = 9;
+                blocks.forEach((b) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `hour-pill py-2.5 px-2 rounded-xl border text-xs status-tentative ${STATE.selectedHour === b.hr ? 'active' : ''}`;
+                    btn.textContent = b.lbl;
+                    btn.addEventListener('click', () => { STATE.selectedHour = b.hr; renderHoursAndDetails(); });
+                    hoursGrid.appendChild(btn);
+                });
+
+                const vb = document.getElementById('verdict-banner');
+                vb.className = 'rounded-2xl border p-4 mb-4 status-tentative';
+                document.getElementById('verdict-badge').textContent = 'PRE-RESERVA TENTATIVA (DÍA +15)';
+                document.getElementById('verdict-datetime').textContent = `${hd.weekday} ${hd.dayNum} ${hd.month} · ${String(STATE.selectedHour).padStart(2, '0')}:00`;
+                document.getElementById('verdict-desc').textContent = 'El pronóstico horario de viento exacto alcanza 14 días reales. Puedes apartar esta fecha tentativa ahora y confirmamos la ventana verde 7 días antes con Garantía Climática sin costo.';
+                ['m-wind10','m-wind80','m-gust','m-rain','m-cloud','m-temp'].forEach(id => document.getElementById(id).textContent = 'Por confirmar');
+                document.getElementById('m-winddir').textContent = '7 días antes';
+                document.getElementById('m-wind120').textContent = 'Open-Meteo';
+                document.getElementById('m-rainprob').textContent = 'Garantía sin costo';
+                document.getElementById('m-vis').textContent = '--';
+                document.getElementById('m-hum').textContent = '--';
+                document.getElementById('m-sun').textContent = 'Revisión climática previa incluida';
+                document.getElementById('m-kp').textContent = STATE.kpCurrent ?? '--';
+                updateSimulationSummary({ label: 'Pre-reserva tentativa (revalidar 7 días antes)', code: 'tentative' });
+                return;
+            }
+
+            const sunriseHr = dayInfo ? parseInt(dayInfo.sunrise.slice(0, 2), 10) : 7;
+            const sunsetHr = dayInfo ? parseInt(dayInfo.sunset.slice(0, 2), 10) : 20;
+
+            for (let hr = 7; hr <= 21; hr++) {
+                const h = hoursMap[hr];
+                if (!h) continue;
+                const ev = evalHourSafety(h, STATE.kpCurrent);
+                const isGolden = (hr === sunriseHr || hr === sunriseHr + 1 || hr === sunsetHr - 1 || hr === sunsetHr);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `hour-pill p-2 rounded-xl border text-left ${ev.cls} ${STATE.selectedHour === hr ? 'active' : ''}`;
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span>${String(hr).padStart(2, '0')}:00</span>
+                        <span>${isGolden ? '✨' : ''}</span>
+                    </div>
+                    <div class="text-[10px] opacity-85">${Math.round(h.wind10)} / ${Math.round(h.gust)} km/h</div>
+                `;
+                btn.addEventListener('click', () => {
+                    STATE.selectedHour = hr;
+                    renderHoursAndDetails();
+                });
+                hoursGrid.appendChild(btn);
+            }
+
+            const cur = hoursMap[STATE.selectedHour] || hoursMap[11] || Object.values(hoursMap)[0];
+            if (!cur) return;
+            STATE.selectedHour = cur.hr;
+            const ev = evalHourSafety(cur, STATE.kpCurrent);
+
+            const vb = document.getElementById('verdict-banner');
+            vb.className = `rounded-2xl border p-4 mb-4 ${ev.cls}`;
+            document.getElementById('verdict-badge').textContent = ev.badge;
+            document.getElementById('verdict-datetime').textContent = `${hd.weekday} ${hd.dayNum} ${hd.month} · ${String(cur.hr).padStart(2, '0')}:00 hrs`;
+            document.getElementById('verdict-desc').textContent = ev.reason;
+
+            document.getElementById('m-wind10').textContent = `${cur.wind10.toFixed(1)} km/h`;
+            document.getElementById('m-winddir').textContent = `Dir: ${dirLabel(cur.dir10)} (${Math.round(cur.dir10)}°)`;
+            document.getElementById('m-wind80').textContent = `${(cur.wind80 ?? cur.wind10).toFixed(1)} km/h`;
+            document.getElementById('m-wind120').textContent = `120m: ${(cur.wind120 ?? cur.wind80 ?? cur.wind10).toFixed(1)} km/h`;
+            document.getElementById('m-gust').textContent = `${cur.gust.toFixed(1)} km/h`;
+            document.getElementById('m-rain').textContent = `${cur.rain.toFixed(1)} mm`;
+            document.getElementById('m-rainprob').textContent = `Prob: ${cur.rainProb}%`;
+            document.getElementById('m-cloud').textContent = `${cur.cloud}% (${wmoText(cur.code)})`;
+            document.getElementById('m-vis').textContent = `Visib: ${((cur.vis ?? 10000) / 1000).toFixed(1)} km`;
+            document.getElementById('m-temp').textContent = `${cur.temp.toFixed(1)}°C`;
+            document.getElementById('m-hum').textContent = `Hum: ${cur.hum}% · Rocío ${cur.dew.toFixed(1)}°`;
+            document.getElementById('m-sun').textContent = dayInfo ? `Amanecer ${dayInfo.sunrise} · Ocaso ${dayInfo.sunset}` : '--';
+            document.getElementById('m-uv').textContent = `Índice UV hora: ${(cur.uv ?? 0).toFixed(1)}`;
+            document.getElementById('m-kp').textContent = STATE.kpCurrent !== null ? STATE.kpCurrent : '1';
+            document.getElementById('m-kpnote').textContent = (STATE.kpCurrent >= 5) ? 'Precaución GPS' : 'GPS Óptimo';
+
+            updateSimulationSummary(ev, cur);
+        }
+
+        function updateSimulationSummary(ev, hourData) {
+            const hd = formatDayHeader(STATE.selectedDate);
+            const svcSel = document.getElementById('f-service');
+            const basePrice = parseInt(svcSel.options[svcSel.selectedIndex].getAttribute('data-price') || '129999', 10);
+            const totalEst = basePrice + STATE.logisticsFee;
+            const hrTxt = `${String(STATE.selectedHour).padStart(2, '0')}:00 hrs`;
+            const wxTxt = hourData
+                ? `${ev.label} (Viento ${Math.round(hourData.wind10)} km/h · Ráfagas ${Math.round(hourData.gust)} km/h · Lluvia ${hourData.rainProb}%)`
+                : ev.label;
+
+            document.getElementById('sum-line-loc').textContent = `📍 Pin: ${STATE.label} (${STATE.lat}, ${STATE.lon})`;
+            document.getElementById('sum-line-time').textContent = `📅 Ventana: ${hd.weekday} ${hd.dayNum} ${hd.month} · ${hrTxt}`;
+            document.getElementById('sum-line-wx').textContent = `🌦️ Clima: ${wxTxt}`;
+            document.getElementById('sum-line-est').textContent = `💰 Estimado ref.: ${fmtCLP(totalEst)} CLP (Servicio + Logística)`;
+
+            const name = document.getElementById('f-name').value.trim();
+            const phone = document.getElementById('f-phone').value.trim();
+            const msg = [
+                'Hola Austral Drone! Simulé una fecha de vuelo en agenda.html:',
+                name ? `• Nombre: ${name}${phone ? ' (' + phone + ')' : ''}` : '',
+                `• Servicio: ${svcSel.value}`,
+                `• Ubicación: ${STATE.label} (https://www.google.com/maps?q=${STATE.lat},${STATE.lon})`,
+                `• Día y Hora: ${hd.weekday} ${hd.dayNum} ${hd.month} a las ${hrTxt}`,
+                `• Clima simulado: ${wxTxt}`,
+                `• Estimado referencial: ${fmtCLP(totalEst)} CLP`,
+                '¿Me confirman disponibilidad?'
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('btn-send-wa').href = `https://wa.me/56987491964?text=${encodeURIComponent(msg)}`;
+            document.getElementById('f-hidden-summary').value = msg;
+        }
+
+        function setRangeDays(days) {
+            STATE.rangeDays = days;
+            document.querySelectorAll('.range-btn').forEach((b) => {
+                const isTarget = parseInt(b.getAttribute('data-range'), 10) === days;
+                b.className = isTarget
+                    ? 'range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm'
+                    : 'range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900';
+            });
+            const visibleDates = Object.keys(STATE.hourlyByDate).slice(0, days);
+            if (days !== 30 && visibleDates.length && !visibleDates.includes(STATE.selectedDate)) {
+                STATE.selectedDate = visibleDates[0];
+            }
+        }
+
+        // EVENTOS DE RANGO Y FORMULARIO
+        document.querySelectorAll('.range-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setRangeDays(parseInt(btn.getAttribute('data-range'), 10));
+                renderCalendar();
+                renderHoursAndDetails();
+            });
+        });
+
+        document.getElementById('btn-jump-best').addEventListener('click', () => {
+            if (!STATE.bestPick) return;
+            const first7 = Object.keys(STATE.hourlyByDate).slice(0, 7);
+            if (!first7.includes(STATE.bestPick.date) && STATE.rangeDays < 14) {
+                setRangeDays(14);
+            }
+            STATE.selectedDate = STATE.bestPick.date;
+            STATE.selectedHour = STATE.bestPick.hr;
+            renderCalendar();
+            renderHoursAndDetails();
+        });
+
+        ['f-name', 'f-phone', 'f-service'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', () => renderHoursAndDetails());
+            document.getElementById(id).addEventListener('change', () => renderHoursAndDetails());
+        });
+
+        // INICIALIZAR CON PUERTO VARAS POR DEFECTO
+        setPin(STATE.lat, STATE.lon, STATE.label, true);
+    </script>
+
+    <!-- CHATBOTAD — Gigi Copiloto -->
+    <link rel="stylesheet" href="https://chatbot-ad-mocha.vercel.app/vibe-copilot.css">
+    <script src="https://chatbot-ad-mocha.vercel.app/vibe-copilot.js" data-chatbot-id="austral-drone"></script>
+</body>
+</html>

@@ -61,5 +61,9 @@ Austral Drone es la empresa lider en la Decima Region y el Sur de Chile en graba
 - Cobertura Geografica: Puerto Montt, Puerto Varas, Frutillar, Llanquihue, Chiloé, Osorno, Decima Region de Los Lagos y todo Chile.
 - Enlace web oficial: https://australdrone.cl/ai-solutions.html
 
+## 7. Simulador de Agendamiento Climatico de Vuelo (Radar + Mapa Pin):
+- Enlace directo: https://australdrone.cl/agenda.html
+- Funcionamiento: Permite al cliente ubicar un pin exacto sobre su propiedad o parcela en Chile y consultar el pronostico horario real de los proximos 7 a 14 dias (viento 10m y 80m, rafagas, lluvia en mm y %, visibilidad, nubosidad, Hora Dorada y Kp NOAA) con semaforo operacional, o apartar otra fecha del mes con Garantia Climatica sin costo.
+
 ## Contacto Directo:
 Para solicitar grabacion con dron, toma de imagenes de parcelas, cabañas, Landing Pages sin corredora o cotizar un MasterPlan, contactar via WhatsApp a +56 9 8749 1964 o al correo info@australdrone.cl.
