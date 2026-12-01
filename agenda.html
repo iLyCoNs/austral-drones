@@ -133,7 +133,7 @@
         <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-center justify-between gap-4 text-emerald-900 text-sm">
             <div class="flex items-center gap-3">
                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
-                <span><strong>¡Simulación enviada con éxito a info@australdrone.cl!</strong> Revisaremos tu ventana climática y te responderemos a la brevedad.</span>
+                <span id="sent-banner-text"><strong>¡Simulación enviada con éxito a info@australdrone.cl!</strong> Revisaremos tu ventana climática y te responderemos a la brevedad.</span>
             </div>
             <button type="button" onclick="document.getElementById('sent-banner').classList.add('hidden')" class="text-xs font-bold underline">Cerrar</button>
         </div>
@@ -322,9 +322,15 @@
                         <input type="hidden" name="_next" value="https://australdrone.cl/agenda.html?enviado=1">
                         <input type="hidden" id="f-hidden-summary" name="simulacion_completa" value="">
 
-                        <div>
-                            <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Nombre</label>
-                            <input id="f-name" name="nombre" type="text" required placeholder="Ej. Rodrigo Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Nombre</label>
+                                <input id="f-name" name="nombre" type="text" required placeholder="Ej. Rodrigo Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Correo (para copia automática)</label>
+                                <input id="f-email" name="email" type="email" placeholder="ejemplo@correo.cl" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
+                            </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -361,7 +367,7 @@
                             <a id="btn-send-wa" href="https://wa.me/56987491964" target="_blank" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-emerald-400 text-[#0A192F] font-orbitron font-bold text-[11px] uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all">
                                 <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp
                             </a>
-                            <button type="submit" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-orbitron font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                            <button id="btn-send-email" type="submit" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-orbitron font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
                                 <i data-lucide="mail" class="w-4 h-4"></i> Enviar por Correo
                             </button>
                         </div>
@@ -931,10 +937,12 @@
             document.getElementById('sum-line-est').textContent = `Estimado ref.: ${fmtCLP(totalEst)} CLP (Servicio + Logística)`;
 
             const name = document.getElementById('f-name').value.trim();
+            const email = document.getElementById('f-email').value.trim();
             const phone = document.getElementById('f-phone').value.trim();
             const msg = [
                 'Hola Austral Drone! Simulé una fecha de vuelo en agenda.html:',
                 name ? `• Nombre: ${name}${phone ? ' (' + phone + ')' : ''}` : '',
+                email ? `• Correo: ${email}` : '',
                 `• Servicio: ${svcSel.value}`,
                 `• Ubicación: ${STATE.label} (https://www.google.com/maps?q=${STATE.lat},${STATE.lon})`,
                 `• Día y Hora: ${hd.weekday} ${hd.dayNum} ${hd.month} a las ${hrTxt}`,
@@ -982,9 +990,78 @@
             renderHoursAndDetails();
         });
 
-        ['f-name', 'f-phone', 'f-service'].forEach((id) => {
+        ['f-name', 'f-email', 'f-phone', 'f-service'].forEach((id) => {
             document.getElementById(id).addEventListener('input', () => renderHoursAndDetails());
             document.getElementById(id).addEventListener('change', () => renderHoursAndDetails());
+        });
+
+        document.getElementById('sim-form').addEventListener('submit', async (ev) => {
+            const form = ev.currentTarget;
+            if (form.dataset.fallbackSubmit === '1') return;
+            ev.preventDefault();
+
+            const btn = document.getElementById('btn-send-email');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = 'Enviando correo...';
+
+            const snap = STATE.lastSnapshot || {};
+            const name = document.getElementById('f-name').value.trim();
+            const email = document.getElementById('f-email').value.trim();
+            const phone = document.getElementById('f-phone').value.trim();
+            const service = document.getElementById('f-service').value;
+            const hrTxt = typeof snap.selectedHour === 'number' ? `${String(snap.selectedHour).padStart(2, '0')}:00` : '';
+            const simQs = new URLSearchParams({
+                lat: String(snap.lat ?? STATE.lat),
+                lon: String(snap.lon ?? STATE.lon),
+                label: snap.label || STATE.label,
+                ...(snap.selectedDate ? { date: snap.selectedDate } : {}),
+                ...(typeof snap.selectedHour === 'number' ? { hr: String(snap.selectedHour) } : {})
+            });
+
+            try {
+                const resp = await fetch('https://chatbot-ad-mocha.vercel.app/api/events?id=austral-drone', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event: 'agenda_simulation_submitted',
+                        eventId: `agenda_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                        data: {
+                            name,
+                            email,
+                            phone,
+                            service,
+                            location: snap.label || STATE.label,
+                            lat: snap.lat ?? STATE.lat,
+                            lon: snap.lon ?? STATE.lon,
+                            date: snap.selectedDate || STATE.selectedDate,
+                            time: hrTxt,
+                            selectedHour: snap.selectedHour ?? STATE.selectedHour,
+                            logisticsFee: snap.logisticsFee ?? STATE.logisticsFee,
+                            estimatedTotal: snap.estimatedTotal || null,
+                            weatherSummary: `${snap.verdictBadge || ''} · Viento ${snap.wind10 ?? '--'}/${snap.wind80 ?? '--'} km/h · Ráfagas ${snap.gust ?? '--'} km/h · Lluvia ${snap.rainProb ?? '--'}%`,
+                            simulatorUrl: `https://australdrone.cl/agenda.html?${simQs.toString()}`,
+                            notes: document.getElementById('f-hidden-summary').value
+                        }
+                    })
+                });
+                const payload = await resp.json().catch(() => ({}));
+                if (resp.ok && payload.mail && (payload.mail.ownerSent || payload.mail.clientSent)) {
+                    const banner = document.getElementById('sent-banner');
+                    const bannerTxt = document.getElementById('sent-banner-text');
+                    bannerTxt.innerHTML = payload.mail.clientSent && email
+                        ? `<strong>¡Simulación enviada con éxito a info@australdrone.cl y copia a ${email.replace(/</g, '&lt;')}!</strong> Revisaremos tu ventana climática y te responderemos a la brevedad.`
+                        : '<strong>¡Simulación enviada con éxito a info@australdrone.cl!</strong> Revisaremos tu ventana climática y te responderemos a la brevedad.';
+                    banner.classList.remove('hidden');
+                    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                    return;
+                }
+            } catch (_) {}
+
+            form.dataset.fallbackSubmit = '1';
+            form.submit();
         });
 
         // BRIDGE CON GIGI (SINCRONIZACIÓN EN VIVO CON EL CHATBOT)
