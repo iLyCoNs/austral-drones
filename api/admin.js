@@ -122,8 +122,8 @@ const CATALOG_ITEMS = [
   {
     code: 'WEB-MULTI',
     category: 'web-ia',
-    title: 'Ecosistema Web Multipropiedad + Dominio 1 Año',
-    defaultDesc: 'Portal Maestro y sitios web independientes por propiedad, marca y emblema propio, comparador, galería con zoom, videos 4K, estaciones de clima en vivo, mapas Waze/GPS y alojamiento Cloud sin arriendo.',
+    title: 'Ecosistema Web Multipropiedad (Portal + Sitios Dedicados)',
+    defaultDesc: 'Desarrollo integral multi-propiedad (no landing simple de 1 ficha): Portal Maestro + 4 sub-sitios independientes (~5 páginas y +6.300 líneas de desarrollo a medida), comparador técnico, calculadoras UF/CLP, galerías zoom, videos 4K, clima en vivo y mapas GPS. Ahorro >53% frente a 4 sitios de $160.000 c/u ($640.000) -> $300.000 base.',
     unit: 'Sitio',
     defaultQty: 4,
     unitPrice: 160000,
@@ -131,7 +131,19 @@ const CATALOG_ITEMS = [
     defaultTax: 'IVA 19% Vta',
     floorEnabled: true,
     floorTotal: 300000,
-    badge: 'Tope Base $300.000+',
+    badge: 'Base $300.000+',
+  },
+  {
+    code: 'DOM-CL-1A',
+    category: 'web-ia',
+    title: 'Registro Dominio Oficial .CL por 1 Año (NIC Chile)',
+    defaultDesc: 'Inscripción oficial de dominio .cl en NIC Chile (nic.cl) por 1 año a nombre del titular con configuración DNS y SSL automático. Tarifa oficial vigente exenta de IVA: $9.990 por 1 año (referencia 2 años: $19.980).',
+    unit: 'Año',
+    defaultQty: 1,
+    unitPrice: 9990,
+    internalCost: 9990,
+    defaultTax: 'Exento',
+    badge: 'NIC.cl $9.990 Exento',
   },
   {
     code: 'PACK-DUENO-PRO',
@@ -656,7 +668,7 @@ const PRESETS = [
   },
   {
     id: 'lemuy',
-    name: 'Pack Multipropiedad (Ejemplo Lemuy $450k Neto)',
+    name: 'Pack Multipropiedad (Ejemplo Lemuy $450k Afecto + $9.990 Dominio 1 Año)',
     quote: {
       number: 'COT-AD-2026-RN004',
       project: 'Remanso Natural (4 Propiedades)',
@@ -675,8 +687,8 @@ const PRESETS = [
       items: [
         {
           code: 'WEB-MULTI',
-          title: 'Ecosistema Web "Remanso Natural" + Dominio 1 Año',
-          desc: 'Portal Maestro + 4 Sitios Web independientes (Lemuy 5.200 m², 5 ha, Taucolón 15,93 ha y Depto. Villarrica), marca y emblema propio, comparador, 54 fotos con zoom, 16 videos 4K, 4 estaciones de clima en vivo, mapas Waze/GPS y alojamiento Cloud sin arriendo.',
+          title: 'Ecosistema Web Multipropiedad "Remanso Natural" (Portal + 4 Sitios)',
+          desc: 'Arquitectura multipropiedad a medida de 5 páginas y +6.300 líneas de código (no landing individual de $160k): Portal Maestro + 4 fichas dedicadas (Lemuy 5.200 m², 5 ha, Taucolón 15,93 ha y Depto. Villarrica), comparador, conversor UF/CLP, +130 fotos zoom, videos 4K, clima en vivo, mapas Waze/GPS y Cloud sin arriendo. ($160k x 4 = $640k -> $300k unificado).',
           qty: 4,
           unit: 'Sitio',
           unitPrice: 160000,
@@ -685,6 +697,19 @@ const PRESETS = [
           floorTotal: 300000,
           tax: 'IVA 19% Vta',
           internalCost: 65000,
+        },
+        {
+          code: 'DOM-CL-1A',
+          title: 'Registro Dominio Oficial .CL por 1 Año (NIC Chile)',
+          desc: 'Inscripción oficial de dominio propio .cl ante NIC Chile (nic.cl) por 1 año a nombre del titular, configuración DNS y SSL automático. Tarifa oficial vigente exenta de IVA: $9.990 (opción 2 años: $19.980).',
+          qty: 1,
+          unit: 'Año',
+          unitPrice: 9990,
+          discountPct: 0,
+          floorEnabled: false,
+          floorTotal: 0,
+          tax: 'Exento',
+          internalCost: 9990,
         },
         {
           code: 'SEO-IA',
