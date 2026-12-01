@@ -1216,11 +1216,68 @@
         <!-- 2. Checklist de Servicios & Costos Operacionales -->
         <div class="panel-section">
           <div class="section-head">
-            <span class="section-title">2. Checklist Servicios y Costos Operacionales</span>
+            <span class="section-title">2. Checklist Servicios AustralDrone</span>
             <input id="catalog-search" type="search" class="input-ctrl mini-input" style="width: 195px;" placeholder="Buscar servicio o código...">
           </div>
           <div id="catalog-tabs" class="cat-tabs"></div>
           <div id="catalog-list" class="catalog-list"></div>
+        </div>
+
+        <!-- 2B. Calculadora Real de Logística por Coordenadas y Rutas (Interna Admin) -->
+        <div class="panel-section" style="border-color: #D6C3A5; background: #FFFEFC;">
+          <div class="section-head">
+            <div>
+              <span class="section-title">2B. Calculadora Real de Logística (Puerto Montt a Temuco)</span>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+                Calcula km reales, peajes, barcazas, comida y alojamiento internamente; al cliente solo figura como <strong>Logística Operacional</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">Localidad / Comuna Destino</label>
+              <select id="log-location" class="select-ctrl mini-input"></select>
+            </div>
+            <div>
+              <label class="mini-label">Coordenadas Google Maps (lat, lon opcional)</label>
+              <input id="log-coords" type="text" class="input-ctrl mini-input" placeholder="Ej: -38.7359, -72.5904">
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">Camino Interior (km ida)</label>
+              <input id="log-extra-km" type="number" min="0" step="1" value="0" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Noches Alojamiento</label>
+              <input id="log-nights" type="number" min="0" step="1" value="0" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Alimentación ($)</label>
+              <input id="log-meal" type="number" min="0" step="1000" value="0" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Margen Gestión (%)</label>
+              <input id="log-margin-pct" type="number" min="0" step="5" value="15" class="input-ctrl mini-input">
+            </div>
+          </div>
+
+          <div id="log-breakdown-box" style="background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:11.5px; color:#374151; line-height:1.55;"></div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <label class="mini-label">Valor Neto [LOGISTICA] a Cotizar ($)</label>
+                <input id="log-final-price" type="number" min="0" step="1000" class="input-ctrl mini-input" style="width:145px; font-weight:700; color:#8C6D3F;">
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer; padding-top:14px;">
+                <input id="log-include-place" type="checkbox" checked> Incluir localidad en título
+              </label>
+            </div>
+            <button id="btn-apply-logistics" type="button" class="btn-sm gold">+ Aplicar Logística a Cotización</button>
+          </div>
         </div>
 
         <!-- 3. Ítems Activos Totalmente Manipulables -->
@@ -1846,11 +1903,180 @@
         renderEmitterStatic();
         renderCategoryTabs();
         renderCatalogChecklist();
+        initLogisticsCalculator();
         bindEventsOnce();
         syncFormFromQuote();
         renderActiveItems();
         renderAllOutputs();
         updateHistoryCount();
+      }
+
+      // ==================== CALCULADORA GEOGRÁFICA REAL DE LOGÍSTICA ====================
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const R = 6371;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function parseCoordsString(str) {
+        const m = String(str || '').trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);
+        if (!m) return null;
+        const lat = Number(m[1]);
+        const lon = Number(m[2]);
+        if (lat < -56 || lat > -17 || lon < -76 || lon > -66) return null;
+        return { lat, lon };
+      }
+
+      function resolveLogisticsMetrics(useLocationDefaults) {
+        const cfg = STATE.workspace && STATE.workspace.logistics;
+        if (!cfg) return null;
+
+        const d = cfg.defaults;
+        const selId = document.getElementById('log-location').value;
+        const coordsParsed = parseCoordsString(document.getElementById('log-coords').value);
+        const extraKm = Math.max(0, Number(document.getElementById('log-extra-km').value) || 0);
+
+        let loc = cfg.locations.find((l) => l.id === selId) || cfg.locations[0];
+        let destName = loc.name;
+        let straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, loc.lat, loc.lon);
+        let baseRoadKmOneWay = loc.roadKmOneWay;
+        let tollsRoundTrip = loc.tollsRoundTrip;
+        let ferryRoundTrip = loc.ferryRoundTrip;
+        let ferryWaitMin = loc.ferryWaitMinRoundTrip || 0;
+        let suggestedNights = loc.defaultNights || 0;
+
+        if (coordsParsed) {
+          // Determinar nodo troncal más cercano para heredar peajes y transbordadores reales de la ruta
+          let nearest = cfg.locations[0];
+          let bestDist = Infinity;
+          for (const candidate of cfg.locations) {
+            const dist = haversineKm(coordsParsed.lat, coordsParsed.lon, candidate.lat, candidate.lon);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = candidate;
+            }
+          }
+          loc = nearest;
+          straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, coordsParsed.lat, coordsParsed.lon);
+          baseRoadKmOneWay = Math.round(nearest.roadKmOneWay + bestDist * 1.28);
+          tollsRoundTrip = nearest.tollsRoundTrip;
+          ferryRoundTrip = nearest.ferryRoundTrip;
+          ferryWaitMin = nearest.ferryWaitMinRoundTrip || 0;
+          suggestedNights = baseRoadKmOneWay >= 225 ? 1 : 0;
+          destName = `Sector ${nearest.name} (${coordsParsed.lat.toFixed(4)}, ${coordsParsed.lon.toFixed(4)})`;
+        }
+
+        const totalKmOneWay = Math.max(1, Math.round(baseRoadKmOneWay + extraKm));
+        const totalKmRoundTrip = totalKmOneWay * 2;
+        const driveMinutesRoundTrip = Math.round((totalKmRoundTrip / d.avgSpeedKmh) * 60 + ferryWaitMin);
+
+        if (useLocationDefaults) {
+          document.getElementById('log-nights').value = String(suggestedNights);
+          const autoMeal =
+            totalKmRoundTrip < 70
+              ? d.mealShortTrip
+              : totalKmRoundTrip <= 240 && suggestedNights === 0
+                ? d.mealMediumTrip
+                : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
+          document.getElementById('log-meal').value = String(autoMeal);
+        }
+
+        const nights = Math.max(0, Number(document.getElementById('log-nights').value) || 0);
+        const mealCost = Math.max(0, Number(document.getElementById('log-meal').value) || 0);
+        const marginPct = Math.max(0, Number(document.getElementById('log-margin-pct').value) || 0);
+
+        const fuelCostPerKm = d.fuelPricePerLiter / d.kmPerLiter;
+        const vehicleCost = Math.round(totalKmRoundTrip * (fuelCostPerKm + d.wearPerKm));
+        const lodgingCost = nights * d.lodgingPerNight;
+        const internalCost = Math.round(vehicleCost + tollsRoundTrip + ferryRoundTrip + mealCost + lodgingCost);
+
+        // Si está dentro del radio urbano de Puerto Montt (<= 12 km ida y sin peajes/barcaza/alojamiento), la tarifa base al cliente es $0
+        const isFreeUrban = totalKmOneWay <= d.freeUrbanRadiusKmOneWay && tollsRoundTrip === 0 && ferryRoundTrip === 0 && nights === 0 && extraKm === 0;
+        const rawClientPrice = isFreeUrban ? 0 : internalCost * (1 + marginPct / 100);
+        const suggestedClientPrice = isFreeUrban ? 0 : Math.max(10000, Math.round(rawClientPrice / 5000) * 5000);
+
+        return {
+          loc,
+          destName,
+          cleanTitlePlace: coordsParsed ? nearestShortName(loc.name) : loc.name.split('/')[0].trim(),
+          straightKm: Math.round(straightKm),
+          totalKmOneWay,
+          totalKmRoundTrip,
+          driveMinutesRoundTrip,
+          vehicleCost,
+          tollsRoundTrip,
+          ferryRoundTrip,
+          mealCost,
+          lodgingCost,
+          nights,
+          internalCost,
+          suggestedClientPrice,
+          isCoords: Boolean(coordsParsed),
+        };
+      }
+
+      function nearestShortName(name) {
+        return String(name || '').split('/')[0].split('(')[0].trim();
+      }
+
+      function initLogisticsCalculator() {
+        const cfg = STATE.workspace && STATE.workspace.logistics;
+        if (!cfg) return;
+        const sel = document.getElementById('log-location');
+        sel.innerHTML = '';
+
+        const byZone = new Map();
+        for (const loc of cfg.locations) {
+          if (!byZone.has(loc.zone)) byZone.set(loc.zone, []);
+          byZone.get(loc.zone).push(loc);
+        }
+        for (const [zone, locs] of byZone.entries()) {
+          const grp = document.createElement('optgroup');
+          grp.label = zone;
+          for (const l of locs) {
+            const opt = document.createElement('option');
+            opt.value = l.id;
+            opt.textContent = `${l.name} (~${l.roadKmOneWay} km ida)`;
+            grp.appendChild(opt);
+          }
+          sel.appendChild(grp);
+        }
+        sel.value = 'puerto-varas';
+        refreshLogisticsCalculator(true);
+      }
+
+      function refreshLogisticsCalculator(useLocationDefaults) {
+        const metrics = resolveLogisticsMetrics(useLocationDefaults);
+        if (!metrics) return null;
+
+        const hrs = Math.floor(metrics.driveMinutesRoundTrip / 60);
+        const mins = metrics.driveMinutesRoundTrip % 60;
+        const timeStr = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+
+        const box = document.getElementById('log-breakdown-box');
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
+            <div><span style="color:#6B7280;">Ruta Real (i/v):</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida • Geodésica ${metrics.straightKm} km)</span></div>
+            <div><span style="color:#6B7280;">Tiempo Ruta Est.:</span> <strong>${timeStr}</strong> ${metrics.ferryRoundTrip > 0 ? '<span style="color:#8C6D3F;">(incl. cruces)</span>' : ''}</div>
+            <div><span style="color:#6B7280;">Vehículo + Desgaste:</span> <strong>${formatCLP(metrics.vehicleCost)}</strong></div>
+            <div><span style="color:#6B7280;">Peajes Ruta 5 / Accesos:</span> <strong>${formatCLP(metrics.tollsRoundTrip)}</strong></div>
+            <div><span style="color:#6B7280;">Barcazas / Transbordo:</span> <strong>${formatCLP(metrics.ferryRoundTrip)}</strong></div>
+            <div><span style="color:#6B7280;">Comida + Aloj. (${metrics.nights} n):</span> <strong>${formatCLP(metrics.mealCost + metrics.lodgingCost)}</strong></div>
+          </div>
+          <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center;">
+            <span>Costo Interno Real Total (privado para margen): <strong style="color:#D97706;">${formatCLP(metrics.internalCost)}</strong></span>
+            <span>Sugerido Neto Cliente: <strong style="color:#059669;">${formatCLP(metrics.suggestedClientPrice)}</strong></span>
+          </div>
+        `;
+
+        document.getElementById('log-final-price').value = String(metrics.suggestedClientPrice);
+        STATE._lastLogistics = metrics;
+        return metrics;
       }
 
       function renderEmitterStatic() {
@@ -2673,6 +2899,58 @@
           STATE.quote.items = [];
           onItemsMutated();
         });
+
+        document.getElementById('log-location').addEventListener('change', () => refreshLogisticsCalculator(true));
+        document.getElementById('log-coords').addEventListener('input', () => {
+          const valid = Boolean(parseCoordsString(document.getElementById('log-coords').value));
+          refreshLogisticsCalculator(valid);
+        });
+        document.getElementById('log-extra-km').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-nights').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-meal').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-margin-pct').addEventListener('input', () => refreshLogisticsCalculator(false));
+
+        document.getElementById('btn-apply-logistics').addEventListener('click', () => {
+          const metrics = refreshLogisticsMetricsBeforeApply();
+          if (!metrics) return;
+          const finalPrice = Math.max(0, Math.round(Number(document.getElementById('log-final-price').value) || 0));
+          const includePlace = document.getElementById('log-include-place').checked;
+          const cleanPlace = nearestShortName(metrics.cleanTitlePlace || metrics.loc.name);
+
+          const title = includePlace ? `Logística Operacional — ${cleanPlace}` : 'Logística Operacional';
+          const desc = `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
+
+          const existingIdx = STATE.quote.items.findIndex((it) => it.code === 'LOGISTICA');
+          const logLine = {
+            uid: existingIdx >= 0 ? STATE.quote.items[existingIdx].uid : `ln-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            code: 'LOGISTICA',
+            title,
+            desc,
+            qty: 1,
+            unit: 'Serv.',
+            unitPrice: finalPrice,
+            discountPct: 0,
+            floorEnabled: false,
+            floorTotal: 0,
+            tax: 'IVA 19% Vta',
+            internalCost: metrics.internalCost,
+          };
+
+          if (existingIdx >= 0) {
+            STATE.quote.items[existingIdx] = logLine;
+            showToast(`Logística Operacional actualizada (${cleanPlace}: ${formatCLP(finalPrice)} neto).`);
+          } else {
+            STATE.quote.items.push(logLine);
+            showToast(`Logística Operacional agregada (${cleanPlace}: ${formatCLP(finalPrice)} neto).`);
+          }
+          onItemsMutated();
+        });
+
+        function refreshLogisticsMetricsBeforeApply() {
+          const metrics = resolveLogisticsMetrics(false);
+          STATE._lastLogistics = metrics;
+          return metrics;
+        }
 
         document.getElementById('preview-zoom').addEventListener('change', applyPreviewZoom);
         window.addEventListener('resize', applyPreviewZoom);
