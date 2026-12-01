@@ -338,6 +338,8 @@
                                     <option value="Pack Parcelas 4K 0,5 a 2 ha ($129.999)" data-price="129999" selected>Pack Parcelas 4K 0,5-2 ha ($129.999)</option>
                                     <option value="Campo 2 a 5 ha ($199.999)" data-price="199999">Campo 2 a 5 ha ($199.999)</option>
                                     <option value="Campo 5 a 20 ha ($299.999)" data-price="299999">Campo 5 a 20 ha ($299.999)</option>
+                                    <option value="Campo 20 a 50 ha ($449.999)" data-price="449999">Campo 20 a 50 ha ($449.999)</option>
+                                    <option value="Campo +50 ha (desde $599.999)" data-price="599999">Campo +50 ha (desde $599.999)</option>
                                     <option value="Cinematográfico + Deslindes ($220.000)" data-price="220000">Cinematográfico 4K ($220.000)</option>
                                     <option value="Tour FPV / Cabañas ($260.000)" data-price="260000">FPV / Cabañas ($260.000)</option>
                                     <option value="Pack Dueño Pro Sin Corredora ($320.000)" data-price="320000">Pack Dueño Pro Web + Dron ($320.000)</option>
@@ -349,10 +351,10 @@
                         <!-- RESUMEN EN VIVO -->
                         <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5 text-xs space-y-1">
                             <div class="text-[10px] font-orbitron font-bold uppercase tracking-wider text-[#DCCBAE] mb-1">Resumen Simulado</div>
-                            <div id="sum-line-loc" class="text-gray-200">📍 Ubicación: --</div>
-                            <div id="sum-line-time" class="text-gray-200">📅 Ventana: --</div>
-                            <div id="sum-line-wx" class="text-gray-200">🌦️ Condición: --</div>
-                            <div id="sum-line-est" class="text-emerald-400 font-bold pt-1">💰 Estimado ref.: --</div>
+                            <div id="sum-line-loc" class="text-gray-200">Pin: --</div>
+                            <div id="sum-line-time" class="text-gray-200">Ventana: --</div>
+                            <div id="sum-line-wx" class="text-gray-200">Condición: --</div>
+                            <div id="sum-line-est" class="text-emerald-400 font-bold pt-1">Estimado ref.: --</div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -796,8 +798,8 @@
 
             document.getElementById('hours-title').textContent = `Bloques Horarios · ${hd.weekday} ${hd.dayNum} ${hd.month}`;
             document.getElementById('sun-window-badge').textContent = dayInfo
-                ? `☀️ ${dayInfo.sunrise} — 🌅 ${dayInfo.sunset}`
-                : '📅 Pre-reserva tentativa';
+                ? `Amanecer ${dayInfo.sunrise} · Ocaso ${dayInfo.sunset}`
+                : 'Pre-reserva tentativa';
 
             if (!hoursMap) {
                 // Día del mes fuera de pronóstico horario (>14 días)
@@ -848,7 +850,7 @@
                 btn.innerHTML = `
                     <div class="flex items-center justify-between text-xs font-bold">
                         <span>${String(hr).padStart(2, '0')}:00</span>
-                        <span>${isGolden ? '✨' : ''}</span>
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-700">${isGolden ? 'Dorada' : ''}</span>
                     </div>
                     <div class="text-[10px] opacity-85">${Math.round(h.wind10)} / ${Math.round(h.gust)} km/h</div>
                 `;
@@ -899,10 +901,34 @@
                 ? `${ev.label} (Viento ${Math.round(hourData.wind10)} km/h · Ráfagas ${Math.round(hourData.gust)} km/h · Lluvia ${hourData.rainProb}%)`
                 : ev.label;
 
-            document.getElementById('sum-line-loc').textContent = `📍 Pin: ${STATE.label} (${STATE.lat}, ${STATE.lon})`;
-            document.getElementById('sum-line-time').textContent = `📅 Ventana: ${hd.weekday} ${hd.dayNum} ${hd.month} · ${hrTxt}`;
-            document.getElementById('sum-line-wx').textContent = `🌦️ Clima: ${wxTxt}`;
-            document.getElementById('sum-line-est').textContent = `💰 Estimado ref.: ${fmtCLP(totalEst)} CLP (Servicio + Logística)`;
+            STATE.lastSnapshot = {
+                lat: STATE.lat,
+                lon: STATE.lon,
+                label: STATE.label,
+                distanceKm: STATE.distanceKm,
+                logisticsFee: STATE.logisticsFee,
+                selectedDate: STATE.selectedDate,
+                selectedHour: STATE.selectedHour,
+                verdictBadge: ev.badge || ev.label,
+                verdictLabel: ev.label,
+                verdictReason: ev.reason || '',
+                wind10: hourData ? Number(hourData.wind10.toFixed(1)) : null,
+                wind80: hourData ? Number((hourData.wind80 ?? hourData.wind10).toFixed(1)) : null,
+                gust: hourData ? Number(hourData.gust.toFixed(1)) : null,
+                rainProb: hourData ? hourData.rainProb : null,
+                sunrise: STATE.dailyByDate[STATE.selectedDate]?.sunrise || null,
+                sunset: STATE.dailyByDate[STATE.selectedDate]?.sunset || null,
+                kp: STATE.kpCurrent ?? 1,
+                serviceLabel: svcSel.value,
+                basePrice,
+                estimatedTotal: totalEst,
+                bestPick: STATE.bestPick ? { date: STATE.bestPick.date, hr: STATE.bestPick.hr, label: STATE.bestPick.ev.label } : null
+            };
+
+            document.getElementById('sum-line-loc').textContent = `Pin: ${STATE.label} (${STATE.lat}, ${STATE.lon})`;
+            document.getElementById('sum-line-time').textContent = `Ventana: ${hd.weekday} ${hd.dayNum} ${hd.month} · ${hrTxt}`;
+            document.getElementById('sum-line-wx').textContent = `Clima: ${wxTxt}`;
+            document.getElementById('sum-line-est').textContent = `Estimado ref.: ${fmtCLP(totalEst)} CLP (Servicio + Logística)`;
 
             const name = document.getElementById('f-name').value.trim();
             const phone = document.getElementById('f-phone').value.trim();
@@ -961,8 +987,48 @@
             document.getElementById(id).addEventListener('change', () => renderHoursAndDetails());
         });
 
-        // INICIALIZAR CON PUERTO VARAS POR DEFECTO
-        setPin(STATE.lat, STATE.lon, STATE.label, true);
+        // BRIDGE CON GIGI (SINCRONIZACIÓN EN VIVO CON EL CHATBOT)
+        window.AustralAgenda = {
+            getState: () => STATE.lastSnapshot || null,
+            selectSlot: ({ lat, lon, label, date, hr, service } = {}) => {
+                if (date) {
+                    STATE.selectedDate = String(date);
+                    const allDates = Object.keys(STATE.hourlyByDate);
+                    if (allDates.indexOf(STATE.selectedDate) >= 7 && STATE.rangeDays < 14) {
+                        setRangeDays(14);
+                    } else if (!allDates.includes(STATE.selectedDate)) {
+                        setRangeDays(30);
+                    }
+                }
+                if (typeof hr === 'number' && !Number.isNaN(hr)) STATE.selectedHour = hr;
+                if (service) {
+                    const sel = document.getElementById('f-service');
+                    const match = [...sel.options].find(o => o.value.toLowerCase().includes(String(service).toLowerCase()));
+                    if (match) sel.value = match.value;
+                }
+                if (typeof lat === 'number' && typeof lon === 'number') {
+                    setPin(lat, lon, label || null, true);
+                } else {
+                    renderCalendar();
+                    renderHoursAndDetails();
+                }
+            }
+        };
+
+        // SOPORTE PARÁMETROS URL (Ej. desde enlace directo de Gigi)
+        const qs = new URLSearchParams(location.search);
+        const qLat = parseFloat(qs.get('lat'));
+        const qLon = parseFloat(qs.get('lon'));
+        const qLabel = qs.get('label');
+        const qDate = qs.get('date');
+        const qHr = parseInt(qs.get('hr') || '', 10);
+        if (qDate) STATE.selectedDate = qDate;
+        if (!Number.isNaN(qHr) && qHr >= 7 && qHr <= 21) STATE.selectedHour = qHr;
+        if (!Number.isNaN(qLat) && !Number.isNaN(qLon)) {
+            setPin(qLat, qLon, qLabel || null, true);
+        } else {
+            setPin(STATE.lat, STATE.lon, STATE.label, true);
+        }
     </script>
 
     <!-- CHATBOTAD — Gigi Copiloto -->
