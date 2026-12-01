@@ -90,7 +90,7 @@ const EMITTER_CONFIG = {
   address: 'Puerto Melinka 1186, Altos de Mirasol, Puerto Montt, Los Lagos',
   email: 'info@australdrone.cl',
   web: 'www.australdrone.cl',
-  phone: '+56 9 8749 1964',
+  phone: '+56 9 3701 6183',
   jurisdiction: 'Puerto Montt',
   logoUrl: './logobanner.png',
   logoFallbackUrl: 'https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png',
