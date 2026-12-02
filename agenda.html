@@ -66,10 +66,12 @@
         }
         .dock-text { color: rgba(255,255,255,0.85); transition: color 0.25s; }
         .dock-text:hover { color: #FFFFFF; }
-        @media (max-width: 767px) {
-            .mac-dock-wrapper { top: 10px; }
-            .mac-dock { border-radius: 20px; padding: 0.5rem 0.65rem; }
+        #mobile-menu {
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1); transform: translateX(100%);
+            background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-left: 1px solid rgba(255, 255, 255, 0.12); z-index: 9999 !important;
         }
+        #mobile-menu.active { transform: translateX(0); }
         .btn-luxury-sand { background: linear-gradient(135deg, #DCCBAE 0%, #CBB99C 100%); color: #111827; box-shadow: 0 4px 15px rgba(220,203,174,0.3); }
         #drone-map { height: 390px; width: 100%; border-radius: 1.25rem; z-index: 10; }
         @media (min-width: 1024px) { #drone-map { height: 430px; } }
@@ -90,37 +92,78 @@
 
     <!-- NAVEGACIÓN SUPERIOR -->
     <div class="mac-dock-wrapper">
-        <nav class="mac-dock flex-wrap md:flex-nowrap gap-y-2 md:gap-y-0">
-            <a href="index.html" class="order-1 flex items-center bg-white px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full shadow-sm shrink-0">
-                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-4 sm:h-6 w-auto object-contain">
-                <span class="hidden sm:inline font-orbitron text-[10px] sm:text-xs font-extrabold tracking-tight text-gray-900 pl-2 sm:pl-2.5 ml-2 sm:ml-2.5 border-l border-gray-300">
+        <nav class="mac-dock">
+            <a href="index.html" class="flex items-center bg-white px-3 sm:px-3.5 py-1.5 rounded-full shadow-sm shrink-0">
+                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
+                <span class="hidden sm:inline font-orbitron text-[10px] sm:text-xs font-extrabold tracking-tight text-gray-900 pl-2.5 ml-2.5 border-l border-gray-300">
                     AUSTRAL<span class="text-[#8CA3B0] font-normal">DRONE.CL</span>
                 </span>
             </a>
 
-            <div class="flex flex-wrap md:flex-nowrap items-center justify-center gap-1.5 md:gap-4 w-full md:w-auto order-3 md:order-2 pt-2 md:pt-0 border-t border-white/10 md:border-t-0 px-1 md:px-2">
-                <a href="index.html" class="px-2 py-1 md:p-0 rounded-full bg-white/[0.06] md:bg-transparent font-orbitron text-[9px] md:text-[10px] font-semibold dock-text tracking-wider whitespace-nowrap">INICIO</a>
-                <a href="masterplan360.html" class="px-2 py-1 md:p-0 rounded-full bg-white/[0.06] md:bg-transparent font-orbitron text-[9px] md:text-[10px] font-bold text-[#FFD700] tracking-wider flex items-center gap-1 whitespace-nowrap">
+            <div class="hidden md:flex items-center gap-4 px-2">
+                <a href="index.html" class="font-orbitron text-[10px] font-semibold dock-text tracking-wider whitespace-nowrap">INICIO</a>
+                <a href="masterplan360.html" class="font-orbitron text-[10px] font-bold text-[#FFD700] tracking-wider flex items-center gap-1 whitespace-nowrap">
                     <i data-lucide="sparkles" class="w-3 h-3"></i> MASTERPLAN
                 </a>
-                <a href="ai-solutions.html" class="px-2 py-1 md:p-0 rounded-full bg-white/[0.06] md:bg-transparent font-orbitron text-[9px] md:text-[10px] font-bold text-purple-300 tracking-wider whitespace-nowrap">SIN CORREDORA</a>
-                <a href="#simulador" class="px-2.5 md:px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-orbitron text-[9px] md:text-[10px] font-bold text-emerald-300 tracking-wider flex items-center gap-1.5 whitespace-nowrap">
+                <a href="ai-solutions.html" class="font-orbitron text-[10px] font-bold text-purple-300 tracking-wider whitespace-nowrap">SIN CORREDORA</a>
+                <a href="#simulador" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-orbitron text-[10px] font-bold text-emerald-300 tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> AGENDA CLIMA
                 </a>
             </div>
 
-            <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a href="index.html#cotizador" class="inline-flex px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-white/15 text-white/90 hover:text-white font-orbitron text-[9px] sm:text-[10px] font-semibold tracking-wider whitespace-nowrap">COTIZADOR</a>
-                <a href="https://wa.me/56987491964" target="_blank" class="btn-luxury-sand px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-[9px] sm:text-[10px] font-orbitron tracking-widest whitespace-nowrap">WHATSAPP</a>
-                <a href="admin.html" rel="nofollow" class="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 border border-gray-200 hover:border-[#9A7B4F] text-gray-600 hover:text-[#111827] shadow-sm transition-all" aria-label="Acceso Privado Admin" title="Acceso Privado Admin">
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="index.html#cotizador" class="hidden sm:inline-flex px-3.5 py-2 rounded-full border border-white/15 text-white/90 hover:text-white font-orbitron text-[10px] font-semibold tracking-wider whitespace-nowrap">COTIZADOR</a>
+                <a href="https://wa.me/56987491964" target="_blank" class="btn-luxury-sand px-3.5 sm:px-4 py-2 rounded-full font-bold text-[10px] font-orbitron tracking-widest whitespace-nowrap">WHATSAPP</a>
+                <a href="admin.html" rel="nofollow" class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-white/90 border border-gray-200 hover:border-[#9A7B4F] text-gray-600 hover:text-[#111827] shadow-sm transition-all" aria-label="Acceso Privado Admin" title="Acceso Privado Admin">
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 </a>
+                <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="flex md:hidden items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 border border-white/20 text-white shadow-sm hover:bg-white/20 transition-all">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
             </div>
         </nav>
     </div>
 
+    <!-- MENÚ MÓVIL DARK MAC -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 h-[100dvh] w-full sm:w-80 flex flex-col shadow-2xl md:hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+        <div class="shrink-0 flex justify-between items-center px-5 py-4 border-b border-white/10">
+            <span class="font-orbitron text-sm font-bold tracking-wider text-white">AUSTRAL<span class="text-[#8CA3B0]">DRONE</span></span>
+            <button id="menu-close" aria-label="Cerrar menú de navegación" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-2 font-orbitron text-[11px] tracking-[0.12em]">
+            <a href="index.html" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-gray-200 hover:bg-white/10 hover:text-white transition-colors">
+                <span>INICIO</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+            </a>
+            <a href="masterplan360.html" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-black/80 to-[#111827] border border-[#FFD700]/60 text-[#FFD700] font-bold hover:border-[#FFD700] transition-all">
+                <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i> MASTERPLAN 360°</span>
+                <span class="text-[9px] px-2 py-0.5 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/40 shrink-0">360°</span>
+            </a>
+            <a href="ai-solutions.html" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-300 font-bold hover:bg-purple-500/20 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-purple-300 shrink-0"></i> SIN CORREDORA</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
+            </a>
+            <a href="#simulador" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition-colors">
+                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span> AGENDA CLIMA</span>
+                <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 shrink-0">Activo</span>
+            </a>
+            <a href="index.html#cotizador" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white hover:bg-white/10 transition-colors">
+                <span>COTIZADOR</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+            </a>
+        </nav>
+        <div class="shrink-0 px-5 py-4 border-t border-white/10 bg-black/25 space-y-2.5">
+            <a href="https://wa.me/56987491964" target="_blank" class="mobile-link flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#DCCBAE] to-[#CBB99C] text-[#111827] py-3 rounded-full font-bold text-center font-orbitron text-xs tracking-wider shadow-lg">
+                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i> WHATSAPP DIRECTO
+            </a>
+            <a href="admin.html" rel="nofollow" class="mobile-link flex items-center justify-center gap-2 w-full bg-white/10 border border-white/25 text-white py-2.5 rounded-full font-semibold text-center font-orbitron text-[11px] tracking-widest hover:bg-white/20 transition-colors">
+                <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> ACCESO PRIVADO ADMIN
+            </a>
+        </div>
+    </div>
+
     <!-- HERO COMPACTO -->
-    <header class="pt-36 sm:pt-36 md:pt-28 pb-10 px-4 sm:px-6 bg-gradient-to-b from-white via-[#F9FAFB] to-[#F3F4F6] border-b border-gray-200">
+    <header class="pt-28 pb-10 px-4 sm:px-6 bg-gradient-to-b from-white via-[#F9FAFB] to-[#F3F4F6] border-b border-gray-200">
         <div class="max-w-6xl mx-auto text-center">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1253,6 +1296,27 @@
         } else {
             setPin(STATE.lat, STATE.lon, STATE.label, true);
         }
+
+        (() => {
+            const toggle = document.getElementById('menu-toggle');
+            const closeBtn = document.getElementById('menu-close');
+            const drawer = document.getElementById('mobile-menu');
+            if (!toggle || !drawer) return;
+            const closeDrawer = () => {
+                drawer.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            };
+            toggle.addEventListener('click', () => {
+                drawer.classList.add('active');
+                toggle.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            });
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+            drawer.querySelectorAll('.mobile-link').forEach(el => el.addEventListener('click', closeDrawer));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('active')) closeDrawer(); });
+            window.addEventListener('resize', () => { if (window.innerWidth >= 768 && drawer.classList.contains('active')) closeDrawer(); });
+        })();
     </script>
 
     <!-- CHATBOTAD — Gigi Copiloto -->
