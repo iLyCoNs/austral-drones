@@ -281,8 +281,8 @@
 <body class="relative overflow-x-hidden antialiased selection:bg-[#DCCBAE] selection:text-black">
 
     <!-- NAVEGACIÓN -->
-    <div class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-auto">
-        <nav class="mac-glass px-2 py-1.5 flex items-center justify-between sm:justify-center gap-2 sm:gap-6 mx-auto w-full rounded-full">
+    <div class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] md:w-auto">
+        <nav class="mac-glass px-2 py-1.5 flex items-center justify-between md:justify-center gap-2 md:gap-6 mx-auto w-full rounded-full">
             <a href="index.html" class="flex items-center gap-2 sm:gap-3 bg-white/5 hover:bg-white/10 px-3 sm:px-4 py-1.5 rounded-full border border-white/10 transition-all shrink-0">
                 <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-4 sm:h-5 w-auto object-contain brightness-0 invert">
                 <span class="font-orbitron text-[9px] sm:text-[10px] font-bold tracking-tight text-white pl-2 sm:pl-3 border-l border-white/20">
@@ -290,23 +290,26 @@
                 </span>
             </a>
             
-            <div class="hidden sm:flex items-center gap-1 px-2 border-l border-white/10">
+            <div class="hidden md:flex items-center gap-1 px-2 border-l border-white/10">
                 <a href="index.html" class="px-3 py-2 font-orbitron text-[10px] font-semibold text-gray-400 hover:text-white tracking-[0.1em] transition-colors flex items-center gap-1 whitespace-nowrap">
-                    <i data-lucide="arrow-left" class="w-3 h-3"></i> VOLVER AL HOME
+                    <i data-lucide="arrow-left" class="w-3 h-3"></i> INICIO
+                </a>
+                <a href="#modelos" class="px-3 py-2 font-orbitron text-[10px] font-bold text-[#DCCBAE] hover:text-white tracking-[0.1em] transition-colors flex items-center gap-1 whitespace-nowrap">
+                    <i data-lucide="layers" class="w-3 h-3"></i> MODELOS
                 </a>
                 <a href="agenda.html" class="px-3 py-2 font-orbitron text-[10px] font-bold text-emerald-400 hover:text-emerald-300 tracking-[0.1em] transition-colors flex items-center gap-1 whitespace-nowrap">
                     <i data-lucide="calendar-check" class="w-3 h-3"></i> AGENDA CLIMA
                 </a>
             </div>
 
-            <div class="flex items-center gap-1.5 pl-1 sm:pl-2 sm:border-l sm:border-white/10 shrink-0">
+            <div class="flex items-center gap-1.5 pl-1 md:pl-2 md:border-l md:border-white/10 shrink-0">
                 <a href="#contacto" class="bg-[#DCCBAE] text-black hover:bg-white px-4 sm:px-5 py-2 rounded-full font-bold text-[9px] sm:text-[10px] font-orbitron tracking-widest transition-all shadow-[0_0_15px_rgba(220,203,174,0.3)] whitespace-nowrap">
                     IMPLEMENTAR
                 </a>
-                <a href="admin.html" rel="nofollow" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full bg-white/90 border border-gray-200 hover:border-[#9A7B4F] text-gray-600 hover:text-[#111827] shadow-sm transition-all" aria-label="Acceso Privado Admin" title="Acceso Privado Admin">
+                <a href="admin.html" rel="nofollow" class="hidden md:flex items-center justify-center w-8 h-8 rounded-full bg-white/90 border border-gray-200 hover:border-[#9A7B4F] text-gray-600 hover:text-[#111827] shadow-sm transition-all" aria-label="Acceso Privado Admin" title="Acceso Privado Admin">
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 </a>
-                <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="flex sm:hidden items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white shadow-sm hover:bg-white/20 transition-all">
+                <button id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="flex md:hidden items-center justify-center w-8 h-8 rounded-full bg-white/10 border border-white/20 text-white shadow-sm hover:bg-white/20 transition-all">
                     <i data-lucide="menu" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -314,7 +317,7 @@
     </div>
 
     <!-- MENÚ MÓVIL DARK MAC -->
-    <div id="mobile-menu" class="fixed inset-y-0 right-0 h-[100dvh] w-full sm:w-80 flex flex-col shadow-2xl sm:hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 h-[100dvh] w-full sm:w-80 flex flex-col shadow-2xl md:hidden overflow-hidden" role="dialog" aria-modal="true" aria-label="Menú de navegación">
         <div class="shrink-0 flex justify-between items-center px-5 py-4 border-b border-white/10">
             <span class="font-orbitron text-sm font-bold tracking-wider text-white">MASTERPLAN <span class="text-[#DCCBAE]">360°</span></span>
             <button id="menu-close" aria-label="Cerrar menú de navegación" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -323,6 +326,10 @@
             <a href="index.html" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-gray-200 hover:bg-white/10 hover:text-white transition-colors">
                 <span class="flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i> VOLVER AL HOME</span>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+            </a>
+            <a href="#modelos" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#DCCBAE]/10 border border-[#DCCBAE]/30 text-[#DCCBAE] font-bold hover:bg-[#DCCBAE]/20 transition-colors">
+                <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 shrink-0"></i> MODELOS (BÁSICO VS PREMIUM)</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DCCBAE] shrink-0"></i>
             </a>
             <a href="agenda.html" class="mobile-link flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 font-bold hover:bg-emerald-500/20 transition-colors">
                 <span class="flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-300 shrink-0"></i> AGENDA CLIMA</span>
@@ -360,17 +367,33 @@
                 <span class="block text-2xl sm:text-3xl md:text-4xl text-gray-400 font-light mt-2">DE PRÓXIMA GENERACIÓN</span>
             </h1>
 
-            <p class="text-sm md:text-lg text-gray-400 mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2">
-                Ecosistema interactivo que transforma la visualización aérea en una experiencia de ventas guiada por Inteligencia Artificial. <strong class="text-white font-medium">Cualquier persona puede explorar, cotizar y reservar su parcela desde cualquier lugar del mundo.</strong>
+            <p class="text-sm md:text-lg text-gray-400 mb-10 max-w-3xl mx-auto font-light leading-relaxed px-2">
+                Ecosistema interactivo que transforma la visualización aérea en una experiencia de ventas panorámica e inteligente. <strong class="text-white font-medium">Explora nuestros dos modelos en vivo: Básico (Panorámico 360° Alto Bonito) y Premium con Copiloto IA.</strong>
             </p>
 
-            <div class="w-full max-w-5xl mx-auto mac-glass p-2 md:p-4 ambient-glow mt-8 relative group">
+            <!-- SELECTOR EN VIVO DE MODELOS -->
+            <div id="modelSwitcherBar" class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full bg-[#141416]/85 backdrop-blur-xl border border-white/15 shadow-lg mb-5">
+                <button type="button" id="btnModelPremium" onclick="selectMasterplanModel('premium')" aria-pressed="true" class="px-3.5 sm:px-4 py-2 rounded-full font-orbitron text-[9.5px] sm:text-[11px] font-bold tracking-wider transition-all flex items-center gap-1.5 bg-[#DCCBAE] text-black shadow-[0_0_20px_rgba(220,203,174,0.35)]">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>MODELO PREMIUM + IA</span>
+                </button>
+                <button type="button" id="btnModelBasic" onclick="selectMasterplanModel('basic')" aria-pressed="false" class="px-3.5 sm:px-4 py-2 rounded-full font-orbitron text-[9.5px] sm:text-[11px] font-bold tracking-wider transition-all flex items-center gap-1.5 text-gray-300 hover:text-white hover:bg-white/10">
+                    <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                    <span>MODELO BÁSICO · ALTO BONITO</span>
+                </button>
+            </div>
+
+            <div class="w-full max-w-5xl mx-auto mac-glass p-2 md:p-4 ambient-glow relative group">
                 <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer-flow_2s_infinite] pointer-events-none rounded-[1.5rem]"></div>
                 <div id="masterplanContainerDemo" class="relative aspect-[3/4] sm:aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden bg-black/50 border border-white/5 flex flex-col">
                     <div class="h-9 bg-[#111827] flex items-center justify-between px-3 sm:px-4 border-b border-white/5 shrink-0 z-30">
                         <div class="flex gap-1.5"><div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div><div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div><div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div></div>
-                        <div class="text-[9px] text-gray-400 font-medium tracking-widest font-orbitron truncate mx-2 hidden sm:block">DEMO INTERACTIVO MASTERPLAN 360°</div>
+                        <div id="demoWindowTitle" class="text-[9px] text-gray-400 font-medium tracking-widest font-orbitron truncate mx-2 hidden sm:block">DEMO MODELO PREMIUM 360° + COPILOTO IA</div>
                         <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                            <a id="demoExternalLink" href="https://austral-360-premium.vercel.app/" target="_blank" rel="noopener noreferrer" title="Abrir demo activo en nueva pestaña" class="flex items-center gap-1 text-[9px] text-gray-200 hover:text-white bg-white/5 hover:bg-white/15 px-2.5 py-1 rounded-full border border-white/15 font-orbitron font-bold transition-all">
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                                <span class="hidden sm:inline tracking-wider">ABRIR WEB</span>
+                            </a>
                             <!-- Exit Native Fullscreen Button -->
                             <button onclick="exitNativeFullscreen()" class="fullscreen-exit-btn hidden items-center gap-1.5 text-[9px] text-red-300 hover:text-white bg-red-600/80 hover:bg-red-600 px-3 py-1 rounded-full border border-red-400 font-orbitron font-bold transition-all shadow-[0_0_15px_rgba(239,68,68,0.6)]">
                                 <i data-lucide="x" class="w-3.5 h-3.5 text-white"></i>
@@ -384,7 +407,119 @@
                         </div>
                     </div>
                     <div class="relative flex-1 w-full bg-black">
-                        <iframe id="masterplanIframeDemo" src="https://austral-360-premium.vercel.app/" class="absolute inset-0 w-full h-full border-0 pointer-events-auto" allowfullscreen allow="fullscreen" title="Masterplan 360 Interactive Demo"></iframe>
+                        <iframe id="masterplanIframeDemo" src="https://austral-360-premium.vercel.app/" class="absolute inset-0 w-full h-full border-0 pointer-events-auto" allowfullscreen allow="fullscreen" title="Masterplan 360 Interactive Demo - Modelo Premium + IA"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODELOS DISPONIBLES: BÁSICO VS PREMIUM -->
+    <section id="modelos" class="relative z-10 py-20 px-6 border-t border-white/10 bg-black/50 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full border border-[#DCCBAE]/30 bg-[#DCCBAE]/10">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-[#DCCBAE]"></i>
+                    <span class="text-[#DCCBAE] font-orbitron text-[9px] uppercase tracking-[0.2em] font-bold">Dos Versiones para Tu Proyecto</span>
+                </div>
+                <h2 class="font-orbitron font-bold text-3xl md:text-5xl text-white mb-4">MODELOS MASTERPLAN 360°</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light text-sm md:text-base">
+                    Compara nuestras dos arquitecturas en producción: elige el <strong class="text-emerald-300 font-medium">Modelo Básico Panorámico (Alto Bonito)</strong> o da el salto al <strong class="text-[#DCCBAE] font-medium">Modelo Premium con Copiloto IA</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- MODELO BÁSICO: ALTO BONITO -->
+                <div class="mac-glass p-7 sm:p-9 flex flex-col border border-emerald-400/25 bg-gradient-to-b from-emerald-500/[0.06] to-black/60">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-5 border-b border-white/10">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-orbitron text-[9px] font-bold uppercase tracking-widest mb-3">
+                                <i data-lucide="compass" class="w-3 h-3"></i> Modelo Básico · Plan Estándar
+                            </span>
+                            <h3 class="font-orbitron font-bold text-2xl text-white">MasterPlan 360° Básico</h3>
+                            <p class="text-xs text-emerald-300/90 font-orbitron tracking-wider mt-1">Ejemplo Real: Proyecto Alto Bonito</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-300 font-light leading-relaxed mb-6">
+                        Visualizador panorámico 360° ágil y directo para recorrer el loteo desde el aire, consultar disponibilidad por lote y revisar fichas comerciales sin módulo de inteligencia artificial por voz.
+                    </p>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-gray-300 font-light flex-grow mb-8">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white font-medium">Visor WebGL 360° Panorámico:</strong> exploración fluida en móvil y escritorio sobre fotografía aérea real.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white font-medium">Polígonos y Estados de Lotes:</strong> stock visual interactivo (<span class="text-emerald-300">Disponible</span>, <span class="text-amber-300">Reservado</span>, <span class="text-rose-300">Vendido</span>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white font-medium">Fichas Técnicas + Galería:</strong> superficies, valores, galería de fotos del proyecto y puntos turísticos cercanos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white font-medium">Clima, Calendario y Georreferencia:</strong> herramientas geográficas, entorno meteorológico y calendario integrado.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-gray-500">
+                            <i data-lucide="x" class="w-4 h-4 text-gray-600 shrink-0 mt-0.5"></i>
+                            <span>No incluye Copiloto IA conversacional ("Jarvis") ni guiado por voz.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="selectMasterplanModel('basic', true)" class="flex-1 px-5 py-3.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-black font-orbitron font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(52,211,153,0.25)]">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Probar Aquí en Visor
+                        </button>
+                        <a href="https://altobonito-1.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-3.5 rounded-full border border-white/20 hover:border-emerald-400 text-white hover:text-emerald-300 font-orbitron font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir Alto Bonito
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MODELO PREMIUM + IA -->
+                <div class="mac-glass p-7 sm:p-9 flex flex-col border-2 border-[#DCCBAE]/50 bg-gradient-to-b from-[#DCCBAE]/[0.08] to-black/70 relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-5 border-b border-white/10">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCCBAE]/20 border border-[#DCCBAE]/50 text-[#DCCBAE] font-orbitron text-[9px] font-bold uppercase tracking-widest mb-3">
+                                <i data-lucide="sparkles" class="w-3 h-3"></i> Modelo Premium · Copiloto IA
+                            </span>
+                            <h3 class="font-orbitron font-bold text-2xl text-white">MasterPlan 360° Premium + IA</h3>
+                            <p class="text-xs text-[#DCCBAE] font-orbitron tracking-wider mt-1">Ejemplo Real: Ecosistema Austral 360° Premium</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-gray-300 font-light leading-relaxed mb-6">
+                        Nuestra arquitectura tope de gama con Inteligencia Artificial por voz y texto que atiende compradores 24/7, controla la cámara 360° en vivo y filtra parcelas automáticamente según presupuesto.
+                    </p>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-gray-200 font-light flex-grow mb-8">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-[#DCCBAE] shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white font-medium">Todo lo del Modelo Básico:</strong> visor 360°, stock de lotes, galería, clima, turismo, rutas Waze/Google Maps y calendario.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-[#DCCBAE] shrink-0 mt-0.5"></i>
+                            <span><strong class="text-[#DCCBAE] font-medium">Copiloto IA ("Jarvis") con Voz y Micrófono:</strong> responde preguntas técnicas del loteo hablando y escuchando en tiempo real.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-[#DCCBAE] shrink-0 mt-0.5"></i>
+                            <span><strong class="text-[#DCCBAE] font-medium">Control Inteligente de Cámara 360°:</strong> enfoca parcelas con zoom automático al pedir opciones por valor UF/CLP o entorno.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check" class="w-4 h-4 text-[#DCCBAE] shrink-0 mt-0.5"></i>
+                            <span><strong class="text-[#DCCBAE] font-medium">Alertas WhatsApp &amp; Panel Autoadministrable:</strong> notificaciones al dueño cuando un cliente reserva o cotiza un lote.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="selectMasterplanModel('premium', true)" class="flex-1 px-5 py-3.5 rounded-full bg-[#DCCBAE] hover:bg-white text-black font-orbitron font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(220,203,174,0.3)]">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Probar Aquí en Visor
+                        </button>
+                        <a href="https://austral-360-premium.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-3.5 rounded-full border border-white/20 hover:border-[#DCCBAE] text-white hover:text-[#DCCBAE] font-orbitron font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir Demo Premium
+                        </a>
                     </div>
                 </div>
             </div>
@@ -715,7 +850,66 @@
             if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
             drawer.querySelectorAll('.mobile-link').forEach(el => el.addEventListener('click', closeDrawer));
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('active')) closeDrawer(); });
-            window.addEventListener('resize', () => { if (window.innerWidth >= 640 && drawer.classList.contains('active')) closeDrawer(); });
+            window.addEventListener('resize', () => { if (window.innerWidth >= 768 && drawer.classList.contains('active')) closeDrawer(); });
+        })();
+
+        const MASTERPLAN_MODELS = {
+            premium: {
+                url: 'https://austral-360-premium.vercel.app/',
+                title: 'DEMO MODELO PREMIUM 360° + COPILOTO IA',
+                iframeTitle: 'Masterplan 360 Interactive Demo - Modelo Premium + IA'
+            },
+            basic: {
+                url: 'https://altobonito-1.vercel.app/',
+                title: 'DEMO MODELO BÁSICO 360° · ALTO BONITO',
+                iframeTitle: 'Masterplan 360 Interactive Demo - Modelo Básico Alto Bonito'
+            }
+        };
+
+        function selectMasterplanModel(modelKey, shouldScroll = false) {
+            const key = modelKey === 'basic' ? 'basic' : 'premium';
+            const model = MASTERPLAN_MODELS[key];
+            const iframe = document.getElementById('masterplanIframeDemo');
+            const titleEl = document.getElementById('demoWindowTitle');
+            const extLink = document.getElementById('demoExternalLink');
+            const btnPremium = document.getElementById('btnModelPremium');
+            const btnBasic = document.getElementById('btnModelBasic');
+
+            if (iframe) {
+                if (iframe.getAttribute('src') !== model.url) {
+                    iframe.setAttribute('src', model.url);
+                }
+                iframe.setAttribute('title', model.iframeTitle);
+            }
+            if (titleEl) titleEl.textContent = model.title;
+            if (extLink) extLink.setAttribute('href', model.url);
+
+            const isBasic = key === 'basic';
+            const baseBtn = 'px-3.5 sm:px-4 py-2 rounded-full font-orbitron text-[9.5px] sm:text-[11px] font-bold tracking-wider transition-all flex items-center gap-1.5 ';
+            if (btnPremium) {
+                btnPremium.className = baseBtn + (isBasic
+                    ? 'text-gray-300 hover:text-white hover:bg-white/10'
+                    : 'bg-[#DCCBAE] text-black shadow-[0_0_20px_rgba(220,203,174,0.35)]');
+                btnPremium.setAttribute('aria-pressed', String(!isBasic));
+            }
+            if (btnBasic) {
+                btnBasic.className = baseBtn + (isBasic
+                    ? 'bg-emerald-400 text-black shadow-[0_0_20px_rgba(52,211,153,0.35)]'
+                    : 'text-gray-300 hover:text-white hover:bg-white/10');
+                btnBasic.setAttribute('aria-pressed', String(isBasic));
+            }
+
+            if (shouldScroll) {
+                const container = document.getElementById('masterplanContainerDemo');
+                if (container) container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        (() => {
+            const m = new URLSearchParams(location.search).get('modelo');
+            if (m && (m.toLowerCase() === 'basico' || m.toLowerCase() === 'basic')) {
+                selectMasterplanModel('basic', false);
+            }
         })();
     </script>
 
