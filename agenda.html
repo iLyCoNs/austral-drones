@@ -187,32 +187,46 @@
         }
         .wx-content { position: relative; z-index: 2; }
 
-        /* SOL ANIMADO */
+        /* SOL ANIMADO DIFUMINADO TIPO APPLE WEATHER */
         .wx-sun-orb {
             position: absolute;
-            top: -16px;
-            right: -14px;
-            width: 54px;
-            height: 54px;
+            top: -22px;
+            right: -18px;
+            width: 72px;
+            height: 72px;
             border-radius: 9999px;
-            background: radial-gradient(circle at 40% 40%, #FEF08A 0%, #FBBF24 45%, rgba(245, 158, 11, 0) 75%);
-            opacity: 0.72;
+            background: radial-gradient(circle at 42% 42%, rgba(254, 240, 138, 0.85) 0%, rgba(251, 191, 36, 0.55) 36%, rgba(245, 158, 11, 0) 72%);
+            filter: blur(5px);
+            opacity: 0.65;
             animation: wx-sun-pulse 4.5s ease-in-out infinite;
         }
-        .hour-pill .wx-sun-orb { width: 38px; height: 38px; top: -12px; right: -10px; opacity: 0.65; }
+        .hour-pill .wx-sun-orb { width: 52px; height: 52px; top: -18px; right: -14px; opacity: 0.58; }
+        .wx-sunset-orb {
+            position: absolute;
+            bottom: -24px;
+            right: -10px;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.72) 0%, rgba(244, 114, 182, 0.35) 45%, transparent 74%);
+            filter: blur(6px);
+            opacity: 0.72;
+            animation: wx-sun-pulse 4.8s ease-in-out infinite;
+        }
         .wx-sun-rays {
             position: absolute;
-            top: -28px;
-            right: -26px;
-            width: 78px;
-            height: 78px;
+            top: -32px;
+            right: -28px;
+            width: 88px;
+            height: 88px;
             border-radius: 9999px;
-            background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.22) 0deg 14deg, transparent 14deg 36deg);
-            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, transparent 72%);
-            mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, transparent 72%);
+            background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.18) 0deg 14deg, transparent 14deg 36deg);
+            filter: blur(2px);
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 20%, transparent 70%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 20%, transparent 70%);
             animation: wx-sun-spin 22s linear infinite;
         }
-        .hour-pill .wx-sun-rays { width: 54px; height: 54px; top: -20px; right: -18px; }
+        .hour-pill .wx-sun-rays { width: 62px; height: 62px; top: -22px; right: -18px; }
 
         /* GOLDEN HOUR HORA DORADA SHIMMER */
         .wx-golden-glow {
@@ -227,8 +241,9 @@
         .wx-cloud {
             position: absolute;
             border-radius: 9999px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(226, 232, 240, 0.16) 100%);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(226, 232, 240, 0.12) 100%);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+            filter: blur(0.6px);
         }
         .wx-cloud::before, .wx-cloud::after {
             content: '';
@@ -359,14 +374,17 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 18px;
-            height: 18px;
+            width: 19px;
+            height: 19px;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
             flex-shrink: 0;
         }
-        .wx-glyph-sm { width: 15px; height: 15px; }
+        .wx-glyph-sm { width: 16px; height: 16px; }
+        .wx-status-dot { box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.65), 0 0 8px currentColor; }
 
         @keyframes wx-sun-pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 0.92; } }
         @keyframes wx-sun-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -397,7 +415,7 @@
             75%, 100% { transform: translateX(140%); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .wx-sun-orb, .wx-sun-rays, .wx-golden-glow, .wx-cloud, .wx-drop, .wx-flash, .wx-mist, .wx-flake, .wx-wind, .wx-crystal-shimmer {
+            .wx-sun-orb, .wx-sunset-orb, .wx-sun-rays, .wx-golden-glow, .wx-cloud, .wx-drop, .wx-flash, .wx-mist, .wx-flake, .wx-wind, .wx-crystal-shimmer {
                 animation: none !important;
             }
         }
@@ -1185,9 +1203,12 @@
         function buildWeatherScene(wxKey, windy, isGolden) {
             let parts = '';
             if (wxKey === 'sun') {
-                parts += '<span class="wx-sun-rays"></span><span class="wx-sun-orb"></span>';
+                parts += isGolden
+                    ? '<span class="wx-sunset-orb"></span>'
+                    : '<span class="wx-sun-rays"></span><span class="wx-sun-orb"></span>';
             } else if (wxKey === 'partly') {
-                parts += '<span class="wx-sun-orb"></span><span class="wx-cloud wx-cloud-a"></span><span class="wx-cloud wx-cloud-b"></span>';
+                parts += (isGolden ? '<span class="wx-sunset-orb"></span>' : '<span class="wx-sun-orb"></span>')
+                    + '<span class="wx-cloud wx-cloud-a"></span><span class="wx-cloud wx-cloud-b"></span>';
             } else if (wxKey === 'cloudy') {
                 parts += '<span class="wx-cloud wx-cloud-a"></span><span class="wx-cloud wx-cloud-b"></span><span class="wx-cloud wx-cloud-c"></span>';
             } else if (wxKey === 'rain') {
