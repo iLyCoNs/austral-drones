@@ -76,11 +76,332 @@
         #drone-map { height: 390px; width: 100%; border-radius: 1.25rem; z-index: 10; }
         @media (min-width: 1024px) { #drone-map { height: 430px; } }
         .leaflet-container { font-family: 'Inter', sans-serif; background: #0f172a; }
-        .day-card { transition: all 0.2s ease; cursor: pointer; }
-        .day-card:hover { transform: translateY(-2px); }
-        .day-card.active { ring: 2px; border-color: #111827 !important; box-shadow: 0 10px 25px rgba(17,24,39,0.12); transform: translateY(-2px); }
-        .hour-pill { transition: all 0.18s ease; cursor: pointer; }
-        .hour-pill.active { outline: 2px solid #111827; outline-offset: 2px; font-weight: 700; transform: scale(1.03); }
+        .day-card, .hour-pill {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            cursor: pointer;
+            backdrop-filter: blur(18px) saturate(185%);
+            -webkit-backdrop-filter: blur(18px) saturate(185%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.30),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+                0 6px 18px rgba(0, 0, 0, 0.24);
+            color: #F8FAFC;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+        }
+        .day-card:hover, .hour-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.42);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 12px 26px rgba(0, 0, 0, 0.35);
+        }
+        .day-card.active {
+            border-color: rgba(255, 255, 255, 0.90) !important;
+            box-shadow:
+                0 0 0 2px rgba(255, 255, 255, 0.30),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55),
+                0 14px 32px rgba(0, 0, 0, 0.45);
+            transform: translateY(-2px) scale(1.015);
+        }
+        .hour-pill.active {
+            border-color: rgba(255, 255, 255, 0.92) !important;
+            box-shadow:
+                0 0 0 2px rgba(255, 255, 255, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55),
+                0 10px 24px rgba(0, 0, 0, 0.42);
+            transform: scale(1.03);
+        }
+
+        /* Panel contenedor estilo macOS Weather / Control Center Cristal */
+        .wx-panel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.95) 0%, rgba(22, 35, 58, 0.92) 52%, rgba(12, 19, 34, 0.97) 100%);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 25px 60px -15px rgba(15, 23, 42, 0.48),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            color: #F8FAFC;
+            transition: background 0.65s ease, box-shadow 0.4s ease;
+        }
+        .wx-panel::before, .wx-panel::after {
+            content: '';
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: blur(68px);
+            opacity: 0.45;
+            transition: background 0.8s ease, opacity 0.6s ease;
+            z-index: 0;
+        }
+        .wx-panel::before { width: 320px; height: 320px; top: -110px; right: -80px; background: radial-gradient(circle, rgba(56, 189, 248, 0.45), transparent 70%); }
+        .wx-panel::after { width: 280px; height: 280px; bottom: -100px; left: -60px; background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%); }
+        .wx-panel.sky-sun::before { background: radial-gradient(circle, rgba(251, 191, 36, 0.48), transparent 70%); }
+        .wx-panel.sky-sun::after { background: radial-gradient(circle, rgba(56, 189, 248, 0.42), transparent 70%); }
+        .wx-panel.sky-partly::before { background: radial-gradient(circle, rgba(250, 204, 21, 0.34), transparent 70%); }
+        .wx-panel.sky-partly::after { background: radial-gradient(circle, rgba(59, 130, 246, 0.40), transparent 70%); }
+        .wx-panel.sky-cloudy::before { background: radial-gradient(circle, rgba(148, 163, 184, 0.36), transparent 70%); }
+        .wx-panel.sky-rain::before, .wx-panel.sky-storm::before { background: radial-gradient(circle, rgba(59, 130, 246, 0.42), transparent 70%); }
+        .wx-panel.sky-rain::after, .wx-panel.sky-storm::after { background: radial-gradient(circle, rgba(99, 102, 241, 0.38), transparent 70%); }
+        .wx-panel.sky-fog::before { background: radial-gradient(circle, rgba(203, 213, 225, 0.32), transparent 70%); }
+
+        /* Tintes semánticos translúcidos macOS Glass en tarjetas */
+        .day-card.glass-op, .hour-pill.glass-op {
+            border-color: rgba(52, 211, 153, 0.48);
+            background: linear-gradient(155deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.42) 100%);
+        }
+        .day-card.glass-warn, .hour-pill.glass-warn {
+            border-color: rgba(251, 191, 36, 0.46);
+            background: linear-gradient(155deg, rgba(245, 158, 11, 0.20) 0%, rgba(15, 23, 42, 0.44) 100%);
+        }
+        .day-card.glass-no, .hour-pill.glass-no {
+            border-color: rgba(251, 113, 133, 0.48);
+            background: linear-gradient(155deg, rgba(244, 63, 94, 0.22) 0%, rgba(15, 23, 42, 0.46) 100%);
+        }
+        .day-card.glass-tentative, .hour-pill.glass-tentative {
+            border-color: rgba(148, 163, 184, 0.34);
+            background: linear-gradient(155deg, rgba(148, 163, 184, 0.16) 0%, rgba(15, 23, 42, 0.45) 100%);
+        }
+
+        /* Capa de escena meteorológica animada dentro de cada tarjeta */
+        .wx-scene {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+        .wx-scene::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 42%, rgba(255, 255, 255, 0.04) 100%);
+        }
+        .wx-content { position: relative; z-index: 2; }
+
+        /* SOL ANIMADO */
+        .wx-sun-orb {
+            position: absolute;
+            top: -16px;
+            right: -14px;
+            width: 54px;
+            height: 54px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 40% 40%, #FEF08A 0%, #FBBF24 45%, rgba(245, 158, 11, 0) 75%);
+            opacity: 0.72;
+            animation: wx-sun-pulse 4.5s ease-in-out infinite;
+        }
+        .hour-pill .wx-sun-orb { width: 38px; height: 38px; top: -12px; right: -10px; opacity: 0.65; }
+        .wx-sun-rays {
+            position: absolute;
+            top: -28px;
+            right: -26px;
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.22) 0deg 14deg, transparent 14deg 36deg);
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, transparent 72%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,0.9) 25%, transparent 72%);
+            animation: wx-sun-spin 22s linear infinite;
+        }
+        .hour-pill .wx-sun-rays { width: 54px; height: 54px; top: -20px; right: -18px; }
+
+        /* GOLDEN HOUR HORA DORADA SHIMMER */
+        .wx-golden-glow {
+            position: absolute;
+            inset: auto -10% -35% -10%;
+            height: 70%;
+            background: radial-gradient(ellipse at 50% 80%, rgba(251, 146, 60, 0.42) 0%, rgba(251, 191, 36, 0.16) 48%, transparent 76%);
+            animation: wx-golden-pulse 3.8s ease-in-out infinite;
+        }
+
+        /* NUBES FROSTED ANIMADAS */
+        .wx-cloud {
+            position: absolute;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(226, 232, 240, 0.16) 100%);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+        }
+        .wx-cloud::before, .wx-cloud::after {
+            content: '';
+            position: absolute;
+            border-radius: 9999px;
+            background: inherit;
+        }
+        .wx-cloud-a {
+            top: 8px;
+            right: 10px;
+            width: 40px;
+            height: 13px;
+            opacity: 0.58;
+            animation: wx-cloud-drift 7.5s ease-in-out infinite;
+        }
+        .wx-cloud-a::before { width: 18px; height: 18px; top: -8px; left: 6px; }
+        .wx-cloud-a::after { width: 14px; height: 14px; top: -5px; right: 6px; }
+
+        .wx-cloud-b {
+            top: 18px;
+            left: -6px;
+            width: 34px;
+            height: 11px;
+            opacity: 0.36;
+            animation: wx-cloud-drift-reverse 9.5s ease-in-out infinite;
+        }
+        .wx-cloud-b::before { width: 15px; height: 15px; top: -7px; left: 5px; }
+        .wx-cloud-b::after { width: 12px; height: 12px; top: -4px; right: 5px; }
+
+        .wx-cloud-c {
+            bottom: 10px;
+            right: -8px;
+            width: 46px;
+            height: 14px;
+            opacity: 0.28;
+            animation: wx-cloud-drift 11s ease-in-out infinite;
+        }
+        .wx-cloud-c::before { width: 20px; height: 20px; top: -9px; left: 7px; }
+        .wx-cloud-c::after { width: 16px; height: 16px; top: -6px; right: 7px; }
+        .hour-pill .wx-cloud-a { width: 28px; height: 9px; top: 5px; right: 6px; }
+        .hour-pill .wx-cloud-a::before { width: 13px; height: 13px; top: -6px; left: 4px; }
+        .hour-pill .wx-cloud-a::after { width: 10px; height: 10px; top: -4px; right: 4px; }
+        .hour-pill .wx-cloud-b { width: 22px; height: 8px; top: 14px; left: -4px; }
+        .hour-pill .wx-cloud-b::before { width: 10px; height: 10px; top: -5px; left: 3px; }
+        .hour-pill .wx-cloud-c { display: none; }
+
+        /* LLUVIA CRISTALINA DIAGONAL */
+        .wx-rain-cloud {
+            background: linear-gradient(180deg, rgba(148, 163, 184, 0.56) 0%, rgba(71, 85, 105, 0.32) 100%);
+        }
+        .wx-drop {
+            position: absolute;
+            top: -14px;
+            width: 1.5px;
+            height: 14px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(125, 211, 252, 0) 0%, rgba(186, 230, 253, 0.85) 100%);
+            transform: rotate(15deg);
+            animation: wx-rain-fall 1.15s linear infinite;
+        }
+        .wx-drop.d1 { left: 18%; animation-delay: 0s; animation-duration: 1.05s; }
+        .wx-drop.d2 { left: 38%; animation-delay: 0.35s; animation-duration: 1.2s; }
+        .wx-drop.d3 { left: 58%; animation-delay: 0.15s; animation-duration: 0.95s; }
+        .wx-drop.d4 { left: 76%; animation-delay: 0.55s; animation-duration: 1.1s; }
+        .wx-drop.d5 { left: 90%; animation-delay: 0.25s; animation-duration: 1.25s; }
+
+        /* RELÁMPAGO AMBIENTAL SUAVE */
+        .wx-flash {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 75% 20%, rgba(224, 242, 254, 0.72), transparent 65%);
+            opacity: 0;
+            animation: wx-lightning 5.4s ease-in-out infinite;
+        }
+
+        /* NIEBLA SUAVE */
+        .wx-mist {
+            position: absolute;
+            left: -25%;
+            width: 150%;
+            height: 14px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.28), transparent);
+            filter: blur(3px);
+        }
+        .wx-mist.m1 { top: 28%; animation: wx-fog-sweep 6.5s ease-in-out infinite; }
+        .wx-mist.m2 { bottom: 20%; animation: wx-fog-sweep 8s ease-in-out infinite reverse; }
+
+        /* NIEVE FLOTANTE */
+        .wx-flake {
+            position: absolute;
+            top: -8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(186, 230, 253, 0.8);
+            animation: wx-snow-fall 3.2s linear infinite;
+        }
+        .wx-flake.f1 { left: 16%; animation-delay: 0s; }
+        .wx-flake.f2 { left: 42%; animation-delay: 1.1s; width: 3px; height: 3px; }
+        .wx-flake.f3 { left: 66%; animation-delay: 0.5s; }
+        .wx-flake.f4 { left: 86%; animation-delay: 1.8s; width: 3px; height: 3px; }
+
+        /* RÁFAGAS DE VIENTO */
+        .wx-wind {
+            position: absolute;
+            height: 1.5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 55%, rgba(125, 211, 252, 0.75) 85%, transparent 100%);
+            opacity: 0;
+            animation: wx-wind-streak 2.8s ease-in-out infinite;
+        }
+        .wx-wind.w1 { top: 38%; left: -30%; width: 52px; animation-delay: 0.2s; }
+        .wx-wind.w2 { bottom: 28%; left: -30%; width: 38px; animation-delay: 1.5s; }
+
+        /* PRE-RESERVA SHIMMER */
+        .wx-crystal-shimmer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: wx-shimmer-sweep 5.5s ease-in-out infinite;
+        }
+
+        /* MINI ICONO ANIMADO EN CABECERA */
+        .wx-glyph {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
+        .wx-glyph-sm { width: 15px; height: 15px; }
+
+        @keyframes wx-sun-pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 0.92; } }
+        @keyframes wx-sun-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes wx-golden-pulse { 0%, 100% { opacity: 0.75; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+        @keyframes wx-cloud-drift { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-12px); } }
+        @keyframes wx-cloud-drift-reverse { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(12px); } }
+        @keyframes wx-rain-fall {
+            0% { transform: translate3d(0, 0, 0) rotate(15deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.75; }
+            100% { transform: translate3d(-14px, 88px, 0) rotate(15deg); opacity: 0; }
+        }
+        @keyframes wx-lightning { 0%, 88%, 94%, 100% { opacity: 0; } 90% { opacity: 0.35; } 92% { opacity: 0.1; } 95% { opacity: 0.25; } }
+        @keyframes wx-fog-sweep { 0%, 100% { transform: translateX(-12px); opacity: 0.45; } 50% { transform: translateX(14px); opacity: 0.85; } }
+        @keyframes wx-snow-fall {
+            0% { transform: translate3d(0, 0, 0); opacity: 0; }
+            15% { opacity: 0.9; }
+            100% { transform: translate3d(-10px, 84px, 0); opacity: 0; }
+        }
+        @keyframes wx-wind-streak {
+            0% { transform: translateX(0); opacity: 0; }
+            25% { opacity: 0.65; }
+            75% { opacity: 0.45; }
+            100% { transform: translateX(185px); opacity: 0; }
+        }
+        @keyframes wx-shimmer-sweep {
+            0%, 40% { transform: translateX(-120%); }
+            75%, 100% { transform: translateX(140%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wx-sun-orb, .wx-sun-rays, .wx-golden-glow, .wx-cloud, .wx-drop, .wx-flash, .wx-mist, .wx-flake, .wx-wind, .wx-crystal-shimmer {
+                animation: none !important;
+            }
+        }
+
         .stat-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 1rem; padding: 0.9rem; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
         .status-op { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
         .status-warn { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
@@ -269,35 +590,35 @@
         <!-- PASO 2 Y 3: CALENDARIO + CLIMA DETALLADO TIPO DRONE WEATHER -->
         <section class="grid lg:grid-cols-12 gap-6 items-start">
 
-            <!-- COLUMNA IZQUIERDA: CALENDARIO + HORAS -->
-            <div class="lg:col-span-7 bg-white rounded-3xl border border-gray-200 shadow-sm p-5 sm:p-7 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- COLUMNA IZQUIERDA: CALENDARIO + HORAS (macOS Cristal Weather) -->
+            <div id="weather-calendar-panel" class="lg:col-span-7 wx-panel sky-partly p-5 sm:p-7 space-y-6">
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Paso 2 &bull; Ventana Climática y Horario</span>
-                        <h2 class="font-orbitron text-lg sm:text-xl font-bold text-gray-900 mt-2">Elige Día y Bloque Horario</h2>
+                        <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full backdrop-blur-md inline-block">Paso 2 &bull; Ventana Climática y Horario</span>
+                        <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white mt-2.5 tracking-tight">Elige Día y Bloque Horario</h2>
                     </div>
-                    <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200 self-start">
-                        <button type="button" data-range="7" class="range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm">7 Días</button>
-                        <button type="button" data-range="14" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900">14 Días</button>
-                        <button type="button" data-range="30" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900">Mes (30d)</button>
+                    <div class="inline-flex rounded-xl bg-white/10 p-1 border border-white/15 backdrop-blur-md self-start shadow-inner">
+                        <button type="button" data-range="7" class="range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-gray-950 shadow-sm">7 Días</button>
+                        <button type="button" data-range="14" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-white/75 hover:text-white hover:bg-white/10 transition-colors">14 Días</button>
+                        <button type="button" data-range="30" class="range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-white/75 hover:text-white hover:bg-white/10 transition-colors">Mes (30d)</button>
                     </div>
                 </div>
 
-                <!-- LEYENDA SEMÁFORO -->
-                <div class="flex flex-wrap gap-3 text-[11px] font-medium text-gray-600 bg-gray-50 px-3.5 py-2.5 rounded-xl border border-gray-100">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Operacional (viento y lluvia óptimos)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Precaución (ráfagas o nubes bajas)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> No Operacional (lluvia o viento fuerte)</span>
+                <!-- LEYENDA SEMÁFORO CRISTAL -->
+                <div class="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium text-gray-200 bg-white/[0.07] px-3.5 py-2.5 rounded-2xl border border-white/15 backdrop-blur-md">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span> Operacional (viento y lluvia óptimos)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"></span> Precaución (ráfagas o nubes bajas)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]"></span> No Operacional (lluvia o viento fuerte)</span>
                 </div>
 
                 <!-- GRID DE DÍAS -->
-                <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+                <div id="days-grid" class="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
 
                 <!-- SELECTOR DE HORAS DEL DÍA SELECCIONADO -->
-                <div class="pt-4 border-t border-gray-100">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 id="hours-title" class="font-orbitron text-xs font-bold uppercase tracking-wider text-gray-800">Horas disponibles</h3>
-                        <span id="sun-window-badge" class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200"></span>
+                <div class="relative z-10 pt-4 border-t border-white/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 id="hours-title" class="font-orbitron text-xs font-bold uppercase tracking-wider text-white">Horas disponibles</h3>
+                        <span id="sun-window-badge" class="text-[11px] font-medium text-amber-200 bg-amber-400/15 px-3 py-1 rounded-full border border-amber-300/30 backdrop-blur-md"></span>
                     </div>
                     <div id="hours-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
                 </div>
@@ -807,7 +1128,7 @@
                 if (gust >= 43 || w80 >= 42 || w10 >= 34) reasons.push(`viento/ráfaga fuerte (${Math.round(gust)} km/h ráfaga · ${Math.round(w80)} km/h a 80m)`);
                 if (visKm < 2) reasons.push(`visibilidad muy reducida (${visKm.toFixed(1)} km)`);
                 if (kp >= 6) reasons.push(`tormenta solar Kp ${kp}`);
-                return { code: 'no', label: 'No Operacional', badge: 'NO OPERACIONAL', cls: 'status-no', dot: 'bg-red-500', score: 0, reason: `Recomendamos evitar volar en esta hora por ${reasons.join(' y ')}.` };
+                return { code: 'no', label: 'No Operacional', badge: 'NO OPERACIONAL', cls: 'status-no', glassCls: 'glass-no', statusText: 'text-rose-300', dot: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]', score: 0, reason: `Recomendamos evitar volar en esta hora por ${reasons.join(' y ')}.` };
             }
             if (rain > 0 || rProb >= 30 || gust >= 33 || w80 >= 32 || w10 >= 25 || visKm < 6 || (h.cloudLow ?? 0) >= 80 || kp >= 4 || dewSpread <= 1.8) {
                 const notes = [];
@@ -815,9 +1136,84 @@
                 if (rain > 0 || rProb >= 30) notes.push(`probabilidad de llovizna (${rProb}%)`);
                 if ((h.cloudLow ?? 0) >= 80 || visKm < 6) notes.push(`nubosidad baja / bruma`);
                 if (dewSpread <= 1.8) notes.push(`riesgo de condensación en lente`);
-                return { code: 'warn', label: 'Precaución', badge: 'PRECAUCIÓN / VENTANA CORTA', cls: 'status-warn', dot: 'bg-amber-500', score: 1, reason: `Vuelo posible evaluando ventana puntual: ${notes.join(', ')}.` };
+                return { code: 'warn', label: 'Precaución', badge: 'PRECAUCIÓN / VENTANA CORTA', cls: 'status-warn', glassCls: 'glass-warn', statusText: 'text-amber-300', dot: 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]', score: 1, reason: `Vuelo posible evaluando ventana puntual: ${notes.join(', ')}.` };
             }
-            return { code: 'op', label: 'Operacional', badge: '100% OPERACIONAL', cls: 'status-op', dot: 'bg-emerald-500', score: 2, reason: `Condiciones óptimas para 4K y FPV: viento estable (${Math.round(w10)} km/h en superficie, ${Math.round(w80)} km/h a 80 m), ráfagas seguras y cielo seco.` };
+            return { code: 'op', label: 'Operacional', badge: '100% OPERACIONAL', cls: 'status-op', glassCls: 'glass-op', statusText: 'text-emerald-300', dot: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]', score: 2, reason: `Condiciones óptimas para 4K y FPV: viento estable (${Math.round(w10)} km/h en superficie, ${Math.round(w80)} km/h a 80 m), ráfagas seguras y cielo seco.` };
+        }
+
+        function classifyWeather(code, cloud, rain, rainProb, gust, wind10) {
+            const c = Number(code ?? 0);
+            const cld = Number(cloud ?? 0);
+            const rn = Number(rain ?? 0);
+            const rp = Number(rainProb ?? 0);
+            const gst = Number(gust ?? 0);
+            const w10 = Number(wind10 ?? 0);
+            const windy = gst >= 32 || w10 >= 22;
+
+            if (c >= 95) return { key: 'storm', label: 'Tormenta', windy: true };
+            if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { key: 'snow', label: 'Nieve', windy };
+            if (c >= 80 && c <= 82) return { key: 'rain', label: 'Chubascos', windy };
+            if ((c >= 51 && c <= 67) || rn >= 0.2 || rp >= 60) return { key: 'rain', label: (rn < 0.5 && c < 60) ? 'Llovizna' : 'Lluvia', windy };
+            if (c === 45 || c === 48) return { key: 'fog', label: 'Niebla', windy: false };
+            if (c === 3 || cld >= 75) return { key: 'cloudy', label: 'Nublado', windy };
+            if (c === 1 || c === 2 || cld >= 28 || rp >= 35) return { key: 'partly', label: 'Parcial', windy };
+            return { key: 'sun', label: 'Despejado', windy };
+        }
+
+        function weatherGlyphSvg(key, size = 11) {
+            const s = size;
+            switch (key) {
+                case 'sun':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FBBF24" stroke="none"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>`;
+                case 'partly':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="15" cy="9" r="3.5" fill="#FBBF24"/><path d="M7 18h9.5a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 7.4 10a4 4 0 0 0-.4 8z" fill="#E2E8F0"/></svg>`;
+                case 'cloudy':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.2 9.2 4.3 4.3 0 0 0 6.5 18z" fill="#CBD5E1"/></svg>`;
+                case 'fog':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M3 13.5h18M5 18h14"/></svg>`;
+                case 'rain':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M6.5 14h11a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 8 6.4 3.8 3.8 0 0 0 6.5 14z" fill="#94A3B8"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/></svg>`;
+                case 'storm':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M6.5 13.5h11a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 8 5.9 3.8 3.8 0 0 0 6.5 13.5z" fill="#94A3B8"/><path d="M13 13.5l-2.5 4h2.8l-1.3 3.5" stroke="#FDE047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+                case 'snow':
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M6.5 14h11a3.5 3.5 0 0 0 .4-6.98A4.8 4.8 0 0 0 8 6.4 3.8 3.8 0 0 0 6.5 14z" fill="#CBD5E1"/><circle cx="9" cy="18.5" r="1.3" fill="#E0F2FE"/><circle cx="13" cy="20" r="1.3" fill="#E0F2FE"/><circle cx="16.5" cy="18" r="1.3" fill="#E0F2FE"/></svg>`;
+                default:
+                    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2.5 1.5"/></svg>`;
+            }
+        }
+
+        function buildWeatherScene(wxKey, windy, isGolden) {
+            let parts = '';
+            if (wxKey === 'sun') {
+                parts += '<span class="wx-sun-rays"></span><span class="wx-sun-orb"></span>';
+            } else if (wxKey === 'partly') {
+                parts += '<span class="wx-sun-orb"></span><span class="wx-cloud wx-cloud-a"></span><span class="wx-cloud wx-cloud-b"></span>';
+            } else if (wxKey === 'cloudy') {
+                parts += '<span class="wx-cloud wx-cloud-a"></span><span class="wx-cloud wx-cloud-b"></span><span class="wx-cloud wx-cloud-c"></span>';
+            } else if (wxKey === 'rain') {
+                parts += '<span class="wx-cloud wx-cloud-a wx-rain-cloud"></span><span class="wx-cloud wx-cloud-b wx-rain-cloud"></span>';
+                parts += '<span class="wx-drop d1"></span><span class="wx-drop d2"></span><span class="wx-drop d3"></span><span class="wx-drop d4"></span><span class="wx-drop d5"></span>';
+            } else if (wxKey === 'storm') {
+                parts += '<span class="wx-flash"></span><span class="wx-cloud wx-cloud-a wx-rain-cloud"></span>';
+                parts += '<span class="wx-drop d1"></span><span class="wx-drop d2"></span><span class="wx-drop d3"></span><span class="wx-drop d4"></span><span class="wx-drop d5"></span>';
+            } else if (wxKey === 'fog') {
+                parts += '<span class="wx-mist m1"></span><span class="wx-mist m2"></span>';
+            } else if (wxKey === 'snow') {
+                parts += '<span class="wx-cloud wx-cloud-a"></span><span class="wx-flake f1"></span><span class="wx-flake f2"></span><span class="wx-flake f3"></span><span class="wx-flake f4"></span>';
+            } else {
+                parts += '<span class="wx-crystal-shimmer"></span>';
+            }
+
+            if (isGolden) parts += '<span class="wx-golden-glow"></span>';
+            if (windy) parts += '<span class="wx-wind w1"></span><span class="wx-wind w2"></span>';
+            return `<div class="wx-scene" aria-hidden="true">${parts}</div>`;
+        }
+
+        function setCalendarSkyMood(wxKey) {
+            const panel = document.getElementById('weather-calendar-panel');
+            if (!panel) return;
+            panel.classList.remove('sky-sun', 'sky-partly', 'sky-cloudy', 'sky-rain', 'sky-storm', 'sky-fog', 'sky-snow', 'sky-tentative');
+            panel.classList.add(`sky-${wxKey || 'partly'}`);
         }
 
         function addDaysStr(baseDateStr, offset) {
@@ -925,8 +1321,23 @@
 
         function summarizeDay(dateStr) {
             const hrs = STATE.hourlyByDate[dateStr];
-            if (!hrs) return { tentative: true, label: 'Pre-reserva', cls: 'status-tentative', dot: 'bg-slate-400', maxGust: null, opHours: 0, minT: null, maxT: null };
-            let opHours = 0, warnHours = 0, maxGust = 0, minT = 99, maxT = -99, maxRain = 0;
+            if (!hrs) {
+                return {
+                    tentative: true,
+                    label: 'Pre-reserva',
+                    cls: 'status-tentative',
+                    glassCls: 'glass-tentative',
+                    statusText: 'text-slate-300',
+                    dot: 'bg-slate-400',
+                    maxGust: null,
+                    opHours: 0,
+                    minT: null,
+                    maxT: null,
+                    wx: { key: 'tentative', label: 'Por confirmar', windy: false }
+                };
+            }
+            let opHours = 0, warnHours = 0, maxGust = 0, maxWind10 = 0, minT = 99, maxT = -99, maxRain = 0, maxRainProb = 0;
+            let cloudSum = 0, cloudCount = 0, wetCount = 0, repCode = 0, maxSevCode = 0;
             for (let hr = 8; hr <= 20; hr++) {
                 const h = hrs[hr];
                 if (!h) continue;
@@ -934,13 +1345,25 @@
                 if (ev.code === 'op') opHours++;
                 else if (ev.code === 'warn') warnHours++;
                 maxGust = Math.max(maxGust, h.gust || 0);
+                maxWind10 = Math.max(maxWind10, h.wind10 || 0);
                 maxRain = Math.max(maxRain, h.rain || 0);
+                maxRainProb = Math.max(maxRainProb, h.rainProb || 0);
                 minT = Math.min(minT, h.temp ?? 10);
                 maxT = Math.max(maxT, h.temp ?? 10);
+                cloudSum += (h.cloud ?? 0);
+                cloudCount++;
+                const c = h.code ?? 0;
+                if (c >= 51 || (h.rain || 0) >= 0.2) wetCount++;
+                if (c > maxSevCode) maxSevCode = c;
+                if (hr === 13 || hr === 14) repCode = c;
             }
-            if (opHours >= 4) return { label: `${opHours}h Operacional`, cls: 'status-op', dot: 'bg-emerald-500', maxGust, maxRain, minT, maxT, opHours };
-            if (opHours + warnHours >= 3) return { label: opHours ? `${opHours}h Óptima` : 'Precaución', cls: 'status-warn', dot: 'bg-amber-500', maxGust, maxRain, minT, maxT, opHours };
-            return { label: 'No Operacional', cls: 'status-no', dot: 'bg-red-500', maxGust, maxRain, minT, maxT, opHours };
+            const avgCloud = cloudCount ? cloudSum / cloudCount : 0;
+            const effectiveCode = (maxSevCode >= 95 || wetCount >= 2 || maxRain >= 0.4) ? maxSevCode : (repCode || maxSevCode);
+            const wx = classifyWeather(effectiveCode, avgCloud, wetCount >= 2 ? maxRain : 0, wetCount >= 2 ? maxRainProb : Math.min(maxRainProb, 50), maxGust, maxWind10);
+
+            if (opHours >= 4) return { label: `${opHours}h Operacional`, cls: 'status-op', glassCls: 'glass-op', statusText: 'text-emerald-300', dot: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]', maxGust, maxRain, minT, maxT, opHours, wx };
+            if (opHours + warnHours >= 3) return { label: opHours ? `${opHours}h Óptima` : 'Precaución', cls: 'status-warn', glassCls: 'glass-warn', statusText: 'text-amber-300', dot: 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]', maxGust, maxRain, minT, maxT, opHours, wx };
+            return { label: 'No Operacional', cls: 'status-no', glassCls: 'glass-no', statusText: 'text-rose-300', dot: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]', maxGust, maxRain, minT, maxT, opHours, wx };
         }
 
         function renderCalendar() {
@@ -956,24 +1379,34 @@
                 const isActive = STATE.selectedDate === dateStr;
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = `day-card text-left p-3 rounded-2xl border ${sum.cls} ${isActive ? 'active' : ''}`;
+                card.className = `day-card text-left p-3 rounded-2xl border ${sum.glassCls} ${isActive ? 'active' : ''}`;
+                const sceneHtml = buildWeatherScene(sum.wx.key, sum.wx.windy, false);
+                const glyph = `<span class="wx-glyph" title="${sum.wx.label}">${weatherGlyphSvg(sum.wx.key, 11)}</span>`;
+
                 if (sum.tentative) {
                     card.innerHTML = `
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span>${hd.weekday} ${hd.dayNum} ${hd.month}</span>
-                            <span class="w-2 h-2 rounded-full ${sum.dot}"></span>
+                        ${sceneHtml}
+                        <div class="wx-content">
+                            <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-white">
+                                <span class="truncate">${hd.weekday} ${hd.dayNum} ${hd.month}</span>
+                                <span class="flex items-center gap-1.5 shrink-0">${glyph}<span class="w-2 h-2 rounded-full ${sum.dot}"></span></span>
+                            </div>
+                            <div class="text-[11px] font-bold mt-1.5 ${sum.statusText}">Pre-reserva</div>
+                            <div class="text-[10px] text-white/70 mt-0.5">Confirmar 7d antes</div>
                         </div>
-                        <div class="text-[11px] font-bold mt-1.5">Pre-reserva</div>
-                        <div class="text-[10px] opacity-80">Confirmar 7d antes</div>
                     `;
                 } else {
                     card.innerHTML = `
-                        <div class="flex items-center justify-between text-[11px] font-bold">
-                            <span>${hd.weekday} ${hd.dayNum} ${hd.month}</span>
-                            <span class="w-2.5 h-2.5 rounded-full ${sum.dot}"></span>
+                        ${sceneHtml}
+                        <div class="wx-content">
+                            <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-white">
+                                <span class="truncate">${hd.weekday} ${hd.dayNum} ${hd.month}</span>
+                                <span class="flex items-center gap-1.5 shrink-0">${glyph}<span class="w-2 h-2 rounded-full ${sum.dot}"></span></span>
+                            </div>
+                            <div class="text-[11px] font-extrabold mt-1 ${sum.statusText} leading-tight">${sum.label}</div>
+                            <div class="text-[10px] text-white/85 mt-1 leading-tight">${sum.wx.label} &bull; ${Math.round(sum.minT)}°/${Math.round(sum.maxT)}°</div>
+                            <div class="text-[9.5px] text-white/65 mt-0.5">Ráf ${Math.round(sum.maxGust)} km/h</div>
                         </div>
-                        <div class="text-[11px] font-extrabold mt-1">${sum.label}</div>
-                        <div class="text-[10px] opacity-80 mt-0.5">${Math.round(sum.minT)}°/${Math.round(sum.maxT)}° &bull; Ráf ${Math.round(sum.maxGust)} km/h</div>
                     `;
                 }
                 card.addEventListener('click', () => {
@@ -998,6 +1431,7 @@
                 : 'Pre-reserva tentativa';
 
             if (!hoursMap) {
+                setCalendarSkyMood('tentative');
                 // Día del mes fuera de pronóstico horario (>14 días)
                 const blocks = [
                     { hr: 9, lbl: '09:00 Mañana' },
@@ -1009,8 +1443,8 @@
                 blocks.forEach((b) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `hour-pill py-2.5 px-2 rounded-xl border text-xs status-tentative ${STATE.selectedHour === b.hr ? 'active' : ''}`;
-                    btn.textContent = b.lbl;
+                    btn.className = `hour-pill py-2.5 px-2.5 rounded-xl border text-xs glass-tentative ${STATE.selectedHour === b.hr ? 'active' : ''}`;
+                    btn.innerHTML = `${buildWeatherScene('tentative', false, b.hr === 19)}<div class="wx-content font-semibold text-white">${b.lbl}</div>`;
                     btn.addEventListener('click', () => { STATE.selectedHour = b.hr; renderHoursAndDetails(); });
                     hoursGrid.appendChild(btn);
                 });
@@ -1039,16 +1473,25 @@
                 const h = hoursMap[hr];
                 if (!h) continue;
                 const ev = evalHourSafety(h, STATE.kpCurrent);
+                const wx = classifyWeather(h.code, h.cloud, h.rain, h.rainProb, h.gust, h.wind10);
                 const isGolden = (hr === sunriseHr || hr === sunriseHr + 1 || hr === sunsetHr - 1 || hr === sunsetHr);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `hour-pill p-2 rounded-xl border text-left ${ev.cls} ${STATE.selectedHour === hr ? 'active' : ''}`;
+                btn.className = `hour-pill p-2 rounded-xl border text-left ${ev.glassCls} ${STATE.selectedHour === hr ? 'active' : ''}`;
                 btn.innerHTML = `
-                    <div class="flex items-center justify-between text-xs font-bold">
-                        <span>${String(hr).padStart(2, '0')}:00</span>
-                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-700">${isGolden ? 'Dorada' : ''}</span>
+                    ${buildWeatherScene(wx.key, wx.windy, isGolden)}
+                    <div class="wx-content">
+                        <div class="flex items-center justify-between gap-1 text-xs font-bold text-white">
+                            <span>${String(hr).padStart(2, '0')}:00</span>
+                            ${isGolden
+                                ? `<span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">Dorada</span>`
+                                : `<span class="wx-glyph wx-glyph-sm" title="${wx.label}">${weatherGlyphSvg(wx.key, 9)}</span>`}
+                        </div>
+                        <div class="flex items-center justify-between gap-1 text-[10px] text-white/85 mt-1">
+                            <span>${Math.round(h.wind10)} / ${Math.round(h.gust)} km/h</span>
+                            <span class="font-semibold text-white/95">${Math.round(h.temp)}°</span>
+                        </div>
                     </div>
-                    <div class="text-[10px] opacity-85">${Math.round(h.wind10)} / ${Math.round(h.gust)} km/h</div>
                 `;
                 btn.addEventListener('click', () => {
                     STATE.selectedHour = hr;
@@ -1060,6 +1503,8 @@
             const cur = hoursMap[STATE.selectedHour] || hoursMap[11] || Object.values(hoursMap)[0];
             if (!cur) return;
             STATE.selectedHour = cur.hr;
+            const curWx = classifyWeather(cur.code, cur.cloud, cur.rain, cur.rainProb, cur.gust, cur.wind10);
+            setCalendarSkyMood(curWx.key);
             const ev = evalHourSafety(cur, STATE.kpCurrent);
 
             const vb = document.getElementById('verdict-banner');
@@ -1150,8 +1595,8 @@
             document.querySelectorAll('.range-btn').forEach((b) => {
                 const isTarget = parseInt(b.getAttribute('data-range'), 10) === days;
                 b.className = isTarget
-                    ? 'range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-gray-900 shadow-sm'
-                    : 'range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900';
+                    ? 'range-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/95 text-gray-950 shadow-sm'
+                    : 'range-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-white/75 hover:text-white hover:bg-white/10 transition-colors';
             });
             const visibleDates = Object.keys(STATE.hourlyByDate).slice(0, days);
             if (days !== 30 && visibleDates.length && !visibleDates.includes(STATE.selectedDate)) {
