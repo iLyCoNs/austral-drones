@@ -270,14 +270,14 @@ const CATALOG_ITEMS = [
   {
     code: 'MP360-PREM-L',
     category: 'masterplan',
-    title: 'MasterPlan 360° Premium Copiloto Voz IA Loteo Extenso (31 a 80 Lotes)',
-    defaultDesc: 'Experiencia completa para grandes desarrollos: Tours Virtuales Guiados + Copiloto IA con Voz en vivo + Turismo Experiencial + Calculadora Financiera + Calendario de Visitas + Panel Admin.',
+    title: 'MasterPlan 360° Premium Copiloto IA Loteo Extenso (31 a 80 Lotes)',
+    defaultDesc: 'Experiencia completa para grandes desarrollos: Tours Virtuales Guiados + Copiloto IA Asesor 24/7 en vivo + Turismo Experiencial + Calculadora Financiera + Calendario de Visitas + Panel Admin.',
     unit: 'Proy.',
     defaultQty: 1,
     unitPrice: 1190000,
     internalCost: 280000,
     defaultTax: 'IVA 19% Vta',
-    badge: 'Full Voz IA $1.19M',
+    badge: 'Full IA $1.19M',
   },
   {
     code: 'MP360-LOT',
