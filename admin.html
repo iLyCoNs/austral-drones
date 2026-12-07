@@ -492,6 +492,45 @@
       color: #047857;
     }
 
+    .bus-panel-box {
+      background: #FAF8F5;
+      border: 1px solid #E5DEC9;
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+    }
+
+    .bus-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #EAE2CD;
+    }
+
+    .bus-route-banner {
+      font-size: 11px;
+      color: #6B532C;
+      background: #FFFFFF;
+      border: 1px dashed #DFC99B;
+      border-radius: 7px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .bus-leg-hint {
+      font-size: 10px;
+      color: #6B7280;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .custom-dest-bar {
       display: flex;
       align-items: center;
@@ -1363,6 +1402,7 @@
               <label class="mini-label">Modalidad de Traslado / Origen</label>
               <select id="log-trip-mode" class="select-ctrl mini-input">
                 <option value="base">Desde Base Puerto Montt (Ruta Ida/Vuelta)</option>
+                <option value="bus">Viaje en Bus Interurbano + Locomoción Exacta (Ida/Vuelta)</option>
                 <option value="local">Ya en Zona / Local en Destino (Sin viaje desde PMC)</option>
               </select>
             </div>
@@ -1385,8 +1425,8 @@
               <label class="mini-label">Km Interior / Local (ida)</label>
               <input id="log-extra-km" type="number" min="0" step="1" value="0" class="input-ctrl mini-input">
             </div>
-            <div>
-              <label class="mini-label">Peajes / Pasajes / Barcaza ($)</label>
+            <div id="log-tolls-wrap">
+              <label id="log-tolls-label" class="mini-label">Peajes / Pasajes / Barcaza ($)</label>
               <input id="log-tolls-ferry" type="number" min="0" step="500" value="0" class="input-ctrl mini-input">
             </div>
             <div>
@@ -1396,6 +1436,56 @@
             <div>
               <label class="mini-label">Alimentación ($)</label>
               <input id="log-meal" type="number" min="0" step="1000" value="0" class="input-ctrl mini-input">
+            </div>
+          </div>
+
+          <div id="log-bus-panel" class="bus-panel-box hidden">
+            <div class="bus-panel-head">
+              <span style="font-size:11px; font-weight:800; color:#111827; letter-spacing:0.03em;">ITINERARIO DE BUS INTERURBANO Y LOCOMOCIONES EXACTAS (IDA/VUELTA)</span>
+              <span style="font-size:10px; font-weight:700; color:#8C6D3F; background:#FFFFFF; border:1px solid #DFC99B; padding:2px 8px; border-radius:999px;">4 TRAMOS EDITABLES</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 8px;">
+              <div>
+                <label class="mini-label">Categoría Bus Interurbano</label>
+                <select id="log-bus-seat-tier" class="select-ctrl mini-input">
+                  <option value="semicama">Semi Cama (Estándar Económico)</option>
+                  <option value="saloncama" selected>Salón Cama (Recomendado / Nocturno)</option>
+                  <option value="premium">Cama Premium / Ejecutivo</option>
+                </select>
+              </div>
+              <div>
+                <label class="mini-label">Locomoción Altos de Mirasol ↔ Terminal PMC</label>
+                <select id="log-bus-origin-mode" class="select-ctrl mini-input">
+                  <option value="app" selected>Uber / Colectivo c/ Equipo ($7.000 i/v)</option>
+                  <option value="micro">Micro Urbana Línea PMC ($1.840 i/v)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="log-bus-route-banner" class="bus-route-banner"></div>
+
+            <div class="grid-4">
+              <div>
+                <label class="mini-label">1. Mirasol ↔ Term. PMC (i/v $)</label>
+                <input id="log-bus-origin-local" type="number" min="0" step="100" value="7000" class="input-ctrl mini-input">
+                <div id="log-bus-origin-hint" class="bus-leg-hint"></div>
+              </div>
+              <div>
+                <label class="mini-label">2. Bus Principal (i/v $)</label>
+                <input id="log-bus-fare-rt" type="number" min="0" step="500" value="0" class="input-ctrl mini-input">
+                <div id="log-bus-main-hint" class="bus-leg-hint"></div>
+              </div>
+              <div>
+                <label class="mini-label">3. Bus Transbordo (i/v $)</label>
+                <input id="log-bus-conn-rt" type="number" min="0" step="500" value="0" class="input-ctrl mini-input">
+                <div id="log-bus-conn-hint" class="bus-leg-hint"></div>
+              </div>
+              <div>
+                <label class="mini-label">4. Locom. Destino Final (i/v $)</label>
+                <input id="log-bus-dest-local" type="number" min="0" step="500" value="0" class="input-ctrl mini-input">
+                <div id="log-bus-dest-hint" class="bus-leg-hint"></div>
+              </div>
             </div>
           </div>
 
@@ -2548,6 +2638,376 @@
         }
       }
 
+      const BUS_SEAT_TIERS = {
+        semicama: { label: 'Semi Cama', mult: 0.72 },
+        saloncama: { label: 'Salón Cama', mult: 1.0 },
+        premium: { label: 'Cama Premium', mult: 1.38 },
+      };
+
+      function roundFare500(val) {
+        return Math.round(Math.max(0, Number(val) || 0) / 500) * 500;
+      }
+
+      const BUS_ROUTE_CORRIDORS = [
+        {
+          re: /\bpuerto varas\b|\bllanquihue\b|\balerce\b/,
+          mainBaseSc: 3600,
+          regionalFixed: true,
+          mainDesc: 'Minibús Expreso / Thaebus (Terminal PMC ↔ P. Varas)',
+          mainOneWayMin: 35,
+          destLocalBase: 5000,
+          destLocalDesc: 'Colectivo / Micro local ↔ Predio',
+        },
+        {
+          re: /\bfrutillar\b|\bpuerto octay\b|\bcalbuco\b|\bmaullin\b|\bfresia\b|\blos muermos\b/,
+          mainBaseSc: 6500,
+          regionalFixed: true,
+          mainDesc: 'Bus Regional Terminal PMC ↔ Comuna',
+          mainOneWayMin: 55,
+          destLocalBase: 5500,
+          destLocalDesc: 'Micro / Colectivo local ↔ Sector',
+        },
+        {
+          re: /\bhornopiren\b|\bcontao\b/,
+          mainBaseSc: 18000,
+          regionalFixed: true,
+          mainDesc: 'Buses Kemel / Hornopirén (incl. cruce Puelche)',
+          mainOneWayMin: 180,
+          destLocalBase: 6000,
+          destLocalDesc: 'Traslado local Terminal Hornopirén ↔ Predio',
+        },
+        {
+          re: /\bensenada\b|\bpetrohue\b|\bralun\b|\bcochamo\b|\bpuelo\b/,
+          mainBaseSc: 11000,
+          regionalFixed: true,
+          mainDesc: 'Buses Cordillera / Kemp (PMC ↔ Sector Rural)',
+          mainOneWayMin: 115,
+          destLocalBase: 6000,
+          destLocalDesc: 'Traslado local / taxi rural ↔ Predio',
+        },
+        {
+          re: /\bancud\b|\bchacao\b/,
+          mainBaseSc: 21000,
+          mainDesc: 'Cruz del Sur / Queilen (incl. barcaza Chacao)',
+          mainOneWayMin: 135,
+          destLocalBase: 6000,
+          destLocalDesc: 'Colectivo / Taxi Ancud ↔ Sector',
+        },
+        {
+          re: /\blemuy\b|\bpuqueldon\b|\bachao\b|\bcuraco de velez\b|\bquemchi\b/,
+          mainBaseSc: 27000,
+          mainDesc: 'Cruz del Sur / Queilen (PMC ↔ Castro incl. Chacao)',
+          mainOneWayMin: 210,
+          hubLabel: 'Terminal Castro',
+          connBase: 7500,
+          connDesc: 'Bus Rural + Barcaza Chiloé Interior ↔ Sector',
+          connOneWayMin: 60,
+          destLocalBase: 6000,
+          destLocalDesc: 'Locomoción rural isla ↔ Predio',
+        },
+        {
+          re: /\bquellon\b/,
+          mainBaseSc: 34000,
+          mainDesc: 'Cruz del Sur / Queilen (PMC ↔ Quellón incl. Chacao)',
+          mainOneWayMin: 300,
+          destLocalBase: 6000,
+          destLocalDesc: 'Colectivo / Taxi Quellón ↔ Sector',
+        },
+        {
+          re: /\bcastro\b|\bdalcahue\b|\bchonchi\b|\bchiloe\b/,
+          mainBaseSc: 27000,
+          mainDesc: 'Cruz del Sur / Queilen (PMC ↔ Castro incl. Chacao)',
+          mainOneWayMin: 210,
+          connCheck: (k) => (/\bdalcahue\b|\bchonchi\b/.test(k)
+            ? { fare: 4500, desc: 'Bus Rural Castro ↔ Dalcahue / Chonchi', min: 35, hub: 'Terminal Castro' }
+            : null),
+          destLocalBase: 6000,
+          destLocalDesc: 'Colectivo / Taxi Terminal Castro ↔ Sector',
+        },
+        {
+          re: /\bosorno\b|\bentre lagos\b|\bpuyehue\b|\brio negro\b|\bpurranque\b|\bsan juan de la costa\b/,
+          mainBaseSc: 14000,
+          mainDesc: 'Cruz del Sur / ETM / Thaebus (PMC ↔ Osorno)',
+          mainOneWayMin: 105,
+          connCheck: (k) => (/\bentre lagos\b|\bpuyehue\b|\bsan juan de la costa\b/.test(k)
+            ? { fare: 6500, desc: 'Bus Rural Terminal Osorno ↔ Lago / Costa', min: 55, hub: 'Terminal Osorno' }
+            : null),
+          destLocalBase: 6000,
+          destLocalDesc: 'Micro / Colectivo Osorno ↔ Sector',
+        },
+        {
+          re: /\bvaldivia\b|\bla union\b|\brio bueno\b|\bpanguipulli\b|\bfutrono\b|\blago ranco\b|\bniebla\b/,
+          mainBaseSc: 28000,
+          mainDesc: 'ETM / Cruz del Sur / JAC (PMC ↔ Valdivia)',
+          mainOneWayMin: 195,
+          connCheck: (k) => {
+            if (/\bpanguipulli\b|\bfutrono\b|\blago ranco\b/.test(k)) {
+              return { fare: 9000, desc: 'Buses JAC / Rural Valdivia ↔ Zona Lacustre', min: 70, hub: 'Terminal Valdivia' };
+            }
+            if (/\bniebla\b/.test(k)) {
+              return { fare: 2400, desc: 'Micro Expreso Terminal Valdivia ↔ Niebla', min: 30, hub: 'Terminal Valdivia' };
+            }
+            return null;
+          },
+          destLocalBase: 6000,
+          destLocalDesc: 'Micro / Colectivo Valdivia ↔ Sector',
+        },
+        {
+          re: /\btemuco\b|\bvillarrica\b|\bpucon\b|\blican ray\b|\bcaburgua\b|\bangol\b|\bvictoria\b|\blonquimay\b/,
+          mainBaseSc: 36000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Temuco)',
+          mainOneWayMin: 315,
+          connCheck: (k) => (/\bvillarrica\b|\bpucon\b|\blican ray\b|\bcaburgua\b/.test(k)
+            ? { fare: 8000, desc: 'Buses JAC / Pullman (Temuco ↔ Zona Lacustre)', min: 85, hub: 'Terminal Temuco' }
+            : null),
+          destLocalBase: 6500,
+          destLocalDesc: 'Micro / Colectivo Terminal ↔ Sector',
+        },
+        {
+          re: /\bconcepcion\b|\btalcahuano\b|\bchillan\b|\blos angeles\b|\bcoronel\b|\blota\b|\btome\b|\bpenco\b|\bsan pedro de la paz\b|\bcobquecura\b/,
+          mainBaseSc: 46000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Biobío)',
+          mainOneWayMin: 480,
+          connCheck: (k) => (/\bcoronel\b|\blota\b|\btome\b|\bcobquecura\b/.test(k)
+            ? { fare: 5000, desc: 'Bus Interurbano Concepción ↔ Costa Biobío', min: 45, hub: 'Terminal Collao (Concepción)' }
+            : null),
+          destLocalBase: 7000,
+          destLocalDesc: 'Biotrén / Micro / Colectivo ↔ Sector',
+        },
+        {
+          re: /\btalca\b|\bcurico\b|\blinares\b|\bconstitucion\b|\bpelluhue\b|\bchanco\b|\bcauquenes\b/,
+          mainBaseSc: 50000,
+          mainDesc: 'ETM / Turbus (PMC ↔ Maule)',
+          mainOneWayMin: 600,
+          connCheck: (k) => (/\bconstitucion\b|\bpelluhue\b|\bchanco\b|\bcauquenes\b/.test(k)
+            ? { fare: 9000, desc: 'Bus Regional Terminal Talca ↔ Costa Maule', min: 80, hub: 'Terminal Talca' }
+            : null),
+          destLocalBase: 6000,
+          destLocalDesc: 'Colectivo / Micro local ↔ Sector',
+        },
+        {
+          re: /\bel tabo\b|\bel quisco\b|\balgarrobo\b|\bsan antonio\b|\bcartagena\b|\blas cruces\b|\bsan sebastian\b|\bsanto domingo\b|\bllolleo\b|\blitoral central\b/,
+          mainBaseSc: 56000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Terminal Sur Stgo)',
+          mainOneWayMin: 750,
+          hubLabel: 'Terminal Sur / Alameda (Stgo)',
+          connBase: 12400,
+          connDesc: 'Pullman Costa Central / Turbus (Stgo ↔ Litoral Central)',
+          connOneWayMin: 115,
+          destLocalBase: 7000,
+          destLocalDesc: 'Micro / Colectivo Litoral Terminal ↔ Sector',
+        },
+        {
+          re: /\bvalparaiso\b|\bvina del mar\b|\bconcon\b|\bquilpue\b|\bvilla alemana\b|\bquillota\b|\blimache\b|\blos andes\b|\bpapudo\b|\bzapallar\b|\bmaitencillo\b|\bquintero\b/,
+          mainBaseSc: 56000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Terminal Sur Stgo)',
+          mainOneWayMin: 750,
+          hubLabel: 'Terminal Sur / Pajaritos (Stgo)',
+          connCheck: (k) => (/\bpapudo\b|\bzapallar\b|\bmaitencillo\b|\bquintero\b/.test(k)
+            ? { fare: 18000, desc: 'Pullman / Turbus (Stgo ↔ Litoral Norte V Reg.)', min: 145, hub: 'Terminal Sur / Pajaritos (Stgo)' }
+            : { fare: 13600, desc: 'Turbus / Pullman Bus (Stgo ↔ Valparaíso / Viña)', min: 105, hub: 'Terminal Sur / Pajaritos (Stgo)' }),
+          destLocalBase: 7000,
+          destLocalDesc: 'Metro Valparaíso / Micro / Colectivo sector',
+        },
+        {
+          re: /\bpichilemu\b|\bmatanzas\b|\bnavidad\b|\bparedones\b|\brancagua\b|\bsan fernando\b|\bsanta cruz\b/,
+          mainBaseSc: 56000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Terminal Sur Stgo)',
+          mainOneWayMin: 750,
+          hubLabel: 'Terminal Sur (Stgo)',
+          connCheck: (k) => {
+            if (/\bpichilemu\b|\bmatanzas\b|\bnavidad\b|\bparedones\b/.test(k)) {
+              return { fare: 18000, desc: 'Buses Nilahue / Pullman del Sur (Stgo ↔ Pichilemu)', min: 210, hub: 'Terminal Sur (Stgo)' };
+            }
+            if (/\bsanta cruz\b/.test(k)) {
+              return { fare: 13000, desc: 'Buses Nilahue / Andimar (Stgo ↔ Colchagua)', min: 145, hub: 'Terminal Sur (Stgo)' };
+            }
+            return { fare: 7500, desc: 'Tren / Bus Turbus-Andimar (Stgo ↔ Rancagua / San Fdo.)', min: 90, hub: 'Terminal Sur (Stgo)' };
+          },
+          destLocalBase: 6500,
+          destLocalDesc: 'Colectivo / Taxi local ↔ Sector',
+        },
+        {
+          re: /\bsantiago\b|\bprovidencia\b|\blas condes\b|\bvitacura\b|\bnunoa\b|\bmaipu\b|\bpuente alto\b|\bcolina\b|\bpirque\b|\bbuin\b|\bmelipilla\b|\btalagante\b|\bpaine\b|\bregi[oó]n metropolitana\b/,
+          mainBaseSc: 56000,
+          mainDesc: 'ETM / Cruz del Sur / Turbus (PMC ↔ Terminal Sur Stgo)',
+          mainOneWayMin: 750,
+          connCheck: (k) => (/\bmelipilla\b|\btalagante\b|\bbuin\b|\bpirque\b|\bpaine\b/.test(k)
+            ? { fare: 6500, desc: 'Bus Interurbano San Borja / Stgo ↔ Comuna RM', min: 55, hub: 'Terminal Sur / San Borja (Stgo)' }
+            : null),
+          destLocalBase: 7000,
+          destLocalDesc: 'Metro Red / Uber Terminal ↔ Sector RM',
+        },
+        {
+          re: /\bla serena\b|\bcoquimbo\b|\bovalle\b|\bvicuna\b|\bvalle del elqui\b|\btongoy\b/,
+          mainBaseSc: 56000,
+          mainDesc: 'ETM / Cruz del Sur (PMC ↔ Terminal Sur Stgo)',
+          mainOneWayMin: 750,
+          hubLabel: 'Terminal Sur / Alameda (Stgo)',
+          connBase: 44000,
+          connScaleWithSeat: true,
+          connDesc: 'Pullman / Turbus / Cikbus (Stgo ↔ La Serena / Coquimbo)',
+          connOneWayMin: 390,
+          destLocalBase: 6500,
+          destLocalDesc: 'Colectivo / Uber Terminal La Serena ↔ Sector',
+        },
+        {
+          re: /\bchaiten\b|\bfutaleufu\b|\bpalena\b/,
+          mainBaseSc: 48000,
+          regionalFixed: true,
+          mainDesc: 'Buses Kemel / Cordillera Bimodal (incl. barcaza)',
+          mainOneWayMin: 420,
+          destLocalBase: 6000,
+          destLocalDesc: 'Traslado local ↔ Predio',
+        },
+        {
+          re: /\bcoyhaique\b|\bpuerto aysen\b|\baysen\b|\bchile chico\b|\bcochrane\b/,
+          mainBaseSc: 108000,
+          mainDesc: 'Bus Interregional Patagonia (vía Bimodal / Paso)',
+          mainOneWayMin: 900,
+          connCheck: (k) => (/\bchile chico\b|\bcochrane\b/.test(k)
+            ? { fare: 18000, desc: 'Bus Rural Carretera Austral Terminal Coyhaique ↔ Sector', min: 195, hub: 'Terminal Coyhaique' }
+            : null),
+          destLocalBase: 7000,
+          destLocalDesc: 'Colectivo / Taxi Coyhaique ↔ Sector',
+        },
+        {
+          re: /\bpunta arenas\b|\bpuerto natales\b|\btorres del paine\b|\bporvenir\b/,
+          mainBaseSc: 190000,
+          mainDesc: 'Bus Largo Recorrido Austral (PMC ↔ Magallanes)',
+          mainOneWayMin: 1800,
+          connCheck: (k) => (/\bpuerto natales\b|\btorres del paine\b|\bporvenir\b/.test(k)
+            ? { fare: 20000, desc: 'Buses Fernández / Bus Sur (P. Arenas ↔ Destino)', min: 195, hub: 'Terminal Punta Arenas' }
+            : null),
+          destLocalBase: 8000,
+          destLocalDesc: 'Taxi / Colectivo local ↔ Sector',
+        },
+      ];
+
+      function estimateBusItinerary({ destLat, destLon, destName, cleanTitlePlace, loc, straightKm, roadKmOneWay, extraKm, seatTier, originMode }) {
+        const tier = BUS_SEAT_TIERS[seatTier] || BUS_SEAT_TIERS.saloncama;
+        const isMicroOrigin = originMode === 'micro';
+        let originLocal = isMicroOrigin ? 1840 : 7000;
+        let originLocalDesc = isMicroOrigin
+          ? 'Micro Urbana PMC: Mirasol ↔ Terminal (i/v)'
+          : 'Uber / Colectivo c/ equipo: Mirasol ↔ Terminal PMC (i/v)';
+        let originMinRt = isMicroOrigin ? 44 : 28;
+
+        const textKey = normalizeSearchStr(`${cleanTitlePlace || ''} ${destName || ''} ${(loc && loc.id) || ''}`);
+        const extraLocalFare = extraKm > 0 ? roundFare500(extraKm * 2 * 950) : 0;
+        const extraLocalMinRt = extraKm > 0 ? Math.round(((extraKm * 2) / 38) * 60) : 0;
+
+        // Trayecto intra-urbano dentro de Puerto Montt (no pasa por Terminal interurbano)
+        const isPmcCore = straightKm <= 12 && roadKmOneWay <= 18 && !/\balerce\b|\bpuerto varas\b|\bcalbuco\b/.test(textKey);
+        if (isPmcCore) {
+          const urbanBase = isMicroOrigin ? 1840 : 7000;
+          return {
+            isIntraUrban: true,
+            seatTierLabel: tier.label,
+            hubLabel: '',
+            originLocal: 0,
+            originLocalDesc: 'Salida directa desde Altos de Mirasol (sin terminal)',
+            mainBusFareRt: 0,
+            mainBusDesc: 'Sin bus interurbano (trayecto urbano PMC)',
+            connBusFareRt: 0,
+            connBusDesc: 'Directo sin transbordo',
+            destLocalRt: urbanBase + extraLocalFare,
+            destLocalDesc: (isMicroOrigin ? 'Micro Urbana PMC (i/v)' : 'Uber / Colectivo urbano PMC (i/v)') + (extraKm > 0 ? ` + ${extraKm} km interior` : ''),
+            totalMinutesRt: originMinRt + extraLocalMinRt,
+            routePathLabel: `Altos de Mirasol (PMC) ➔ ${cleanTitlePlace || 'Sector Urbano PMC'}`,
+          };
+        }
+
+        let matched = BUS_ROUTE_CORRIDORS.find((r) => r.re.test(textKey));
+        if (!matched && destLat >= -33.75 && destLat <= -33.25 && destLon <= -71.38) {
+          matched = BUS_ROUTE_CORRIDORS.find((r) => r.re.source.includes('el tabo'));
+        }
+
+        let mainBusFareRt = 0;
+        let mainBusDesc = '';
+        let mainOneWayMin = 0;
+        let connBusFareRt = 0;
+        let connBusDesc = 'Directo sin transbordo';
+        let connOneWayMin = 0;
+        let hubLabel = '';
+        let destLocalBase = 6500;
+        let destLocalDesc = 'Micro / Colectivo Terminal ↔ Sector';
+
+        if (matched) {
+          mainBusFareRt = matched.regionalFixed
+            ? matched.mainBaseSc
+            : roundFare500(matched.mainBaseSc * tier.mult);
+          mainBusDesc = `${matched.mainDesc}${matched.regionalFixed ? '' : ' • ' + tier.label}`;
+          mainOneWayMin = matched.mainOneWayMin || 60;
+          hubLabel = matched.hubLabel || '';
+          destLocalBase = matched.destLocalBase || 6500;
+          destLocalDesc = matched.destLocalDesc || destLocalDesc;
+
+          if (matched.connCheck) {
+            const c = matched.connCheck(textKey);
+            if (c) {
+              connBusFareRt = c.fare;
+              connBusDesc = c.desc;
+              connOneWayMin = c.min;
+              if (c.hub) hubLabel = c.hub;
+            }
+          } else if (matched.connBase) {
+            connBusFareRt = matched.connScaleWithSeat
+              ? roundFare500(matched.connBase * tier.mult)
+              : matched.connBase;
+            connBusDesc = `${matched.connDesc}${matched.connScaleWithSeat ? ' • ' + tier.label : ''}`;
+            connOneWayMin = matched.connOneWayMin || 0;
+          }
+        } else if (destLat >= -35.0) {
+          // Cualquier localidad Zona Central o Norte vía Hub Terminal Sur Santiago
+          mainBusFareRt = roundFare500(56000 * tier.mult);
+          mainBusDesc = `ETM / Cruz del Sur / Turbus (PMC ↔ Terminal Sur Stgo) • ${tier.label}`;
+          mainOneWayMin = 750;
+          const stgoKm = haversineKm(-33.457, -70.680, destLat, destLon);
+          if (stgoKm > 38) {
+            hubLabel = 'Terminal Sur / Alameda (Stgo)';
+            const roadFromStgo = stgoKm * 1.24;
+            const rawConn = Math.max(7000, roadFromStgo * 90);
+            connBusFareRt = rawConn >= 25000 ? roundFare500(rawConn * tier.mult) : roundFare500(rawConn);
+            connDesc = `Bus Interurbano Conexión (Stgo ↔ ${cleanTitlePlace || 'Destino'})${rawConn >= 25000 ? ' • ' + tier.label : ''}`;
+            connOneWayMin = Math.round((roadFromStgo / 76) * 60);
+          }
+        } else {
+          // Otras comunas Centro-Sur / Sur estimadas por km de carretera desde PMC
+          const rawMain = Math.max(6000, roadKmOneWay * 84);
+          mainBusFareRt = roadKmOneWay <= 75 ? roundFare500(rawMain) : roundFare500(rawMain * tier.mult);
+          mainBusDesc = `Bus Interurbano Regional (Terminal PMC ↔ ${cleanTitlePlace || 'Destino'})${roadKmOneWay > 75 ? ' • ' + tier.label : ''}`;
+          mainOneWayMin = Math.max(30, Math.round((roadKmOneWay / 74) * 60));
+        }
+
+        const destLocalRt = destLocalBase + extraLocalFare;
+        const fullDestLocalDesc = extraKm > 0 ? `${destLocalDesc} (+${extraKm} km int.)` : destLocalDesc;
+        const destLocalMinRt = 24 + extraLocalMinRt;
+        const transferBufferMinRt = connBusFareRt > 0 ? 70 : 30;
+        const totalMinutesRt = originMinRt + (mainOneWayMin + connOneWayMin) * 2 + destLocalMinRt + transferBufferMinRt;
+
+        const targetStop = cleanTitlePlace || nearestShortName(destName);
+        const routeParts = ['Altos de Mirasol (PMC)', 'Terminal PMC'];
+        if (hubLabel) routeParts.push(hubLabel);
+        routeParts.push(targetStop, 'Sector Predio');
+
+        return {
+          isIntraUrban: false,
+          seatTierLabel: tier.label,
+          hubLabel,
+          originLocal,
+          originLocalDesc,
+          mainBusFareRt,
+          mainBusDesc,
+          connBusFareRt,
+          connBusDesc,
+          destLocalRt,
+          destLocalDesc: fullDestLocalDesc,
+          totalMinutesRt,
+          routePathLabel: routeParts.join(' ➔ '),
+        };
+      }
+
       function estimateNationalTolls(oneWayKm) {
         if (oneWayKm <= 35) return 0;
         return Math.round((oneWayKm * 130) / 500) * 500;
@@ -2565,6 +3025,8 @@
 
         const customLoc = STATE.customLocation;
         let loc = cfg.locations.find((l) => l.id === selId) || cfg.locations[0];
+        let destLat = loc.lat;
+        let destLon = loc.lon;
         let destName = loc.name;
         let cleanTitlePlace = nearestShortName(loc.name);
         let straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, loc.lat, loc.lon);
@@ -2587,6 +3049,8 @@
             }
           }
           loc = nearest;
+          destLat = customLoc.lat;
+          destLon = customLoc.lon;
           straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, customLoc.lat, customLoc.lon);
           cleanTitlePlace = customLoc.shortName;
           destName = customLoc.regionText && !customLoc.name.includes(customLoc.regionText)
@@ -2631,6 +3095,8 @@
             }
           }
           loc = nearest;
+          destLat = coordsParsed.lat;
+          destLon = coordsParsed.lon;
           straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, coordsParsed.lat, coordsParsed.lon);
           if (bestDist <= 65 && straightKm <= 440) {
             baseRoadKmOneWay = Math.round(nearest.roadKmOneWay + bestDist * 1.28);
@@ -2652,6 +3118,25 @@
           suggestedNights = baseRoadKmOneWay >= 900 ? 2 : (baseRoadKmOneWay >= 225 ? 1 : 0);
         }
 
+        const busPanelEl = document.getElementById('log-bus-panel');
+        const tollsLabelEl = document.getElementById('log-tolls-label');
+        const tollsInputEl = document.getElementById('log-tolls-ferry');
+        const seatTier = (document.getElementById('log-bus-seat-tier') && document.getElementById('log-bus-seat-tier').value) || 'saloncama';
+        const originMode = (document.getElementById('log-bus-origin-mode') && document.getElementById('log-bus-origin-mode').value) || 'app';
+
+        const busPlan = estimateBusItinerary({
+          destLat,
+          destLon,
+          destName,
+          cleanTitlePlace,
+          loc,
+          straightKm,
+          roadKmOneWay: baseRoadKmOneWay,
+          extraKm,
+          seatTier,
+          originMode,
+        });
+
         let totalKmOneWay = Math.max(1, Math.round(baseRoadKmOneWay + extraKm));
         let totalKmRoundTrip = totalKmOneWay * 2;
         let driveMinutesRoundTrip = customDriveMinOneWay
@@ -2666,20 +3151,97 @@
           ferryRoundTrip = 0;
           suggestedNights = 0;
           routeSourceLabel = 'Local en Destino (Sin Viaje PMC)';
+        } else if (tripMode === 'bus') {
+          totalKmOneWay = busPlan.isIntraUrban ? Math.max(0, Math.round(extraKm)) : Math.max(1, Math.round(baseRoadKmOneWay + extraKm));
+          totalKmRoundTrip = totalKmOneWay * 2;
+          driveMinutesRoundTrip = busPlan.totalMinutesRt;
+          ferryRoundTrip = 0;
+          suggestedNights = busPlan.isIntraUrban
+            ? 0
+            : baseRoadKmOneWay >= 1350
+              ? 2
+              : baseRoadKmOneWay >= 225
+                ? 1
+                : 0;
+          routeSourceLabel = busPlan.isIntraUrban
+            ? 'Locomoción Urbana PMC (i/v)'
+            : `Bus ${busPlan.seatTierLabel} + Locomoción (i/v)`;
+        }
+
+        if (busPanelEl) busPanelEl.classList.toggle('hidden', tripMode !== 'bus');
+        if (tollsLabelEl && tollsInputEl) {
+          if (tripMode === 'bus') {
+            tollsLabelEl.textContent = 'Total Pasajes + Locomoción ($)';
+            tollsInputEl.readOnly = true;
+            tollsInputEl.style.background = '#F3F4F6';
+            tollsInputEl.style.fontWeight = '700';
+          } else {
+            tollsLabelEl.textContent = 'Peajes / Pasajes / Barcaza ($)';
+            tollsInputEl.readOnly = false;
+            tollsInputEl.style.background = '';
+            tollsInputEl.style.fontWeight = '';
+          }
         }
 
         if (useLocationDefaults) {
-          document.getElementById('log-tolls-ferry').value = String(Math.round(defaultTollsFerry));
-          document.getElementById('log-nights').value = String(suggestedNights);
-          const autoMeal =
-            tripMode === 'local'
-              ? (totalKmRoundTrip >= 60 ? d.mealMediumTrip : 0)
-              : totalKmRoundTrip < 70
-                ? d.mealShortTrip
-                : totalKmRoundTrip <= 240 && suggestedNights === 0
-                  ? d.mealMediumTrip
-                  : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
-          document.getElementById('log-meal').value = String(autoMeal);
+          if (tripMode === 'bus') {
+            STATE._manualBusDestLocal = false;
+            document.getElementById('log-bus-origin-local').value = String(busPlan.originLocal);
+            document.getElementById('log-bus-fare-rt').value = String(busPlan.mainBusFareRt);
+            document.getElementById('log-bus-conn-rt').value = String(busPlan.connBusFareRt);
+            document.getElementById('log-bus-dest-local').value = String(busPlan.destLocalRt);
+            const autoBusMeal = busPlan.isIntraUrban || baseRoadKmOneWay < 45
+              ? 0
+              : baseRoadKmOneWay < 225 && suggestedNights === 0
+                ? d.mealMediumTrip
+                : baseRoadKmOneWay >= 1350
+                  ? d.mealLongTrip + 35000
+                  : baseRoadKmOneWay >= 550
+                    ? d.mealLongTrip + 15000
+                    : d.mealLongTrip;
+            document.getElementById('log-nights').value = String(suggestedNights);
+            document.getElementById('log-meal').value = String(autoBusMeal);
+          } else {
+            document.getElementById('log-tolls-ferry').value = String(Math.round(defaultTollsFerry));
+            document.getElementById('log-nights').value = String(suggestedNights);
+            const autoMeal =
+              tripMode === 'local'
+                ? (totalKmRoundTrip >= 60 ? d.mealMediumTrip : 0)
+                : totalKmRoundTrip < 70
+                  ? d.mealShortTrip
+                  : totalKmRoundTrip <= 240 && suggestedNights === 0
+                    ? d.mealMediumTrip
+                    : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
+            document.getElementById('log-meal').value = String(autoMeal);
+          }
+        } else if (tripMode === 'bus' && !STATE._manualBusDestLocal && document.activeElement !== document.getElementById('log-bus-dest-local')) {
+          document.getElementById('log-bus-dest-local').value = String(busPlan.destLocalRt);
+        }
+
+        let busOriginCost = 0;
+        let busMainCost = 0;
+        let busConnCost = 0;
+        let busDestCost = 0;
+        if (tripMode === 'bus') {
+          busOriginCost = Math.max(0, Number(document.getElementById('log-bus-origin-local').value) || 0);
+          busMainCost = Math.max(0, Number(document.getElementById('log-bus-fare-rt').value) || 0);
+          busConnCost = Math.max(0, Number(document.getElementById('log-bus-conn-rt').value) || 0);
+          busDestCost = Math.max(0, Number(document.getElementById('log-bus-dest-local').value) || 0);
+          const totalBusTickets = busOriginCost + busMainCost + busConnCost + busDestCost;
+          document.getElementById('log-tolls-ferry').value = String(Math.round(totalBusTickets));
+
+          const bannerEl = document.getElementById('log-bus-route-banner');
+          if (bannerEl) {
+            bannerEl.innerHTML = `<strong>Ruta Bus + Locomoción:</strong> ${escapeHtml(busPlan.routePathLabel)}`;
+          }
+          const h1 = document.getElementById('log-bus-origin-hint');
+          const h2 = document.getElementById('log-bus-main-hint');
+          const h3 = document.getElementById('log-bus-conn-hint');
+          const h4 = document.getElementById('log-bus-dest-hint');
+          if (h1) h1.textContent = busPlan.originLocalDesc;
+          if (h2) h2.textContent = busPlan.mainBusDesc;
+          if (h3) h3.textContent = busPlan.connBusDesc;
+          if (h4) h4.textContent = busPlan.destLocalDesc;
         }
 
         const tollsAndTicketsCost = Math.max(0, Number(document.getElementById('log-tolls-ferry').value) || 0);
@@ -2688,16 +3250,18 @@
         const marginPct = Math.max(0, Number(document.getElementById('log-margin-pct').value) || 0);
 
         const fuelCostPerKm = d.fuelPricePerLiter / d.kmPerLiter;
-        const vehicleCost = Math.round(totalKmRoundTrip * (fuelCostPerKm + d.wearPerKm));
+        const vehicleCost = tripMode === 'bus' ? 0 : Math.round(totalKmRoundTrip * (fuelCostPerKm + d.wearPerKm));
         const lodgingCost = nights * d.lodgingPerNight;
         const internalCost = Math.round(vehicleCost + tollsAndTicketsCost + mealCost + lodgingCost);
 
         const isFreeLocal =
-          totalKmOneWay <= d.freeUrbanRadiusKmOneWay &&
-          tollsAndTicketsCost === 0 &&
-          nights === 0 &&
-          mealCost === 0 &&
-          (tripMode === 'local' || extraKm === 0);
+          internalCost === 0 ||
+          (tripMode !== 'bus' &&
+            totalKmOneWay <= d.freeUrbanRadiusKmOneWay &&
+            tollsAndTicketsCost === 0 &&
+            nights === 0 &&
+            mealCost === 0 &&
+            (tripMode === 'local' || extraKm === 0));
         const rawClientPrice = isFreeLocal ? 0 : internalCost * (1 + marginPct / 100);
         const suggestedClientPrice = isFreeLocal ? 0 : Math.max(10000, Math.round(rawClientPrice / 5000) * 5000);
 
@@ -2720,6 +3284,15 @@
           internalCost,
           suggestedClientPrice,
           isCoords: Boolean(coordsParsed || customLoc),
+          busDetail: tripMode === 'bus'
+            ? {
+                ...busPlan,
+                busOriginCost,
+                busMainCost,
+                busConnCost,
+                busDestCost,
+              }
+            : null,
         };
       }
 
@@ -2766,24 +3339,52 @@
         const timeStr = `${hrs}h ${String(mins).padStart(2, '0')}m`;
 
         const box = document.getElementById('log-breakdown-box');
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #E5E7EB;">
-            <strong style="color:#111827;">${metrics.destName}</strong>
-            <span style="font-size:10.5px; font-weight:700; color:#8C6D3F; background:#FAF8F5; border:1px solid #E5DEC9; padding:2px 7px; border-radius:999px;">${metrics.routeSourceLabel}</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
-            <div><span style="color:#6B7280;">Ruta (i/v):</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida • Geo ${metrics.straightKm} km)</span></div>
-            <div><span style="color:#6B7280;">Tiempo Est.:</span> <strong>${timeStr}</strong> ${metrics.ferryRoundTrip > 0 ? '<span style="color:#8C6D3F;">(incl. cruces)</span>' : ''}</div>
-            <div><span style="color:#6B7280;">Vehículo + Desgaste:</span> <strong>${formatCLP(metrics.vehicleCost)}</strong></div>
-            <div><span style="color:#6B7280;">Peajes / Pasajes / Barcaza:</span> <strong>${formatCLP(metrics.tollsAndTicketsCost)}</strong></div>
-            <div><span style="color:#6B7280;">Alojamiento (${metrics.nights} n):</span> <strong>${formatCLP(metrics.lodgingCost)}</strong></div>
-            <div><span style="color:#6B7280;">Alimentación:</span> <strong>${formatCLP(metrics.mealCost)}</strong></div>
-          </div>
-          <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span>Costo Interno Real Total (privado para margen): <strong style="color:#D97706;">${formatCLP(metrics.internalCost)}</strong></span>
-            <span>Sugerido Neto Cliente: <strong style="color:#059669;">${formatCLP(metrics.suggestedClientPrice)}</strong></span>
-          </div>
-        `;
+        if (metrics.tripMode === 'bus' && metrics.busDetail) {
+          const b = metrics.busDetail;
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #E5E7EB;">
+              <strong style="color:#111827;">${escapeHtml(metrics.destName)}</strong>
+              <span style="font-size:10.5px; font-weight:700; color:#8C6D3F; background:#FAF8F5; border:1px solid #E5DEC9; padding:2px 7px; border-radius:999px;">${escapeHtml(metrics.routeSourceLabel)}</span>
+            </div>
+            <div style="font-size:11px; color:#4B5563; background:#FFFFFF; border:1px solid #E5E7EB; border-radius:6px; padding:5px 8px; margin-bottom:6px;">
+              <div><strong>1. Mirasol ↔ Term. PMC (i/v):</strong> ${formatCLP(b.busOriginCost)} <span style="color:#6B7280;">(${escapeHtml(b.originLocalDesc)})</span></div>
+              <div><strong>2. Bus Interurbano Principal (i/v):</strong> ${formatCLP(b.busMainCost)} <span style="color:#6B7280;">(${escapeHtml(b.mainBusDesc)})</span></div>
+              <div><strong>3. Bus Transbordo / Conexión (i/v):</strong> ${formatCLP(b.busConnCost)} <span style="color:#6B7280;">(${escapeHtml(b.connBusDesc)})</span></div>
+              <div><strong>4. Locomoción Final Destino (i/v):</strong> ${formatCLP(b.busDestCost)} <span style="color:#6B7280;">(${escapeHtml(b.destLocalDesc)})</span></div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
+              <div><span style="color:#6B7280;">Trayecto Ref.:</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida)</span></div>
+              <div><span style="color:#6B7280;">Tiempo Puerta a Puerta:</span> <strong>~${timeStr}</strong></div>
+              <div><span style="color:#6B7280;">Total Pasajes + Locom.:</span> <strong>${formatCLP(metrics.tollsAndTicketsCost)}</strong></div>
+              <div><span style="color:#6B7280;">Vehículo Propio:</span> <strong>$0 (Bus)</strong></div>
+              <div><span style="color:#6B7280;">Alojamiento (${metrics.nights} n):</span> <strong>${formatCLP(metrics.lodgingCost)}</strong></div>
+              <div><span style="color:#6B7280;">Alimentación:</span> <strong>${formatCLP(metrics.mealCost)}</strong></div>
+            </div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span>Costo Interno Real Total (privado para margen): <strong style="color:#D97706;">${formatCLP(metrics.internalCost)}</strong></span>
+              <span>Sugerido Neto Cliente: <strong style="color:#059669;">${formatCLP(metrics.suggestedClientPrice)}</strong></span>
+            </div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #E5E7EB;">
+              <strong style="color:#111827;">${escapeHtml(metrics.destName)}</strong>
+              <span style="font-size:10.5px; font-weight:700; color:#8C6D3F; background:#FAF8F5; border:1px solid #E5DEC9; padding:2px 7px; border-radius:999px;">${escapeHtml(metrics.routeSourceLabel)}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
+              <div><span style="color:#6B7280;">Ruta (i/v):</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida • Geo ${metrics.straightKm} km)</span></div>
+              <div><span style="color:#6B7280;">Tiempo Est.:</span> <strong>${timeStr}</strong> ${metrics.ferryRoundTrip > 0 ? '<span style="color:#8C6D3F;">(incl. cruces)</span>' : ''}</div>
+              <div><span style="color:#6B7280;">Vehículo + Desgaste:</span> <strong>${formatCLP(metrics.vehicleCost)}</strong></div>
+              <div><span style="color:#6B7280;">Peajes / Pasajes / Barcaza:</span> <strong>${formatCLP(metrics.tollsAndTicketsCost)}</strong></div>
+              <div><span style="color:#6B7280;">Alojamiento (${metrics.nights} n):</span> <strong>${formatCLP(metrics.lodgingCost)}</strong></div>
+              <div><span style="color:#6B7280;">Alimentación:</span> <strong>${formatCLP(metrics.mealCost)}</strong></div>
+            </div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span>Costo Interno Real Total (privado para margen): <strong style="color:#D97706;">${formatCLP(metrics.internalCost)}</strong></span>
+              <span>Sugerido Neto Cliente: <strong style="color:#059669;">${formatCLP(metrics.suggestedClientPrice)}</strong></span>
+            </div>
+          `;
+        }
 
         document.getElementById('log-final-price').value = String(metrics.suggestedClientPrice);
         STATE._lastLogistics = metrics;
@@ -3692,6 +4293,35 @@
         document.getElementById('log-nights').addEventListener('input', () => refreshLogisticsCalculator(false));
         document.getElementById('log-meal').addEventListener('input', () => refreshLogisticsCalculator(false));
         document.getElementById('log-margin-pct').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-bus-seat-tier').addEventListener('change', () => {
+          const prevOrigin = document.getElementById('log-bus-origin-local').value;
+          refreshLogisticsCalculator(true);
+          if (STATE._manualBusOriginLocal) {
+            document.getElementById('log-bus-origin-local').value = prevOrigin;
+            refreshLogisticsCalculator(false);
+          }
+        });
+        document.getElementById('log-bus-origin-mode').addEventListener('change', () => {
+          STATE._manualBusOriginLocal = false;
+          const modeVal = document.getElementById('log-bus-origin-mode').value;
+          const originFare = modeVal === 'micro' ? 1840 : 7000;
+          if (STATE._lastLogistics && STATE._lastLogistics.busDetail && STATE._lastLogistics.busDetail.isIntraUrban) {
+            STATE._manualBusDestLocal = false;
+          } else {
+            document.getElementById('log-bus-origin-local').value = String(originFare);
+          }
+          refreshLogisticsCalculator(false);
+        });
+        document.getElementById('log-bus-origin-local').addEventListener('input', () => {
+          STATE._manualBusOriginLocal = true;
+          refreshLogisticsCalculator(false);
+        });
+        document.getElementById('log-bus-fare-rt').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-bus-conn-rt').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-bus-dest-local').addEventListener('input', () => {
+          STATE._manualBusDestLocal = true;
+          refreshLogisticsCalculator(false);
+        });
 
         document.getElementById('btn-apply-logistics').addEventListener('click', () => {
           const metrics = refreshLogisticsMetricsBeforeApply();
@@ -3704,7 +4334,9 @@
           const desc =
             metrics.tripMode === 'local'
               ? `Cobertura operacional en terreno y coordinación técnica de desplazamiento local en ${cleanPlace} para ejecución del proyecto.`
-              : `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
+              : metrics.tripMode === 'bus'
+                ? `Cobertura operacional en terreno y coordinación integral de desplazamiento terrestre interurbano y locomoción local desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`
+                : `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
 
           const existingIdx = STATE.quote.items.findIndex((it) => it.code === 'LOGISTICA');
           const logLine = {
