@@ -421,13 +421,14 @@
       position: absolute;
       left: 0;
       right: 0;
+      min-width: 290px;
       top: calc(100% + 4px);
       background: #FFFFFF;
       border: 1px solid #D6C3A5;
       border-radius: 10px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-      z-index: 60;
-      max-height: 250px;
+      z-index: 85;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -1288,9 +1289,10 @@
           </div>
 
           <div class="grid-3" style="margin-bottom: 9px;">
-            <div>
-              <label class="mini-label">Dirección / Sector</label>
-              <input id="c-address" type="text" class="input-ctrl mini-input" placeholder="Ej. Isla Lemuy, Puqueldón">
+            <div class="chile-search-wrap" style="margin-bottom: 0;">
+              <label class="mini-label">Dirección / Sector (Buscador Todo Chile)</label>
+              <input id="c-address" type="text" autocomplete="off" class="input-ctrl mini-input" placeholder="Ej. El Tabo, Isla Lemuy o calle exacta...">
+              <div id="c-address-results" class="chile-results hidden"></div>
             </div>
             <div>
               <label class="mini-label">Ciudad / Región</label>
@@ -2131,8 +2133,8 @@
         if (!STATE.quote || !STATE.quote.client) return;
         const cityEl = document.getElementById('c-city');
         const addrEl = document.getElementById('c-address');
-        const shortPlace = String(placeTitle || '').split(',')[0].trim();
-        const regionClean = String(regionSubtitle || '').trim();
+        const shortPlace = String(placeTitle || '').split(',')[0].split('/')[0].split('(')[0].trim();
+        const regionClean = String(regionSubtitle || '').replace(/^RM\s*&\s*/i, '').trim();
         const nextCity =
           regionClean && !regionClean.toLowerCase().includes(shortPlace.toLowerCase())
             ? `${shortPlace}, ${regionClean}`
@@ -2142,12 +2144,15 @@
         if (cityEl) cityEl.value = nextCity;
 
         const currAddr = (addrEl && addrEl.value ? addrEl.value : '').trim();
-        if (forceFill || !currAddr || currAddr === STATE._lastAutoAddr || currAddr === 'Chiloé, Región de Los Lagos') {
+        const normCurr = normalizeSearchStr(currAddr);
+        const normTitle = normalizeSearchStr(placeTitle);
+        const matchesQueryFragment = Boolean(normCurr && normTitle.includes(normCurr));
+        if (forceFill || !currAddr || currAddr === STATE._lastAutoAddr || matchesQueryFragment) {
           STATE.quote.client.address = placeTitle;
           STATE._lastAutoAddr = placeTitle;
           if (addrEl) addrEl.value = placeTitle;
         }
-        renderPreview();
+        renderAllOutputs();
       }
 
       function updateCustomDestBanner() {
@@ -2219,7 +2224,7 @@
         }
       }
 
-      function selectCustomChileLocation(item) {
+      function selectCustomChileLocation(item, options = {}) {
         const coordsText = `${item.lat.toFixed(4)}, ${item.lon.toFixed(4)}`;
         STATE.customLocation = {
           name: item.title,
@@ -2238,8 +2243,11 @@
         updateCustomDestBanner();
         refreshLogisticsCalculator(true);
 
-        if (document.getElementById('log-sync-client').checked) {
-          syncLocationToClient(item.title, item.subtitle, false);
+        if (options.forceClientSync || document.getElementById('log-sync-client').checked) {
+          syncLocationToClient(item.title, item.subtitle, Boolean(options.forceClientSync));
+        }
+        if (options.toastOnPick) {
+          showToast(`Ubicación "${STATE.customLocation.shortName}" cargada en Cliente y Logística.`);
         }
 
         // Si no tiene cruce de barcaza obligatorio cerca, consultar Ruta Real OSRM en segundo plano
@@ -2263,7 +2271,81 @@
         }
       }
 
-      function renderChileSearchRows(items, resBox) {
+      const CHILE_QUICK_PLACES = [
+        { title: 'El Tabo, San Antonio, Valparaíso', shortName: 'El Tabo', subtitle: 'Región de Valparaíso', lat: -33.4639, lon: -71.6444 },
+        { title: 'El Quisco, San Antonio, Valparaíso', shortName: 'El Quisco', subtitle: 'Región de Valparaíso', lat: -33.3972, lon: -71.6936 },
+        { title: 'Algarrobo, San Antonio, Valparaíso', shortName: 'Algarrobo', subtitle: 'Región de Valparaíso', lat: -33.3667, lon: -71.6667 },
+        { title: 'Cartagena, San Antonio, Valparaíso', shortName: 'Cartagena', subtitle: 'Región de Valparaíso', lat: -33.5539, lon: -71.6064 },
+        { title: 'San Antonio, Región de Valparaíso', shortName: 'San Antonio', subtitle: 'Región de Valparaíso', lat: -33.5931, lon: -71.6131 },
+        { title: 'Santo Domingo, San Antonio, Valparaíso', shortName: 'Santo Domingo', subtitle: 'Región de Valparaíso', lat: -33.6361, lon: -71.6289 },
+        { title: 'Valparaíso, Región de Valparaíso', shortName: 'Valparaíso', subtitle: 'Región de Valparaíso', lat: -33.0472, lon: -71.6127 },
+        { title: 'Viña del Mar, Región de Valparaíso', shortName: 'Viña del Mar', subtitle: 'Región de Valparaíso', lat: -33.0246, lon: -71.5518 },
+        { title: 'Concón, Región de Valparaíso', shortName: 'Concón', subtitle: 'Región de Valparaíso', lat: -32.9278, lon: -71.5186 },
+        { title: 'Maitencillo / Puchuncaví, Valparaíso', shortName: 'Maitencillo', subtitle: 'Región de Valparaíso', lat: -32.6514, lon: -71.4369 },
+        { title: 'Zapallar / Cachagua, Valparaíso', shortName: 'Zapallar', subtitle: 'Región de Valparaíso', lat: -32.5536, lon: -71.4594 },
+        { title: 'Santiago, Región Metropolitana', shortName: 'Santiago', subtitle: 'Región Metropolitana', lat: -33.4489, lon: -70.6693 },
+        { title: 'Chicureo / Colina, Región Metropolitana', shortName: 'Chicureo', subtitle: 'Región Metropolitana', lat: -33.2775, lon: -70.6414 },
+        { title: 'Pirque / Cajón del Maipo, RM', shortName: 'Pirque', subtitle: 'Región Metropolitana', lat: -33.6333, lon: -70.5833 },
+        { title: 'Pichilemu, Cardenal Caro, O’Higgins', shortName: 'Pichilemu', subtitle: 'Región de O’Higgins', lat: -34.3879, lon: -72.0046 },
+        { title: 'Matanzas / Navidad, O’Higgins', shortName: 'Navidad / Matanzas', subtitle: 'Región de O’Higgins', lat: -33.9614, lon: -71.8711 },
+        { title: 'Rapel / Lago Rapel, O’Higgins', shortName: 'Lago Rapel', subtitle: 'Región de O’Higgins', lat: -34.1569, lon: -71.4567 },
+        { title: 'Rancagua / Machalí, O’Higgins', shortName: 'Rancagua', subtitle: 'Región de O’Higgins', lat: -34.1708, lon: -70.7444 },
+        { title: 'Talca, Región del Maule', shortName: 'Talca', subtitle: 'Región del Maule', lat: -35.4264, lon: -71.6554 },
+        { title: 'Curicó, Región del Maule', shortName: 'Curicó', subtitle: 'Región del Maule', lat: -34.9828, lon: -71.2394 },
+        { title: 'Constitución / Pelluhue, Maule', shortName: 'Pelluhue / Curanipe', subtitle: 'Región del Maule', lat: -35.8167, lon: -72.5833 },
+        { title: 'Chillán / Pinto / Las Trancas, Ñuble', shortName: 'Chillán', subtitle: 'Región de Ñuble', lat: -36.6066, lon: -72.1034 },
+        { title: 'Concepción / San Pedro de la Paz, Biobío', shortName: 'Concepción', subtitle: 'Región del Biobío', lat: -36.8201, lon: -73.0444 },
+        { title: 'Los Ángeles, Región del Biobío', shortName: 'Los Ángeles', subtitle: 'Región del Biobío', lat: -37.4689, lon: -72.3527 },
+        { title: 'La Serena / Coquimbo, Coquimbo', shortName: 'La Serena', subtitle: 'Región de Coquimbo', lat: -29.9027, lon: -71.2519 },
+        { title: 'Vicuña / Valle del Elqui, Coquimbo', shortName: 'Valle del Elqui', subtitle: 'Región de Coquimbo', lat: -30.0331, lon: -70.7131 },
+        { title: 'Viña / Reñaca, Valparaíso', shortName: 'Reñaca', subtitle: 'Región de Valparaíso', lat: -32.9711, lon: -71.5453 },
+        { title: 'Olmué / Limache, Valparaíso', shortName: 'Olmué / Limache', subtitle: 'Región de Valparaíso', lat: -32.9964, lon: -71.1869 },
+        { title: 'Antofagasta, Región de Antofagasta', shortName: 'Antofagasta', subtitle: 'Región de Antofagasta', lat: -23.6509, lon: -70.3975 },
+        { title: 'Copiapó / Bahía Inglesa, Atacama', shortName: 'Copiapó / Bahía Inglesa', subtitle: 'Región de Atacama', lat: -27.1050, lon: -70.8511 },
+        { title: 'Arica, Arica y Parinacota', shortName: 'Arica', subtitle: 'Región de Arica y Parinacota', lat: -18.4783, lon: -70.3126 },
+        { title: 'Iquique, Región de Tarapacá', shortName: 'Iquique', subtitle: 'Región de Tarapacá', lat: -20.2133, lon: -70.1503 },
+      ];
+
+      function normalizeSearchStr(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      }
+
+      function matchLocalChileQuickPlaces(query) {
+        const qNorm = normalizeSearchStr(query);
+        if (qNorm.length < 2) return [];
+        const matches = [];
+        const seen = new Set();
+        const addItem = (item) => {
+          const key = normalizeSearchStr(item.shortName + '|' + item.subtitle);
+          if (seen.has(key)) return;
+          seen.add(key);
+          matches.push(item);
+        };
+
+        for (const p of CHILE_QUICK_PLACES) {
+          if (normalizeSearchStr(`${p.title} ${p.shortName} ${p.subtitle}`).includes(qNorm)) {
+            addItem({ ...p, kind: 'Comuna / Localidad' });
+          }
+        }
+        const cfg = STATE.workspace && STATE.workspace.logistics;
+        if (cfg && Array.isArray(cfg.locations)) {
+          for (const loc of cfg.locations) {
+            if (normalizeSearchStr(`${loc.name} ${loc.zone}`).includes(qNorm)) {
+              addItem({
+                title: loc.name,
+                shortName: nearestShortName(loc.name),
+                subtitle: loc.zone,
+                kind: 'Base AustralDrone',
+                lat: loc.lat,
+                lon: loc.lon,
+              });
+            }
+          }
+        }
+        return matches.slice(0, 6);
+      }
+
+      function renderChileSearchRows(items, resBox, pickOptions = {}) {
         if (!items.length) {
           resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#6B7280;">Sin coincidencias en Chile. Prueba agregando la región o pega coordenadas GPS / link Google Maps.</div>';
           resBox.classList.remove('hidden');
@@ -2293,18 +2375,24 @@
           btn.appendChild(mainDiv);
           btn.appendChild(badge);
           btn.addEventListener('click', () => {
-            resBox.classList.add('hidden');
-            selectCustomChileLocation(it);
+            document.querySelectorAll('.chile-results').forEach((el) => el.classList.add('hidden'));
+            selectCustomChileLocation(it, pickOptions);
           });
           resBox.appendChild(btn);
         }
         resBox.classList.remove('hidden');
+        if (typeof resBox.scrollIntoView === 'function') {
+          try {
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (_) {}
+        }
       }
 
-      async function searchChileLocationAdmin(autoSelectIfCoords = false) {
-        const inputEl = document.getElementById('log-chile-search');
-        const resBox = document.getElementById('log-chile-results');
-        const q = (inputEl && inputEl.value ? inputEl.value : '').trim();
+      async function searchChileLocationFor(inputId, resBoxId, autoSelect = false, pickOptions = {}) {
+        const inputEl = document.getElementById(inputId);
+        const resBox = document.getElementById(resBoxId);
+        if (!inputEl || !resBox) return;
+        const q = (inputEl.value || '').trim();
         if (q.length < 2) {
           resBox.classList.add('hidden');
           return;
@@ -2320,31 +2408,38 @@
             lat: directPt.lat,
             lon: directPt.lon,
           };
-          if (autoSelectIfCoords) {
+          if (autoSelect) {
             resBox.classList.add('hidden');
-            selectCustomChileLocation(item);
+            selectCustomChileLocation(item, pickOptions);
             return;
           }
-          renderChileSearchRows([item], resBox);
+          renderChileSearchRows([item], resBox, pickOptions);
           return;
+        }
+
+        const instantMatches = matchLocalChileQuickPlaces(q);
+        if (instantMatches.length && !autoSelect) {
+          renderChileSearchRows(instantMatches, resBox, pickOptions);
+        } else if (!autoSelect) {
+          resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#6B7280;">Buscando direcciones en Chile...</div>';
+          resBox.classList.remove('hidden');
         }
 
         if (activeSearchAbort) activeSearchAbort.abort();
         activeSearchAbort = new AbortController();
         const signal = activeSearchAbort.signal;
 
-        resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#6B7280;">Buscando en Chile...</div>';
-        resBox.classList.remove('hidden');
-
         try {
           const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(q)}&countryCode=CHL&outFields=Addr_type,City,Region,PlaceName&maxLocations=5&f=json`;
           const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lat=-35.6751&lon=-71.5430`;
           const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=es&countryCode=CL`;
+          const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=cl&limit=4&addressdetails=1&q=${encodeURIComponent(q)}`;
 
-          const [arcRes, phRes, omRes] = await Promise.allSettled([
+          const [arcRes, phRes, omRes, nomRes] = await Promise.allSettled([
             fetch(arcUrl, { signal }).then((r) => r.json()),
             fetch(phUrl, { signal }).then((r) => r.json()),
             fetch(omUrl, { signal }).then((r) => r.json()),
+            fetch(nomUrl, { signal }).then((r) => r.json()),
           ]);
           if (signal.aborted) return;
 
@@ -2358,7 +2453,7 @@
 
           if (arcRes.status === 'fulfilled' && Array.isArray(arcRes.value && arcRes.value.candidates)) {
             for (const c of arcRes.value.candidates) {
-              if ((c.score || 0) < 70 || !c.location) continue;
+              if ((c.score || 0) < 60 || !c.location) continue;
               const attr = c.attributes || {};
               const isExact = /PointAddress|StreetAddress|StreetInt|StreetName|Subaddress|POI/i.test(attr.Addr_type || '');
               const city = attr.City || attr.PlaceName || '';
@@ -2397,7 +2492,7 @@
             }
           }
 
-          if (unified.length < 4 && omRes.status === 'fulfilled' && Array.isArray(omRes.value && omRes.value.results)) {
+          if (omRes.status === 'fulfilled' && Array.isArray(omRes.value && omRes.value.results)) {
             for (const it of omRes.value.results) {
               pushUnique({
                 title: `${it.name}${it.admin1 ? ', ' + it.admin1 : ''}`,
@@ -2410,15 +2505,45 @@
             }
           }
 
-          if (autoSelectIfCoords && unified.length > 0) {
+          if (unified.length < 4 && nomRes.status === 'fulfilled' && Array.isArray(nomRes.value)) {
+            for (const nr of nomRes.value) {
+              const addr = nr.address || {};
+              const shortN = addr.city || addr.town || addr.village || addr.municipality || String(nr.display_name || '').split(',')[0].trim();
+              const reg = addr.state || 'Chile';
+              pushUnique({
+                title: String(nr.display_name || '').split(',').slice(0, 3).join(',').trim(),
+                shortName: shortN,
+                subtitle: reg,
+                kind: addr.road ? 'Dirección' : 'Localidad',
+                lat: parseFloat(nr.lat),
+                lon: parseFloat(nr.lon),
+              });
+            }
+          }
+
+          // Combinar resultados locales instantáneos si las APIs devolvieron pocos
+          for (const localIt of instantMatches) {
+            pushUnique(localIt);
+          }
+
+          if (autoSelect && unified.length > 0) {
             resBox.classList.add('hidden');
-            selectCustomChileLocation(unified[0]);
+            selectCustomChileLocation(unified[0], pickOptions);
             return;
           }
-          renderChileSearchRows(unified.slice(0, 7), resBox);
+          renderChileSearchRows(unified.slice(0, 7), resBox, pickOptions);
         } catch (err) {
           if (err && err.name !== 'AbortError') {
-            resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#B91C1C;">Error consultando buscador. Usa el selector o pega coordenadas GPS.</div>';
+            if (instantMatches.length) {
+              if (autoSelect) {
+                resBox.classList.add('hidden');
+                selectCustomChileLocation(instantMatches[0], pickOptions);
+                return;
+              }
+              renderChileSearchRows(instantMatches, resBox, pickOptions);
+            } else {
+              resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#B91C1C;">No se pudo consultar en este momento. Usa el selector rápido o coordenadas GPS.</div>';
+            }
           }
         }
       }
@@ -3500,16 +3625,38 @@
           refreshLogisticsCalculator(true);
         });
 
-        document.getElementById('btn-log-search').addEventListener('click', () => searchChileLocationAdmin(true));
+        document.getElementById('c-address').addEventListener('input', () => {
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            searchChileLocationFor('c-address', 'c-address-results', false, { forceClientSync: true, toastOnPick: true });
+          }, 260);
+        });
+        document.getElementById('c-address').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            clearTimeout(searchDebounceTimer);
+            searchChileLocationFor('c-address', 'c-address-results', true, { forceClientSync: true, toastOnPick: true });
+          } else if (e.key === 'Escape') {
+            document.getElementById('c-address-results').classList.add('hidden');
+          }
+        });
+
+        document.getElementById('btn-log-search').addEventListener('click', () => {
+          searchChileLocationFor('log-chile-search', 'log-chile-results', true, { toastOnPick: true });
+        });
         document.getElementById('log-chile-search').addEventListener('input', () => {
           clearTimeout(searchDebounceTimer);
-          searchDebounceTimer = setTimeout(() => searchChileLocationAdmin(false), 300);
+          searchDebounceTimer = setTimeout(() => {
+            searchChileLocationFor('log-chile-search', 'log-chile-results', false, { toastOnPick: true });
+          }, 260);
         });
         document.getElementById('log-chile-search').addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
             clearTimeout(searchDebounceTimer);
-            searchChileLocationAdmin(true);
+            searchChileLocationFor('log-chile-search', 'log-chile-results', true, { toastOnPick: true });
+          } else if (e.key === 'Escape') {
+            document.getElementById('log-chile-results').classList.add('hidden');
           }
         });
         document.getElementById('btn-log-clear-search').addEventListener('click', () => {
@@ -3528,7 +3675,7 @@
         });
         document.addEventListener('click', (e) => {
           if (!e.target.closest('.chile-search-wrap')) {
-            document.getElementById('log-chile-results').classList.add('hidden');
+            document.querySelectorAll('.chile-results').forEach((el) => el.classList.add('hidden'));
           }
         });
 
