@@ -405,6 +405,107 @@
       }
     }
 
+    /* Buscador Todo Chile en Logística */
+    .chile-search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .chile-search-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chile-results {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #FFFFFF;
+      border: 1px solid #D6C3A5;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      z-index: 60;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .chile-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #F3F4F6;
+      background: #FFFFFF;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chile-row:last-child {
+      border-bottom: none;
+    }
+
+    .chile-row:hover {
+      background: #FAF8F5;
+    }
+
+    .chile-row-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .chile-row-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chile-row-sub {
+      font-size: 11px;
+      color: #6B7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chile-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F3F4F6;
+      color: #4B5563;
+    }
+
+    .chile-badge.exact {
+      background: #ECFDF5;
+      color: #047857;
+    }
+
+    .custom-dest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #FAF8F5;
+      border: 1px solid #E5DEC9;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+      color: #374151;
+    }
+
     .mini-label {
       display: block;
       font-size: 11px;
@@ -1223,32 +1324,68 @@
           <div id="catalog-list" class="catalog-list"></div>
         </div>
 
-        <!-- 2B. Calculadora Real de Logística por Coordenadas y Rutas (Interna Admin) -->
+        <!-- 2B. Calculadora Real de Logística Todo Chile (Interna Admin) -->
         <div class="panel-section" style="border-color: #D6C3A5; background: #FFFEFC;">
           <div class="section-head">
             <div>
-              <span class="section-title">2B. Calculadora Real de Logística (Puerto Montt a Temuco)</span>
+              <span class="section-title">2B. Calculadora Real de Logística — Todo Chile (Buscador + GPS + Ruta Real)</span>
               <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
-                Calcula km reales, peajes, barcazas, comida y alojamiento internamente; al cliente solo figura como <strong>Logística Operacional</strong>.
+                Busca cualquier comuna, ciudad o dirección de Chile (ej. <strong>El Tabo</strong>, <strong>Santiago</strong>, <strong>Concepción</strong>) o pega Google Maps. Calcula distancia real de ruta, peajes, alojamiento y margen internamente.
               </div>
+            </div>
+          </div>
+
+          <div class="chile-search-wrap">
+            <label class="mini-label">Buscar Ubicación en Todo Chile (Comuna, Dirección, Ciudad o Link Google Maps)</label>
+            <div class="chile-search-row">
+              <input id="log-chile-search" type="text" autocomplete="off" class="input-ctrl mini-input" placeholder="Ej: El Tabo, Valparaíso | Av. Alemania, Temuco | -33.4639, -71.6444">
+              <button id="btn-log-search" type="button" class="btn-sm" style="white-space:nowrap;">Buscar Chile</button>
+              <button id="btn-log-clear-search" type="button" class="btn-sm hidden" style="white-space:nowrap;">Limpiar</button>
+            </div>
+            <div id="log-chile-results" class="chile-results hidden"></div>
+          </div>
+
+          <div id="log-custom-dest-bar" class="custom-dest-bar hidden">
+            <div>
+              <strong style="color:#8C6D3F;">Destino activo:</strong> <span id="log-custom-dest-label">--</span>
+            </div>
+            <button id="btn-sync-client-now" type="button" class="btn-sm" style="padding:4px 8px; font-size:11px;">Copiar a Datos Cliente</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 9px;">
+            <div>
+              <label class="mini-label">Destinos Rápidos / Precalibrados</label>
+              <select id="log-location" class="select-ctrl mini-input"></select>
+            </div>
+            <div>
+              <label class="mini-label">Modalidad de Traslado / Origen</label>
+              <select id="log-trip-mode" class="select-ctrl mini-input">
+                <option value="base">Desde Base Puerto Montt (Ruta Ida/Vuelta)</option>
+                <option value="local">Ya en Zona / Local en Destino (Sin viaje desde PMC)</option>
+              </select>
             </div>
           </div>
 
           <div class="grid-2" style="margin-bottom: 9px;">
             <div>
-              <label class="mini-label">Localidad / Comuna Destino</label>
-              <select id="log-location" class="select-ctrl mini-input"></select>
+              <label class="mini-label">Coordenadas GPS Destino (lat, lon)</label>
+              <input id="log-coords" type="text" class="input-ctrl mini-input" placeholder="Ej: -33.4639, -71.6444">
             </div>
-            <div>
-              <label class="mini-label">Coordenadas Google Maps (lat, lon opcional)</label>
-              <input id="log-coords" type="text" class="input-ctrl mini-input" placeholder="Ej: -38.7359, -72.5904">
+            <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:#374151; cursor:pointer;">
+                <input id="log-sync-client" type="checkbox" checked> Auto-completar Ciudad / Dirección del Cliente al buscar
+              </label>
             </div>
           </div>
 
           <div class="grid-4" style="margin-bottom: 9px;">
             <div>
-              <label class="mini-label">Camino Interior (km ida)</label>
+              <label class="mini-label">Km Interior / Local (ida)</label>
               <input id="log-extra-km" type="number" min="0" step="1" value="0" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Peajes / Pasajes / Barcaza ($)</label>
+              <input id="log-tolls-ferry" type="number" min="0" step="500" value="0" class="input-ctrl mini-input">
             </div>
             <div>
               <label class="mini-label">Noches Alojamiento</label>
@@ -1258,24 +1395,25 @@
               <label class="mini-label">Alimentación ($)</label>
               <input id="log-meal" type="number" min="0" step="1000" value="0" class="input-ctrl mini-input">
             </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 9px;">
             <div>
               <label class="mini-label">Margen Gestión (%)</label>
               <input id="log-margin-pct" type="number" min="0" step="5" value="15" class="input-ctrl mini-input">
+            </div>
+            <div>
+              <label class="mini-label">Valor Neto [LOGISTICA] a Cotizar ($)</label>
+              <input id="log-final-price" type="number" min="0" step="1000" class="input-ctrl mini-input" style="font-weight:700; color:#8C6D3F;">
             </div>
           </div>
 
           <div id="log-breakdown-box" style="background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:11.5px; color:#374151; line-height:1.55;"></div>
 
-          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px;">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <div>
-                <label class="mini-label">Valor Neto [LOGISTICA] a Cotizar ($)</label>
-                <input id="log-final-price" type="number" min="0" step="1000" class="input-ctrl mini-input" style="width:145px; font-weight:700; color:#8C6D3F;">
-              </div>
-              <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer; padding-top:14px;">
-                <input id="log-include-place" type="checkbox" checked> Incluir localidad en título
-              </label>
-            </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer;">
+              <input id="log-include-place" type="checkbox" checked> Incluir localidad en título de cotización
+            </label>
             <button id="btn-apply-logistics" type="button" class="btn-sm gold">+ Aplicar Logística a Cotización</button>
           </div>
         </div>
@@ -1547,6 +1685,9 @@
         searchTerm: '',
         quote: null,
         savedQuotes: [],
+        customLocation: null,
+        osrmCache: {},
+        _lastAutoAddr: '',
       };
 
       function buildApiEndpoint(actionQuery) {
@@ -1911,7 +2052,31 @@
         updateHistoryCount();
       }
 
-      // ==================== CALCULADORA GEOGRÁFICA REAL DE LOGÍSTICA ====================
+      // ==================== CALCULADORA GEOGRÁFICA REAL DE LOGÍSTICA (TODO CHILE) ====================
+      const EXTRA_NATIONAL_LOCATIONS = [
+        { id: 'concepcion', zone: 'Biobío / Ñuble / Maule', name: 'Concepción / Talcahuano', lat: -36.8201, lon: -73.0444, roadKmOneWay: 575, tollsRoundTrip: 58000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'talca', zone: 'Biobío / Ñuble / Maule', name: 'Talca / Curicó', lat: -35.4264, lon: -71.6554, roadKmOneWay: 775, tollsRoundTrip: 88000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'pichilemu', zone: 'O’Higgins / Costa Central', name: 'Pichilemu / Matanzas', lat: -34.3879, lon: -72.0046, roadKmOneWay: 970, tollsRoundTrip: 112000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'santiago', zone: 'RM & Región de Valparaíso', name: 'Santiago (Región Metropolitana)', lat: -33.4489, lon: -70.6693, roadKmOneWay: 1018, tollsRoundTrip: 126000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'el-tabo', zone: 'RM & Región de Valparaíso', name: 'El Tabo / Litoral Central (Valparaíso)', lat: -33.4639, lon: -71.6444, roadKmOneWay: 1099, tollsRoundTrip: 142000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'algarrobo-san-antonio', zone: 'RM & Región de Valparaíso', name: 'Algarrobo / El Quisco / San Antonio', lat: -33.5920, lon: -71.6120, roadKmOneWay: 1085, tollsRoundTrip: 142000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'valparaiso-vina', zone: 'RM & Región de Valparaíso', name: 'Valparaíso / Viña del Mar / Concón', lat: -33.0472, lon: -71.6127, roadKmOneWay: 1135, tollsRoundTrip: 146000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+        { id: 'la-serena', zone: 'Norte Chico / Norte Grande', name: 'La Serena / Coquimbo / Valle del Elqui', lat: -29.9027, lon: -71.2519, roadKmOneWay: 1490, tollsRoundTrip: 192000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 3 },
+        { id: 'coyhaique', zone: 'Patagonia & Extremo Austral', name: 'Coyhaique / Puerto Aysén', lat: -45.5752, lon: -72.0662, roadKmOneWay: 690, tollsRoundTrip: 0, ferryRoundTrip: 95000, ferryWaitMinRoundTrip: 240, defaultNights: 2 },
+        { id: 'punta-arenas', zone: 'Patagonia & Extremo Austral', name: 'Punta Arenas / Puerto Natales', lat: -53.1638, lon: -70.9171, roadKmOneWay: 1980, tollsRoundTrip: 15000, ferryRoundTrip: 120000, ferryWaitMinRoundTrip: 180, defaultNights: 4 },
+      ];
+
+      function ensureNationalLogisticsCatalog(cfg) {
+        if (!cfg || !Array.isArray(cfg.locations)) return;
+        const existingIds = new Set(cfg.locations.map((l) => l.id));
+        for (const extra of EXTRA_NATIONAL_LOCATIONS) {
+          if (!existingIds.has(extra.id)) {
+            cfg.locations.push(extra);
+            existingIds.add(extra.id);
+          }
+        }
+      }
+
       function haversineKm(lat1, lon1, lat2, lon2) {
         const toRad = (deg) => (deg * Math.PI) / 180;
         const R = 6371;
@@ -1924,12 +2089,343 @@
       }
 
       function parseCoordsString(str) {
-        const m = String(str || '').trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);
+        const s = String(str || '').trim();
+        if (!s) return null;
+        const bangMatch = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+        if (bangMatch) {
+          const lat = Number(bangMatch[1]);
+          const lon = Number(bangMatch[2]);
+          if (lat >= -57 && lat <= -17 && lon >= -77 && lon <= -65) return { lat, lon };
+        }
+        const qParamMatch = s.match(/[?&](?:q|ll|destination)=(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)/i);
+        if (qParamMatch) {
+          const lat = Number(qParamMatch[1]);
+          const lon = Number(qParamMatch[2]);
+          if (lat >= -57 && lat <= -17 && lon >= -77 && lon <= -65) return { lat, lon };
+        }
+        const atMatch = s.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+        if (atMatch) {
+          const lat = Number(atMatch[1]);
+          const lon = Number(atMatch[2]);
+          if (lat >= -57 && lat <= -17 && lon >= -77 && lon <= -65) return { lat, lon };
+        }
+        const m = s.match(/^(-?\d+(?:\.\d+)?)[°\s,;]+(-?\d+(?:\.\d+)?)°?$/);
         if (!m) return null;
         const lat = Number(m[1]);
         const lon = Number(m[2]);
-        if (lat < -56 || lat > -17 || lon < -76 || lon > -66) return null;
+        if (lat < -57 || lat > -17 || lon < -77 || lon > -65) return null;
         return { lat, lon };
+      }
+
+      let activeSearchAbort = null;
+      let searchDebounceTimer = null;
+      let activeOsrmAbort = null;
+
+      function extractShortPlaceName(item) {
+        if (!item) return 'Chile';
+        if (item.shortName) return String(item.shortName).trim();
+        return String(item.title || '').split(',')[0].split('/')[0].split('(')[0].trim() || 'Chile';
+      }
+
+      function syncLocationToClient(placeTitle, regionSubtitle, forceFill) {
+        if (!STATE.quote || !STATE.quote.client) return;
+        const cityEl = document.getElementById('c-city');
+        const addrEl = document.getElementById('c-address');
+        const shortPlace = String(placeTitle || '').split(',')[0].trim();
+        const regionClean = String(regionSubtitle || '').trim();
+        const nextCity =
+          regionClean && !regionClean.toLowerCase().includes(shortPlace.toLowerCase())
+            ? `${shortPlace}, ${regionClean}`
+            : (regionClean || shortPlace || 'Chile');
+
+        STATE.quote.client.cityRegion = nextCity;
+        if (cityEl) cityEl.value = nextCity;
+
+        const currAddr = (addrEl && addrEl.value ? addrEl.value : '').trim();
+        if (forceFill || !currAddr || currAddr === STATE._lastAutoAddr || currAddr === 'Chiloé, Región de Los Lagos') {
+          STATE.quote.client.address = placeTitle;
+          STATE._lastAutoAddr = placeTitle;
+          if (addrEl) addrEl.value = placeTitle;
+        }
+        renderPreview();
+      }
+
+      function updateCustomDestBanner() {
+        const bar = document.getElementById('log-custom-dest-bar');
+        const lbl = document.getElementById('log-custom-dest-label');
+        const clearBtn = document.getElementById('btn-log-clear-search');
+        if (!bar || !lbl) return;
+        if (STATE.customLocation) {
+          const c = STATE.customLocation;
+          lbl.textContent = `${c.name}${c.regionText ? ' — ' + c.regionText : ''} (${c.lat.toFixed(4)}, ${c.lon.toFixed(4)})`;
+          bar.classList.remove('hidden');
+          if (clearBtn) clearBtn.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+          if (clearBtn) clearBtn.classList.add('hidden');
+        }
+      }
+
+      async function fetchOsrmDrivingRoute(destLat, destLon, targetKey) {
+        const cfg = STATE.workspace && STATE.workspace.logistics;
+        if (!cfg || !cfg.origin) return;
+        const cacheKey = `${Number(destLat).toFixed(3)},${Number(destLon).toFixed(3)}`;
+        if (STATE.osrmCache[cacheKey]) {
+          const cached = STATE.osrmCache[cacheKey];
+          if (STATE.customLocation && STATE.customLocation.coordsText === targetKey) {
+            STATE.customLocation.roadKmOneWay = cached.roadKmOneWay;
+            STATE.customLocation.routeMinOneWay = cached.routeMinOneWay;
+            STATE.customLocation.viaOsrm = true;
+            STATE.customLocation.osrmPending = false;
+            refreshLogisticsCalculator(true);
+          }
+          return;
+        }
+
+        if (activeOsrmAbort) activeOsrmAbort.abort();
+        activeOsrmAbort = new AbortController();
+        const signal = activeOsrmAbort.signal;
+
+        try {
+          const url = `https://router.project-osrm.org/route/v1/driving/${cfg.origin.lon},${cfg.origin.lat};${destLon},${destLat}?overview=false`;
+          const resp = await fetch(url, { signal });
+          if (!resp.ok || signal.aborted) return;
+          const data = await resp.json();
+          const route = data && Array.isArray(data.routes) && data.routes[0];
+          if (!route || !(route.distance > 0)) {
+            if (STATE.customLocation && STATE.customLocation.coordsText === targetKey) {
+              STATE.customLocation.osrmPending = false;
+              refreshLogisticsCalculator(false);
+            }
+            return;
+          }
+          const parsed = {
+            roadKmOneWay: Math.max(1, Math.round(route.distance / 1000)),
+            routeMinOneWay: Math.max(1, Math.round((route.duration || 0) / 60)),
+          };
+          STATE.osrmCache[cacheKey] = parsed;
+          if (STATE.customLocation && STATE.customLocation.coordsText === targetKey) {
+            STATE.customLocation.roadKmOneWay = parsed.roadKmOneWay;
+            STATE.customLocation.routeMinOneWay = parsed.routeMinOneWay;
+            STATE.customLocation.viaOsrm = true;
+            STATE.customLocation.osrmPending = false;
+            refreshLogisticsCalculator(true);
+          }
+        } catch (_) {
+          if (STATE.customLocation && STATE.customLocation.coordsText === targetKey) {
+            STATE.customLocation.osrmPending = false;
+            refreshLogisticsCalculator(false);
+          }
+        }
+      }
+
+      function selectCustomChileLocation(item) {
+        const coordsText = `${item.lat.toFixed(4)}, ${item.lon.toFixed(4)}`;
+        STATE.customLocation = {
+          name: item.title,
+          shortName: extractShortPlaceName(item),
+          regionText: item.subtitle || 'Chile',
+          lat: item.lat,
+          lon: item.lon,
+          coordsText,
+          roadKmOneWay: null,
+          routeMinOneWay: null,
+          viaOsrm: false,
+          osrmPending: true,
+        };
+        document.getElementById('log-coords').value = coordsText;
+        document.getElementById('log-chile-search').value = item.title;
+        updateCustomDestBanner();
+        refreshLogisticsCalculator(true);
+
+        if (document.getElementById('log-sync-client').checked) {
+          syncLocationToClient(item.title, item.subtitle, false);
+        }
+
+        // Si no tiene cruce de barcaza obligatorio cerca, consultar Ruta Real OSRM en segundo plano
+        const cfg = STATE.workspace && STATE.workspace.logistics;
+        if (cfg) {
+          let nearest = cfg.locations[0];
+          let bestDist = Infinity;
+          for (const candidate of cfg.locations) {
+            const dist = haversineKm(item.lat, item.lon, candidate.lat, candidate.lon);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = candidate;
+            }
+          }
+          if (!(bestDist <= 45 && (nearest.ferryRoundTrip || 0) > 0)) {
+            fetchOsrmDrivingRoute(item.lat, item.lon, coordsText);
+          } else {
+            STATE.customLocation.osrmPending = false;
+            refreshLogisticsCalculator(true);
+          }
+        }
+      }
+
+      function renderChileSearchRows(items, resBox) {
+        if (!items.length) {
+          resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#6B7280;">Sin coincidencias en Chile. Prueba agregando la región o pega coordenadas GPS / link Google Maps.</div>';
+          resBox.classList.remove('hidden');
+          return;
+        }
+        resBox.innerHTML = '';
+        for (const it of items) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chile-row';
+
+          const mainDiv = document.createElement('div');
+          mainDiv.className = 'chile-row-main';
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'chile-row-title';
+          titleDiv.textContent = it.title;
+          const subDiv = document.createElement('div');
+          subDiv.className = 'chile-row-sub';
+          subDiv.textContent = it.subtitle || 'Chile';
+          mainDiv.appendChild(titleDiv);
+          mainDiv.appendChild(subDiv);
+
+          const badge = document.createElement('span');
+          badge.className = 'chile-badge' + (it.kind === 'Dirección' || it.kind === 'Coordenadas' ? ' exact' : '');
+          badge.textContent = it.kind;
+
+          btn.appendChild(mainDiv);
+          btn.appendChild(badge);
+          btn.addEventListener('click', () => {
+            resBox.classList.add('hidden');
+            selectCustomChileLocation(it);
+          });
+          resBox.appendChild(btn);
+        }
+        resBox.classList.remove('hidden');
+      }
+
+      async function searchChileLocationAdmin(autoSelectIfCoords = false) {
+        const inputEl = document.getElementById('log-chile-search');
+        const resBox = document.getElementById('log-chile-results');
+        const q = (inputEl && inputEl.value ? inputEl.value : '').trim();
+        if (q.length < 2) {
+          resBox.classList.add('hidden');
+          return;
+        }
+
+        const directPt = parseCoordsString(q);
+        if (directPt) {
+          const item = {
+            title: `Ubicación GPS (${directPt.lat.toFixed(4)}, ${directPt.lon.toFixed(4)})`,
+            shortName: `Sector GPS (${directPt.lat.toFixed(4)}, ${directPt.lon.toFixed(4)})`,
+            subtitle: 'Coordenadas en Chile',
+            kind: 'Coordenadas',
+            lat: directPt.lat,
+            lon: directPt.lon,
+          };
+          if (autoSelectIfCoords) {
+            resBox.classList.add('hidden');
+            selectCustomChileLocation(item);
+            return;
+          }
+          renderChileSearchRows([item], resBox);
+          return;
+        }
+
+        if (activeSearchAbort) activeSearchAbort.abort();
+        activeSearchAbort = new AbortController();
+        const signal = activeSearchAbort.signal;
+
+        resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#6B7280;">Buscando en Chile...</div>';
+        resBox.classList.remove('hidden');
+
+        try {
+          const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(q)}&countryCode=CHL&outFields=Addr_type,City,Region,PlaceName&maxLocations=5&f=json`;
+          const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lat=-35.6751&lon=-71.5430`;
+          const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=es&countryCode=CL`;
+
+          const [arcRes, phRes, omRes] = await Promise.allSettled([
+            fetch(arcUrl, { signal }).then((r) => r.json()),
+            fetch(phUrl, { signal }).then((r) => r.json()),
+            fetch(omUrl, { signal }).then((r) => r.json()),
+          ]);
+          if (signal.aborted) return;
+
+          const unified = [];
+          const pushUnique = (item) => {
+            if (!item || Number.isNaN(item.lat) || Number.isNaN(item.lon)) return;
+            if (item.lat < -57 || item.lat > -17 || item.lon < -77 || item.lon > -65) return;
+            const dup = unified.some((u) => Math.abs(u.lat - item.lat) < 0.003 && Math.abs(u.lon - item.lon) < 0.003);
+            if (!dup) unified.push(item);
+          };
+
+          if (arcRes.status === 'fulfilled' && Array.isArray(arcRes.value && arcRes.value.candidates)) {
+            for (const c of arcRes.value.candidates) {
+              if ((c.score || 0) < 70 || !c.location) continue;
+              const attr = c.attributes || {};
+              const isExact = /PointAddress|StreetAddress|StreetInt|StreetName|Subaddress|POI/i.test(attr.Addr_type || '');
+              const city = attr.City || attr.PlaceName || '';
+              const region = attr.Region || '';
+              const subParts = [city, region].filter((p) => p && !String(c.address || '').includes(p));
+              pushUnique({
+                title: c.address,
+                shortName: city || String(c.address || '').split(',')[0].trim(),
+                subtitle: subParts.join(', ') || region || 'Chile',
+                kind: isExact ? 'Dirección' : 'Comuna / Localidad',
+                lat: c.location.y,
+                lon: c.location.x,
+              });
+            }
+          }
+
+          if (phRes.status === 'fulfilled' && Array.isArray(phRes.value && phRes.value.features)) {
+            for (const f of phRes.value.features) {
+              const p = f.properties || {};
+              if (p.countrycode && p.countrycode !== 'CL') continue;
+              const coords = f.geometry && f.geometry.coordinates;
+              if (!Array.isArray(coords) || coords.length < 2) continue;
+              const streetFull = [p.street, p.housenumber].filter(Boolean).join(' ');
+              const mainTitle = p.name && streetFull ? `${p.name} (${streetFull})` : (streetFull || p.name || '');
+              if (!mainTitle) continue;
+              const subTxt = [p.district, p.city || p.county, p.state].filter(Boolean).join(', ');
+              const isStreet = Boolean(p.street || p.housenumber || p.osm_key === 'highway');
+              pushUnique({
+                title: mainTitle,
+                shortName: p.city || p.name || mainTitle,
+                subtitle: subTxt || 'Chile',
+                kind: isStreet ? 'Dirección' : 'Sector',
+                lat: coords[1],
+                lon: coords[0],
+              });
+            }
+          }
+
+          if (unified.length < 4 && omRes.status === 'fulfilled' && Array.isArray(omRes.value && omRes.value.results)) {
+            for (const it of omRes.value.results) {
+              pushUnique({
+                title: `${it.name}${it.admin1 ? ', ' + it.admin1 : ''}`,
+                shortName: it.name,
+                subtitle: it.admin1 || 'Chile',
+                kind: 'Localidad',
+                lat: it.latitude,
+                lon: it.longitude,
+              });
+            }
+          }
+
+          if (autoSelectIfCoords && unified.length > 0) {
+            resBox.classList.add('hidden');
+            selectCustomChileLocation(unified[0]);
+            return;
+          }
+          renderChileSearchRows(unified.slice(0, 7), resBox);
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            resBox.innerHTML = '<div style="padding:10px 12px; font-size:12px; color:#B91C1C;">Error consultando buscador. Usa el selector o pega coordenadas GPS.</div>';
+          }
+        }
+      }
+
+      function estimateNationalTolls(oneWayKm) {
+        if (oneWayKm <= 35) return 0;
+        return Math.round((oneWayKm * 130) / 500) * 500;
       }
 
       function resolveLogisticsMetrics(useLocationDefaults) {
@@ -1938,20 +2434,68 @@
 
         const d = cfg.defaults;
         const selId = document.getElementById('log-location').value;
+        const tripMode = (document.getElementById('log-trip-mode') && document.getElementById('log-trip-mode').value) || 'base';
         const coordsParsed = parseCoordsString(document.getElementById('log-coords').value);
         const extraKm = Math.max(0, Number(document.getElementById('log-extra-km').value) || 0);
 
+        const customLoc = STATE.customLocation;
         let loc = cfg.locations.find((l) => l.id === selId) || cfg.locations[0];
         let destName = loc.name;
+        let cleanTitlePlace = nearestShortName(loc.name);
         let straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, loc.lat, loc.lon);
         let baseRoadKmOneWay = loc.roadKmOneWay;
-        let tollsRoundTrip = loc.tollsRoundTrip;
-        let ferryRoundTrip = loc.ferryRoundTrip;
+        let defaultTollsFerry = (loc.tollsRoundTrip || 0) + (loc.ferryRoundTrip || 0);
+        let ferryRoundTrip = loc.ferryRoundTrip || 0;
         let ferryWaitMin = loc.ferryWaitMinRoundTrip || 0;
         let suggestedNights = loc.defaultNights || 0;
+        let routeSourceLabel = 'Nodo Calibrado';
+        let customDriveMinOneWay = null;
 
-        if (coordsParsed) {
-          // Determinar nodo troncal más cercano para heredar peajes y transbordadores reales de la ruta
+        if (customLoc) {
+          let nearest = cfg.locations[0];
+          let bestDist = Infinity;
+          for (const candidate of cfg.locations) {
+            const dist = haversineKm(customLoc.lat, customLoc.lon, candidate.lat, candidate.lon);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nearest = candidate;
+            }
+          }
+          loc = nearest;
+          straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, customLoc.lat, customLoc.lon);
+          cleanTitlePlace = customLoc.shortName;
+          destName = customLoc.regionText && !customLoc.name.includes(customLoc.regionText)
+            ? `${customLoc.name} (${customLoc.regionText})`
+            : customLoc.name;
+
+          if (bestDist <= 45 && (nearest.ferryRoundTrip || 0) > 0) {
+            baseRoadKmOneWay = Math.round(nearest.roadKmOneWay + bestDist * 1.28);
+            ferryRoundTrip = nearest.ferryRoundTrip;
+            ferryWaitMin = nearest.ferryWaitMinRoundTrip || 0;
+            defaultTollsFerry = (nearest.tollsRoundTrip || 0) + ferryRoundTrip;
+            routeSourceLabel = 'Nodo Calibrado + Barcaza';
+          } else if (customLoc.viaOsrm && customLoc.roadKmOneWay) {
+            baseRoadKmOneWay = customLoc.roadKmOneWay;
+            customDriveMinOneWay = customLoc.routeMinOneWay || null;
+            ferryRoundTrip = 0;
+            ferryWaitMin = 0;
+            defaultTollsFerry = (bestDist <= 45 && straightKm <= 420)
+              ? (nearest.tollsRoundTrip || 0)
+              : estimateNationalTolls(baseRoadKmOneWay);
+            routeSourceLabel = 'Ruta Real OSRM';
+          } else {
+            baseRoadKmOneWay = (bestDist <= 45 && straightKm <= 420)
+              ? Math.round(nearest.roadKmOneWay + bestDist * 1.25)
+              : Math.max(1, Math.round(straightKm * 1.18));
+            ferryRoundTrip = 0;
+            ferryWaitMin = 0;
+            defaultTollsFerry = (bestDist <= 45 && straightKm <= 420)
+              ? (nearest.tollsRoundTrip || 0)
+              : estimateNationalTolls(baseRoadKmOneWay);
+            routeSourceLabel = customLoc.osrmPending ? 'Calculando ruta real...' : 'Estimación Nacional';
+          }
+          suggestedNights = baseRoadKmOneWay >= 900 ? 2 : (baseRoadKmOneWay >= 225 ? 1 : 0);
+        } else if (coordsParsed) {
           let nearest = cfg.locations[0];
           let bestDist = Infinity;
           for (const candidate of cfg.locations) {
@@ -1963,29 +2507,57 @@
           }
           loc = nearest;
           straightKm = haversineKm(cfg.origin.lat, cfg.origin.lon, coordsParsed.lat, coordsParsed.lon);
-          baseRoadKmOneWay = Math.round(nearest.roadKmOneWay + bestDist * 1.28);
-          tollsRoundTrip = nearest.tollsRoundTrip;
-          ferryRoundTrip = nearest.ferryRoundTrip;
-          ferryWaitMin = nearest.ferryWaitMinRoundTrip || 0;
-          suggestedNights = baseRoadKmOneWay >= 225 ? 1 : 0;
-          destName = `Sector ${nearest.name} (${coordsParsed.lat.toFixed(4)}, ${coordsParsed.lon.toFixed(4)})`;
+          if (bestDist <= 65 && straightKm <= 440) {
+            baseRoadKmOneWay = Math.round(nearest.roadKmOneWay + bestDist * 1.28);
+            ferryRoundTrip = nearest.ferryRoundTrip || 0;
+            ferryWaitMin = nearest.ferryWaitMinRoundTrip || 0;
+            defaultTollsFerry = (nearest.tollsRoundTrip || 0) + ferryRoundTrip;
+            cleanTitlePlace = nearestShortName(nearest.name);
+            destName = `Sector ${nearest.name} (${coordsParsed.lat.toFixed(4)}, ${coordsParsed.lon.toFixed(4)})`;
+            routeSourceLabel = ferryRoundTrip > 0 ? 'Sector GPS + Barcaza' : 'Sector GPS';
+          } else {
+            baseRoadKmOneWay = Math.max(1, Math.round(straightKm * 1.18));
+            ferryRoundTrip = 0;
+            ferryWaitMin = 0;
+            defaultTollsFerry = estimateNationalTolls(baseRoadKmOneWay);
+            cleanTitlePlace = `Chile (${coordsParsed.lat.toFixed(3)}, ${coordsParsed.lon.toFixed(3)})`;
+            destName = `Destino GPS (${coordsParsed.lat.toFixed(4)}, ${coordsParsed.lon.toFixed(4)})`;
+            routeSourceLabel = 'GPS Todo Chile';
+          }
+          suggestedNights = baseRoadKmOneWay >= 900 ? 2 : (baseRoadKmOneWay >= 225 ? 1 : 0);
         }
 
-        const totalKmOneWay = Math.max(1, Math.round(baseRoadKmOneWay + extraKm));
-        const totalKmRoundTrip = totalKmOneWay * 2;
-        const driveMinutesRoundTrip = Math.round((totalKmRoundTrip / d.avgSpeedKmh) * 60 + ferryWaitMin);
+        let totalKmOneWay = Math.max(1, Math.round(baseRoadKmOneWay + extraKm));
+        let totalKmRoundTrip = totalKmOneWay * 2;
+        let driveMinutesRoundTrip = customDriveMinOneWay
+          ? Math.round((customDriveMinOneWay + (extraKm / d.avgSpeedKmh) * 60) * 2 + ferryWaitMin)
+          : Math.round((totalKmRoundTrip / d.avgSpeedKmh) * 60 + ferryWaitMin);
+
+        if (tripMode === 'local') {
+          totalKmOneWay = Math.max(0, Math.round(extraKm));
+          totalKmRoundTrip = totalKmOneWay * 2;
+          driveMinutesRoundTrip = Math.round((totalKmRoundTrip / 45) * 60);
+          defaultTollsFerry = 0;
+          ferryRoundTrip = 0;
+          suggestedNights = 0;
+          routeSourceLabel = 'Local en Destino (Sin Viaje PMC)';
+        }
 
         if (useLocationDefaults) {
+          document.getElementById('log-tolls-ferry').value = String(Math.round(defaultTollsFerry));
           document.getElementById('log-nights').value = String(suggestedNights);
           const autoMeal =
-            totalKmRoundTrip < 70
-              ? d.mealShortTrip
-              : totalKmRoundTrip <= 240 && suggestedNights === 0
-                ? d.mealMediumTrip
-                : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
+            tripMode === 'local'
+              ? (totalKmRoundTrip >= 60 ? d.mealMediumTrip : 0)
+              : totalKmRoundTrip < 70
+                ? d.mealShortTrip
+                : totalKmRoundTrip <= 240 && suggestedNights === 0
+                  ? d.mealMediumTrip
+                  : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
           document.getElementById('log-meal').value = String(autoMeal);
         }
 
+        const tollsAndTicketsCost = Math.max(0, Number(document.getElementById('log-tolls-ferry').value) || 0);
         const nights = Math.max(0, Number(document.getElementById('log-nights').value) || 0);
         const mealCost = Math.max(0, Number(document.getElementById('log-meal').value) || 0);
         const marginPct = Math.max(0, Number(document.getElementById('log-margin-pct').value) || 0);
@@ -1993,30 +2565,36 @@
         const fuelCostPerKm = d.fuelPricePerLiter / d.kmPerLiter;
         const vehicleCost = Math.round(totalKmRoundTrip * (fuelCostPerKm + d.wearPerKm));
         const lodgingCost = nights * d.lodgingPerNight;
-        const internalCost = Math.round(vehicleCost + tollsRoundTrip + ferryRoundTrip + mealCost + lodgingCost);
+        const internalCost = Math.round(vehicleCost + tollsAndTicketsCost + mealCost + lodgingCost);
 
-        // Si está dentro del radio urbano de Puerto Montt (<= 12 km ida y sin peajes/barcaza/alojamiento), la tarifa base al cliente es $0
-        const isFreeUrban = totalKmOneWay <= d.freeUrbanRadiusKmOneWay && tollsRoundTrip === 0 && ferryRoundTrip === 0 && nights === 0 && extraKm === 0;
-        const rawClientPrice = isFreeUrban ? 0 : internalCost * (1 + marginPct / 100);
-        const suggestedClientPrice = isFreeUrban ? 0 : Math.max(10000, Math.round(rawClientPrice / 5000) * 5000);
+        const isFreeLocal =
+          totalKmOneWay <= d.freeUrbanRadiusKmOneWay &&
+          tollsAndTicketsCost === 0 &&
+          nights === 0 &&
+          mealCost === 0 &&
+          (tripMode === 'local' || extraKm === 0);
+        const rawClientPrice = isFreeLocal ? 0 : internalCost * (1 + marginPct / 100);
+        const suggestedClientPrice = isFreeLocal ? 0 : Math.max(10000, Math.round(rawClientPrice / 5000) * 5000);
 
         return {
           loc,
+          tripMode,
+          routeSourceLabel,
           destName,
-          cleanTitlePlace: coordsParsed ? nearestShortName(loc.name) : loc.name.split('/')[0].trim(),
+          cleanTitlePlace,
           straightKm: Math.round(straightKm),
           totalKmOneWay,
           totalKmRoundTrip,
           driveMinutesRoundTrip,
           vehicleCost,
-          tollsRoundTrip,
+          tollsAndTicketsCost,
           ferryRoundTrip,
           mealCost,
           lodgingCost,
           nights,
           internalCost,
           suggestedClientPrice,
-          isCoords: Boolean(coordsParsed),
+          isCoords: Boolean(coordsParsed || customLoc),
         };
       }
 
@@ -2027,6 +2605,8 @@
       function initLogisticsCalculator() {
         const cfg = STATE.workspace && STATE.workspace.logistics;
         if (!cfg) return;
+        ensureNationalLogisticsCatalog(cfg);
+
         const sel = document.getElementById('log-location');
         sel.innerHTML = '';
 
@@ -2047,6 +2627,8 @@
           sel.appendChild(grp);
         }
         sel.value = 'puerto-varas';
+        STATE.customLocation = null;
+        updateCustomDestBanner();
         refreshLogisticsCalculator(true);
       }
 
@@ -2060,15 +2642,19 @@
 
         const box = document.getElementById('log-breakdown-box');
         box.innerHTML = `
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
-            <div><span style="color:#6B7280;">Ruta Real (i/v):</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida • Geodésica ${metrics.straightKm} km)</span></div>
-            <div><span style="color:#6B7280;">Tiempo Ruta Est.:</span> <strong>${timeStr}</strong> ${metrics.ferryRoundTrip > 0 ? '<span style="color:#8C6D3F;">(incl. cruces)</span>' : ''}</div>
-            <div><span style="color:#6B7280;">Vehículo + Desgaste:</span> <strong>${formatCLP(metrics.vehicleCost)}</strong></div>
-            <div><span style="color:#6B7280;">Peajes Ruta 5 / Accesos:</span> <strong>${formatCLP(metrics.tollsRoundTrip)}</strong></div>
-            <div><span style="color:#6B7280;">Barcazas / Transbordo:</span> <strong>${formatCLP(metrics.ferryRoundTrip)}</strong></div>
-            <div><span style="color:#6B7280;">Comida + Aloj. (${metrics.nights} n):</span> <strong>${formatCLP(metrics.mealCost + metrics.lodgingCost)}</strong></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; padding-bottom:5px; border-bottom:1px solid #E5E7EB;">
+            <strong style="color:#111827;">${metrics.destName}</strong>
+            <span style="font-size:10.5px; font-weight:700; color:#8C6D3F; background:#FAF8F5; border:1px solid #E5DEC9; padding:2px 7px; border-radius:999px;">${metrics.routeSourceLabel}</span>
           </div>
-          <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
+            <div><span style="color:#6B7280;">Ruta (i/v):</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida • Geo ${metrics.straightKm} km)</span></div>
+            <div><span style="color:#6B7280;">Tiempo Est.:</span> <strong>${timeStr}</strong> ${metrics.ferryRoundTrip > 0 ? '<span style="color:#8C6D3F;">(incl. cruces)</span>' : ''}</div>
+            <div><span style="color:#6B7280;">Vehículo + Desgaste:</span> <strong>${formatCLP(metrics.vehicleCost)}</strong></div>
+            <div><span style="color:#6B7280;">Peajes / Pasajes / Barcaza:</span> <strong>${formatCLP(metrics.tollsAndTicketsCost)}</strong></div>
+            <div><span style="color:#6B7280;">Alojamiento (${metrics.nights} n):</span> <strong>${formatCLP(metrics.lodgingCost)}</strong></div>
+            <div><span style="color:#6B7280;">Alimentación:</span> <strong>${formatCLP(metrics.mealCost)}</strong></div>
+          </div>
+          <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #D1D5DB; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <span>Costo Interno Real Total (privado para margen): <strong style="color:#D97706;">${formatCLP(metrics.internalCost)}</strong></span>
             <span>Sugerido Neto Cliente: <strong style="color:#059669;">${formatCLP(metrics.suggestedClientPrice)}</strong></span>
           </div>
@@ -2900,12 +3486,62 @@
           onItemsMutated();
         });
 
-        document.getElementById('log-location').addEventListener('change', () => refreshLogisticsCalculator(true));
+        document.getElementById('log-location').addEventListener('change', () => {
+          STATE.customLocation = null;
+          document.getElementById('log-coords').value = '';
+          updateCustomDestBanner();
+          const metrics = refreshLogisticsCalculator(true);
+          if (metrics && metrics.loc && document.getElementById('log-sync-client').checked) {
+            syncLocationToClient(metrics.loc.name, metrics.loc.zone, false);
+          }
+        });
+
+        document.getElementById('log-trip-mode').addEventListener('change', () => {
+          refreshLogisticsCalculator(true);
+        });
+
+        document.getElementById('btn-log-search').addEventListener('click', () => searchChileLocationAdmin(true));
+        document.getElementById('log-chile-search').addEventListener('input', () => {
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => searchChileLocationAdmin(false), 300);
+        });
+        document.getElementById('log-chile-search').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            clearTimeout(searchDebounceTimer);
+            searchChileLocationAdmin(true);
+          }
+        });
+        document.getElementById('btn-log-clear-search').addEventListener('click', () => {
+          STATE.customLocation = null;
+          document.getElementById('log-chile-search').value = '';
+          document.getElementById('log-coords').value = '';
+          document.getElementById('log-chile-results').classList.add('hidden');
+          updateCustomDestBanner();
+          refreshLogisticsCalculator(true);
+        });
+        document.getElementById('btn-sync-client-now').addEventListener('click', () => {
+          if (STATE.customLocation) {
+            syncLocationToClient(STATE.customLocation.name, STATE.customLocation.regionText, true);
+            showToast(`Ubicación "${STATE.customLocation.shortName}" aplicada a Datos del Cliente.`);
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.chile-search-wrap')) {
+            document.getElementById('log-chile-results').classList.add('hidden');
+          }
+        });
+
         document.getElementById('log-coords').addEventListener('input', () => {
-          const valid = Boolean(parseCoordsString(document.getElementById('log-coords').value));
-          refreshLogisticsCalculator(valid);
+          const parsed = parseCoordsString(document.getElementById('log-coords').value);
+          if (STATE.customLocation && (!parsed || `${parsed.lat.toFixed(4)}, ${parsed.lon.toFixed(4)}` !== STATE.customLocation.coordsText)) {
+            STATE.customLocation = null;
+            updateCustomDestBanner();
+          }
+          refreshLogisticsCalculator(Boolean(parsed));
         });
         document.getElementById('log-extra-km').addEventListener('input', () => refreshLogisticsCalculator(false));
+        document.getElementById('log-tolls-ferry').addEventListener('input', () => refreshLogisticsCalculator(false));
         document.getElementById('log-nights').addEventListener('input', () => refreshLogisticsCalculator(false));
         document.getElementById('log-meal').addEventListener('input', () => refreshLogisticsCalculator(false));
         document.getElementById('log-margin-pct').addEventListener('input', () => refreshLogisticsCalculator(false));
@@ -2915,10 +3551,13 @@
           if (!metrics) return;
           const finalPrice = Math.max(0, Math.round(Number(document.getElementById('log-final-price').value) || 0));
           const includePlace = document.getElementById('log-include-place').checked;
-          const cleanPlace = nearestShortName(metrics.cleanTitlePlace || metrics.loc.name);
+          const cleanPlace = metrics.cleanTitlePlace || nearestShortName(metrics.loc.name);
 
           const title = includePlace ? `Logística Operacional — ${cleanPlace}` : 'Logística Operacional';
-          const desc = `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
+          const desc =
+            metrics.tripMode === 'local'
+              ? `Cobertura operacional en terreno y coordinación técnica de desplazamiento local en ${cleanPlace} para ejecución del proyecto.`
+              : `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
 
           const existingIdx = STATE.quote.items.findIndex((it) => it.code === 'LOGISTICA');
           const logLine = {

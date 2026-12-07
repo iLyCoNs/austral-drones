@@ -634,6 +634,18 @@ const LOGISTICS_CONFIG = {
     { id: 'pitrufquen', zone: 'Región de La Araucanía', name: 'Pitrufquén / Freire', lat: -38.9833, lon: -72.6333, roadKmOneWay: 318, tollsRoundTrip: 23800, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 1 },
     { id: 'temuco', zone: 'Región de La Araucanía', name: 'Temuco', lat: -38.7359, lon: -72.5904, roadKmOneWay: 348, tollsRoundTrip: 23800, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 1 },
     { id: 'cunco', zone: 'Región de La Araucanía', name: 'Cunco / Lago Colico', lat: -38.9325, lon: -72.0322, roadKmOneWay: 372, tollsRoundTrip: 23800, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 1 },
+
+    // Cobertura Nacional — Zona Centro, Sur y Austral (Base Referencial)
+    { id: 'concepcion', zone: 'Biobío / Ñuble / Maule', name: 'Concepción / Talcahuano', lat: -36.8201, lon: -73.0444, roadKmOneWay: 575, tollsRoundTrip: 58000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'talca', zone: 'Biobío / Ñuble / Maule', name: 'Talca / Curicó', lat: -35.4264, lon: -71.6554, roadKmOneWay: 775, tollsRoundTrip: 88000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'pichilemu', zone: 'O’Higgins / Costa Central', name: 'Pichilemu / Matanzas', lat: -34.3879, lon: -72.0046, roadKmOneWay: 970, tollsRoundTrip: 112000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'santiago', zone: 'RM & Región de Valparaíso', name: 'Santiago (Región Metropolitana)', lat: -33.4489, lon: -70.6693, roadKmOneWay: 1018, tollsRoundTrip: 126000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'el-tabo', zone: 'RM & Región de Valparaíso', name: 'El Tabo / Litoral Central (Valparaíso)', lat: -33.4639, lon: -71.6444, roadKmOneWay: 1099, tollsRoundTrip: 142000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'algarrobo-san-antonio', zone: 'RM & Región de Valparaíso', name: 'Algarrobo / El Quisco / San Antonio', lat: -33.5920, lon: -71.6120, roadKmOneWay: 1085, tollsRoundTrip: 142000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'valparaiso-vina', zone: 'RM & Región de Valparaíso', name: 'Valparaíso / Viña del Mar / Concón', lat: -33.0472, lon: -71.6127, roadKmOneWay: 1135, tollsRoundTrip: 146000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 2 },
+    { id: 'la-serena', zone: 'Norte Chico / Norte Grande', name: 'La Serena / Coquimbo / Valle del Elqui', lat: -29.9027, lon: -71.2519, roadKmOneWay: 1490, tollsRoundTrip: 192000, ferryRoundTrip: 0, ferryWaitMinRoundTrip: 0, defaultNights: 3 },
+    { id: 'coyhaique', zone: 'Patagonia & Extremo Austral', name: 'Coyhaique / Puerto Aysén', lat: -45.5752, lon: -72.0662, roadKmOneWay: 690, tollsRoundTrip: 0, ferryRoundTrip: 95000, ferryWaitMinRoundTrip: 240, defaultNights: 2 },
+    { id: 'punta-arenas', zone: 'Patagonia & Extremo Austral', name: 'Punta Arenas / Puerto Natales', lat: -53.1638, lon: -70.9171, roadKmOneWay: 1980, tollsRoundTrip: 15000, ferryRoundTrip: 120000, ferryWaitMinRoundTrip: 180, defaultNights: 4 },
   ],
 };
 
