@@ -1583,6 +1583,557 @@
       gap: 12px;
     }
 
+    /* ==================== TEMA DUAL: BLANCO vs GRIS NOCHE (INCL. DOCK HEADER) ==================== */
+    :root {
+      --radar-bg: radial-gradient(circle at 12% 8%, rgba(220, 203, 174, 0.16), transparent 42%), #F8FAFC;
+      --radar-hero-bg: linear-gradient(135deg, #FFFFFF, #FAF8F5);
+      --radar-card-bg: #FFFFFF;
+      --radar-card-border: #E5E7EB;
+      --radar-kpi-bg: linear-gradient(160deg, #FFFFFF, #F9FAFB);
+      --radar-row-bg: #F9FAFB;
+      --radar-ink: #111827;
+      --radar-soft: #374151;
+      --radar-muted: #6B7280;
+      --radar-gold: #8C6D3F;
+      --radar-green: #059669;
+      --radar-purple: #7C3AED;
+      --radar-track: #E5E7EB;
+      --radar-table-head: #F3F4F6;
+      --radar-hm-empty: #F1F5F9;
+    }
+
+    .erp-theme-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+    }
+
+    .erp-theme-btn {
+      border: none;
+      background: transparent;
+      color: #4B5563;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .erp-theme-btn:hover {
+      color: #111827;
+    }
+
+    .erp-theme-btn.active {
+      background: #FFFFFF;
+      color: #111827;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Radar adaptado también al tema Blanco */
+    html:not([data-theme="night"]) #analytics-view {
+      background: var(--radar-bg);
+      color: var(--radar-ink);
+    }
+
+    html:not([data-theme="night"]) .an-hero-bar {
+      background: var(--radar-hero-bg);
+      border-color: #E5DEC9;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    html:not([data-theme="night"]) .an-title-eyebrow {
+      color: #8C6D3F;
+    }
+
+    html:not([data-theme="night"]) .an-title-main {
+      color: #111827;
+    }
+
+    html:not([data-theme="night"]) .an-pill-group {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+    }
+
+    html:not([data-theme="night"]) .an-pill-btn {
+      color: #4B5563;
+    }
+
+    html:not([data-theme="night"]) .an-pill-btn.active {
+      background: #111827;
+      color: #DCCBAE;
+    }
+
+    html:not([data-theme="night"]) .an-dark-select,
+    html:not([data-theme="night"]) .an-dark-input {
+      background: #FFFFFF;
+      border-color: #D1D5DB;
+      color: #111827;
+    }
+
+    html:not([data-theme="night"]) .an-btn {
+      background: #FFFFFF;
+      border-color: #D1D5DB;
+      color: #1F2937;
+    }
+
+    html:not([data-theme="night"]) .an-btn:hover {
+      background: #F3F4F6;
+    }
+
+    html:not([data-theme="night"]) .an-btn.gold {
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #111827;
+      border-color: #C4A87B;
+    }
+
+    html:not([data-theme="night"]) .an-btn.emerald {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #047857;
+    }
+
+    html:not([data-theme="night"]) .an-btn.warn {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    html:not([data-theme="night"]) .an-card {
+      background: #FFFFFF;
+      border-color: #E5E7EB;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      backdrop-filter: none;
+    }
+
+    html:not([data-theme="night"]) .an-card-head {
+      border-bottom-color: #F1F5F9;
+    }
+
+    html:not([data-theme="night"]) .an-card-title {
+      color: #8C6D3F;
+    }
+
+    html:not([data-theme="night"]) .an-kpi-card {
+      background: var(--radar-kpi-bg);
+      border-color: #E5E7EB;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    html:not([data-theme="night"]) .an-kpi-label,
+    html:not([data-theme="night"]) .an-kpi-sub {
+      color: #6B7280;
+    }
+
+    html:not([data-theme="night"]) .an-kpi-value {
+      color: #111827;
+    }
+
+    html:not([data-theme="night"]) .an-bar-track {
+      background: #E5E7EB;
+    }
+
+    html:not([data-theme="night"]) .an-badge {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+      color: #374151;
+    }
+
+    html:not([data-theme="night"]) .an-badge.google { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
+    html:not([data-theme="night"]) .an-badge.llm { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+    html:not([data-theme="night"]) .an-badge.social { background: #FDF2F8; border-color: #FBCFE8; color: #BE185D; }
+    html:not([data-theme="night"]) .an-badge.direct { background: #F3F4F6; border-color: #D1D5DB; color: #374151; }
+    html:not([data-theme="night"]) .an-badge.lead { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+    html:not([data-theme="night"]) .an-badge.gold { background: #FAF8F5; border-color: #E5DEC9; color: #8C6D3F; }
+
+    html:not([data-theme="night"]) .an-table th {
+      background: #F3F4F6;
+      color: #4B5563;
+      border-bottom-color: #E5E7EB;
+    }
+
+    html:not([data-theme="night"]) .an-table td {
+      color: #1F2937;
+      border-bottom-color: #F1F5F9;
+    }
+
+    html:not([data-theme="night"]) .an-table tr:hover td {
+      background: #F9FAFB;
+    }
+
+    html:not([data-theme="night"]) .an-setup-banner {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+
+    html:not([data-theme="night"]) #an-setup-reason {
+      color: #78350F !important;
+    }
+
+    /* ==================== TEMA GRIS NOCHE COMPLETO ==================== */
+    html[data-theme="night"],
+    html[data-theme="night"] body {
+      background: #141820;
+      color: #F3F4F6;
+      --radar-bg: radial-gradient(circle at 12% 8%, rgba(220, 203, 174, 0.08), transparent 38%), radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 34%), #141820;
+      --radar-hero-bg: linear-gradient(135deg, rgba(30, 37, 50, 0.96), rgba(22, 27, 36, 0.92));
+      --radar-card-bg: #1D2431;
+      --radar-card-border: rgba(255, 255, 255, 0.10);
+      --radar-kpi-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(22, 28, 39, 0.92));
+      --radar-row-bg: rgba(255, 255, 255, 0.04);
+      --radar-ink: #F9FAFB;
+      --radar-soft: #E5E7EB;
+      --radar-muted: #9CA3AF;
+      --radar-gold: #DCCBAE;
+      --radar-green: #34D399;
+      --radar-purple: #D8B4FE;
+      --radar-track: rgba(255, 255, 255, 0.09);
+      --radar-table-head: #18202D;
+      --radar-hm-empty: rgba(255, 255, 255, 0.05);
+    }
+
+    html[data-theme="night"] #login-view {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(220, 203, 174, 0.11), transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(30, 37, 50, 0.95), transparent 55%),
+        #141820;
+    }
+
+    html[data-theme="night"] .login-card {
+      background: #1C222E;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="night"] .login-brand {
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+    }
+
+    html[data-theme="night"] .login-brand img {
+      filter: brightness(0) invert(0.92);
+    }
+
+    html[data-theme="night"] .login-badge {
+      background: rgba(220, 203, 174, 0.12);
+      border-color: rgba(220, 203, 174, 0.35);
+      color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .login-title,
+    html[data-theme="night"] .text-link:hover {
+      color: #F9FAFB;
+    }
+
+    html[data-theme="night"] .login-sub,
+    html[data-theme="night"] .field-label,
+    html[data-theme="night"] .login-footer,
+    html[data-theme="night"] .text-link {
+      color: #9CA3AF;
+    }
+
+    html[data-theme="night"] .login-footer {
+      border-top-color: rgba(255, 255, 255, 0.09);
+    }
+
+    html[data-theme="night"] .btn-primary {
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #111827;
+    }
+
+    html[data-theme="night"] .btn-primary:hover:not(:disabled) {
+      background: #EFE3CC;
+    }
+
+    html[data-theme="night"] #workspace-view {
+      background: #141820;
+    }
+
+    /* Dock Header en Gris Noche */
+    html[data-theme="night"] .topbar {
+      background: rgba(22, 27, 36, 0.94);
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="night"] .brand-pill {
+      color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .status-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #D1D5DB;
+    }
+
+    html[data-theme="night"] .erp-mode-tabs,
+    html[data-theme="night"] .erp-theme-tabs {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="night"] .erp-mode-tab,
+    html[data-theme="night"] .erp-theme-btn {
+      color: #9CA3AF;
+    }
+
+    html[data-theme="night"] .erp-mode-tab:hover,
+    html[data-theme="night"] .erp-theme-btn:hover {
+      color: #F3F4F6;
+    }
+
+    html[data-theme="night"] .erp-mode-tab.active {
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #111827;
+    }
+
+    html[data-theme="night"] .erp-theme-btn.active {
+      background: #2C3546;
+      color: #DCCBAE;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    html[data-theme="night"] .btn-sm {
+      background: #222938;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #E5E7EB;
+    }
+
+    html[data-theme="night"] .btn-sm:hover {
+      background: #2C3547;
+      border-color: rgba(220, 203, 174, 0.45);
+    }
+
+    html[data-theme="night"] .btn-sm.gold {
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #111827;
+      border-color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .btn-sm.danger {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #FCA5A5;
+    }
+
+    html[data-theme="night"] .btn-sm.danger:hover {
+      background: rgba(220, 38, 38, 0.25);
+    }
+
+    /* Panel Editor Cotizador en Gris Noche */
+    html[data-theme="night"] .editor-pane {
+      background: #141820;
+      border-right-color: rgba(255, 255, 255, 0.09);
+    }
+
+    html[data-theme="night"] .panel-section,
+    html[data-theme="night"] .line-card,
+    html[data-theme="night"] .catalog-item,
+    html[data-theme="night"] .history-row {
+      background: #1C2330;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    html[data-theme="night"] .catalog-item.in-quote {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    html[data-theme="night"] .section-title {
+      color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .mini-label,
+    html[data-theme="night"] .catalog-prices,
+    html[data-theme="night"] .line-footer-bar,
+    html[data-theme="night"] .bus-leg-hint,
+    html[data-theme="night"] .chile-row-sub,
+    html[data-theme="night"] .kpi-lbl {
+      color: #9CA3AF;
+    }
+
+    html[data-theme="night"] .catalog-title,
+    html[data-theme="night"] .kpi-val,
+    html[data-theme="night"] .chile-row-title {
+      color: #F9FAFB;
+    }
+
+    html[data-theme="night"] .input-ctrl,
+    html[data-theme="night"] .select-ctrl,
+    html[data-theme="night"] .textarea-ctrl {
+      background: #131822;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #F3F4F6;
+    }
+
+    html[data-theme="night"] .input-ctrl::placeholder,
+    html[data-theme="night"] .textarea-ctrl::placeholder {
+      color: #6B7280;
+    }
+
+    html[data-theme="night"] #log-tolls-ferry[readonly] {
+      background: #232B3A !important;
+      color: #DCCBAE !important;
+    }
+
+    html[data-theme="night"] #log-final-price {
+      color: #DCCBAE !important;
+    }
+
+    html[data-theme="night"] .cat-tab {
+      background: #222A3A;
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #D1D5DB;
+    }
+
+    html[data-theme="night"] .cat-tab.active {
+      background: rgba(220, 203, 174, 0.16);
+      border-color: #DCCBAE;
+      color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .code-tag {
+      background: rgba(220, 203, 174, 0.14);
+      color: #DCCBAE;
+    }
+
+    html[data-theme="night"] .info-tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D1D5DB;
+    }
+
+    html[data-theme="night"] .icon-btn {
+      background: #252E3F;
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #D1D5DB;
+    }
+
+    html[data-theme="night"] .icon-btn:hover {
+      background: #303B50;
+      color: #FFFFFF;
+    }
+
+    html[data-theme="night"] .kpi-box,
+    html[data-theme="night"] .floor-bar,
+    html[data-theme="night"] .bus-panel-box,
+    html[data-theme="night"] .custom-dest-bar,
+    html[data-theme="night"] .bus-route-banner {
+      background: #151B25;
+      border-color: rgba(220, 203, 174, 0.25);
+      color: #D1D5DB;
+    }
+
+    html[data-theme="night"] .bus-panel-head {
+      border-bottom-color: rgba(220, 203, 174, 0.18);
+    }
+
+    html[data-theme="night"] .bus-panel-box span[style*="color:#111827"],
+    html[data-theme="night"] #log-breakdown-box strong {
+      color: #F9FAFB !important;
+    }
+
+    html[data-theme="night"] .bus-panel-box span[style*="background:#FFFFFF"] {
+      background: #232B3A !important;
+      color: #DCCBAE !important;
+      border-color: rgba(220, 203, 174, 0.35) !important;
+    }
+
+    html[data-theme="night"] label[style*="color:#374151"],
+    html[data-theme="night"] label[style*="color:#4B5563"] {
+      color: #D1D5DB !important;
+    }
+
+    html[data-theme="night"] #log-breakdown-box {
+      background: #151B25 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      color: #D1D5DB !important;
+    }
+
+    html[data-theme="night"] #log-breakdown-box div[style*="background:#FFFFFF"] {
+      background: #1C2330 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      color: #D1D5DB !important;
+    }
+
+    html[data-theme="night"] #log-breakdown-box span[style*="color:#6B7280"] {
+      color: #9CA3AF !important;
+    }
+
+    html[data-theme="night"] .chile-results {
+      background: #1C2330;
+      border-color: rgba(220, 203, 174, 0.35);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="night"] .chile-row {
+      background: #1C2330;
+      border-bottom-color: rgba(255, 255, 255, 0.07);
+    }
+
+    html[data-theme="night"] .chile-row:hover {
+      background: #252E3E;
+    }
+
+    html[data-theme="night"] .chile-badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D1D5DB;
+    }
+
+    /* Vista Previa A4: escritorio Gris Noche, hoja PDF blanca */
+    html[data-theme="night"] .preview-pane {
+      background: #10141C;
+    }
+
+    html[data-theme="night"] .preview-toolbar {
+      background: #1C2330;
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+      color: #E5E7EB;
+    }
+
+    html[data-theme="night"] .modal-box {
+      background: #1C2330;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="night"] .modal-head {
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+    }
+
+    html[data-theme="night"] .modal-body {
+      background: #141820;
+    }
+
+    html[data-theme="night"] .toast {
+      background: #1C2330;
+      border-color: #DCCBAE;
+      color: #F9FAFB;
+    }
+
+    html[data-theme="night"] #analytics-view {
+      background: var(--radar-bg);
+      color: var(--radar-ink);
+    }
+
+    html[data-theme="night"] .an-hero-bar {
+      background: var(--radar-hero-bg);
+    }
+
+    html[data-theme="night"] .an-card {
+      background: var(--radar-card-bg);
+      border-color: var(--radar-card-border);
+    }
+
+    html[data-theme="night"] .an-kpi-card {
+      background: var(--radar-kpi-bg);
+    }
+
     /* ==================== ESTILOS DE IMPRESIÓN PDF ==================== */
     @media print {
       html, body {
@@ -1640,6 +2191,18 @@
       }
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ad_admin_theme');
+        if (t === 'night' || t === 'light') {
+          document.documentElement.dataset.theme = t;
+        } else {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -1669,7 +2232,17 @@
 
       <div id="login-status" class="alert-box hidden"></div>
 
-      <div class="login-footer">
+      <div class="login-footer" style="justify-content: space-between; gap: 10px;">
+        <div class="erp-theme-tabs" role="group" aria-label="Color de tema">
+          <button id="btn-login-theme-light" type="button" class="erp-theme-btn active">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Blanco
+          </button>
+          <button id="btn-login-theme-night" type="button" class="erp-theme-btn">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            Gris Noche
+          </button>
+        </div>
         <a href="index.html" class="text-link">Volver al Sitio</a>
       </div>
     </div>
@@ -1698,6 +2271,16 @@
           <button id="btn-save-quote" type="button" class="btn-sm">Guardar Cotización</button>
           <button id="btn-copy-wa" type="button" class="btn-sm">Copiar WhatsApp</button>
           <button id="btn-print-pdf" type="button" class="btn-sm gold">Descargar PDF A4</button>
+        </div>
+        <div class="erp-theme-tabs" role="group" aria-label="Color de tema">
+          <button id="btn-theme-light" type="button" class="erp-theme-btn active" title="Cambiar a tema Blanco">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Blanco</span>
+          </button>
+          <button id="btn-theme-night" type="button" class="erp-theme-btn" title="Cambiar a tema Gris Noche">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Gris Noche</span>
+          </button>
         </div>
         <button id="btn-logout" type="button" class="btn-sm danger">Salir</button>
       </div>
@@ -2207,12 +2790,12 @@
           </div>
           <div class="an-kpi-card">
             <div class="an-kpi-label">Clicks WhatsApp + Forms</div>
-            <div class="an-kpi-value" style="color:#34D399;" id="an-kpi-leads">0</div>
+            <div class="an-kpi-value" style="color:var(--radar-green);" id="an-kpi-leads">0</div>
             <div class="an-kpi-sub" id="an-kpi-conv-sub">Tasa conversión: 0%</div>
           </div>
           <div class="an-kpi-card">
             <div class="an-kpi-label">Visitas desde IA / LLMs</div>
-            <div class="an-kpi-value" style="color:#D8B4FE;" id="an-kpi-llm">0</div>
+            <div class="an-kpi-value" style="color:var(--radar-purple);" id="an-kpi-llm">0</div>
             <div class="an-kpi-sub" id="an-kpi-llm-sub">ChatGPT, Perplexity, Gemini</div>
           </div>
           <div class="an-kpi-card">
@@ -2222,7 +2805,7 @@
           </div>
           <div class="an-kpi-card">
             <div class="an-kpi-label">Interacciones Clave</div>
-            <div class="an-kpi-value" style="color:#DCCBAE;" id="an-kpi-tools">0</div>
+            <div class="an-kpi-value" style="color:var(--radar-gold);" id="an-kpi-tools">0</div>
             <div class="an-kpi-sub" id="an-kpi-tools-sub">Calculadora, Visor 360, Clima</div>
           </div>
         </div>
@@ -2243,8 +2826,8 @@
               <span class="an-badge llm" id="an-top-source-badge">-</span>
             </div>
             <div id="an-sources-list"></div>
-            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.1);">
-              <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.09em; color:#D8B4FE; font-weight:700; margin-bottom:6px;">Desglose Referidos IA (ChatGPT / Perplexity / Gemini / Claude)</div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--radar-card-border);">
+              <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.09em; color:var(--radar-purple); font-weight:700; margin-bottom:6px;">Desglose Referidos IA (ChatGPT / Perplexity / Gemini / Claude)</div>
               <div id="an-llm-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
             </div>
           </div>
@@ -2269,7 +2852,7 @@
               <span class="an-badge" id="an-peak-hour-badge">Pico: -</span>
             </div>
             <div id="an-pages-list" style="margin-bottom:14px;"></div>
-            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:#DCCBAE; font-weight:700; margin-bottom:6px;">Mapa de Calor Horario (Lun–Dom · 00 a 23 hrs Chile)</div>
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--radar-gold); font-weight:700; margin-bottom:6px;">Mapa de Calor Horario (Lun–Dom · 00 a 23 hrs Chile)</div>
             <div id="an-heatmap-wrap"></div>
           </div>
         </div>
@@ -2314,10 +2897,10 @@
               <span class="an-card-title">Generador Links Rastreados (UTM)</span>
               <span class="an-badge gold">100% Precisión</span>
             </div>
-            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:10px; line-height:1.45;">Usa estos enlaces en Instagram, Meta Ads, YouTube o Google Maps para saber exacto qué anuncio trajo el WhatsApp.</p>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:10px; line-height:1.45;">Usa estos enlaces en Instagram, Meta Ads, YouTube o Google Maps para saber exacto qué anuncio trajo el WhatsApp.</p>
             <div style="display:grid; gap:8px;">
               <div>
-                <label style="font-size:10px; color:#DCCBAE; text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Página Destino</label>
+                <label style="font-size:10px; color:var(--radar-gold); text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Página Destino</label>
                 <select id="utm-page" class="an-dark-select" style="width:100%;">
                   <option value="https://australdrone.cl/ai-solutions.html">AI Solutions (Vender Sin Corredora)</option>
                   <option value="https://australdrone.cl/masterplan360.html">MasterPlan 360° (Loteos)</option>
@@ -2326,7 +2909,7 @@
                 </select>
               </div>
               <div>
-                <label style="font-size:10px; color:#DCCBAE; text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Canal / Plataforma</label>
+                <label style="font-size:10px; color:var(--radar-gold); text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Canal / Plataforma</label>
                 <select id="utm-channel" class="an-dark-select" style="width:100%;">
                   <option value="instagram|reel|reel_parcelas">Instagram · Reel Parcelas</option>
                   <option value="instagram|bio|perfil_ig">Instagram · Enlace Bio</option>
@@ -2341,7 +2924,7 @@
                 <input id="utm-custom-camp" type="text" class="an-dark-input" placeholder="Campaña (ej. el_tabo)">
                 <input id="utm-custom-term" type="text" class="an-dark-input" placeholder="Palabra / Creativo">
               </div>
-              <input id="utm-output" type="text" readonly class="an-dark-input" style="font-family:monospace; font-size:11px; color:#34D399;">
+              <input id="utm-output" type="text" readonly class="an-dark-input" style="font-family:monospace; font-size:11px; color:var(--radar-green); font-weight:600;">
               <button id="btn-copy-utm" type="button" class="an-btn gold" style="justify-content:center;">Copiar Enlace Rastreable</button>
             </div>
           </div>
@@ -2355,9 +2938,9 @@
                 <input id="an-gsc-csv-input" type="file" accept=".csv,text/csv" style="display:none;">
               </label>
             </div>
-            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:8px; line-height:1.4;">Opcional: exporta <em>Consultas.csv</em> desde Google Search Console y súbelo aquí para cruzar palabras e impresiones sin usar API.</p>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:8px; line-height:1.4;">Opcional: exporta <em>Consultas.csv</em> desde Google Search Console y súbelo aquí para cruzar palabras e impresiones sin usar API.</p>
             <input id="an-gsc-csv-filter" type="text" class="an-dark-input" style="width:100%; margin-bottom:8px;" placeholder="Filtrar palabras del CSV...">
-            <div id="an-gsc-csv-body" style="max-height:200px; overflow-y:auto; font-size:11.5px; color:#9CA3AF;">Sin CSV cargado aún (se guarda en este navegador).</div>
+            <div id="an-gsc-csv-body" style="max-height:200px; overflow-y:auto; font-size:11.5px; color:var(--radar-muted);">Sin CSV cargado aún (se guarda en este navegador).</div>
           </div>
 
           <!-- Tool 3: Auditor Técnico En Vivo SEO · GEO · LLM -->
@@ -2366,8 +2949,8 @@
               <span class="an-card-title">Auditoría Técnica En Vivo</span>
               <button id="btn-run-seo-audit" type="button" class="an-btn emerald" style="padding:4px 9px; font-size:10.5px;">Escanear Sitio Ahora</button>
             </div>
-            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:8px; line-height:1.4;">Verifica en vivo <code style="color:#DCCBAE;">meta geo.region</code>, <code style="color:#DCCBAE;">canonical</code>, JSON-LD, <code style="color:#DCCBAE;">llms.txt</code>, <code style="color:#DCCBAE;">sitemap.xml</code> y que <code style="color:#34D399;">ad-tracker.js</code> esté activo.</p>
-            <div id="an-audit-result" style="max-height:230px; overflow-y:auto; font-size:11px; color:#D1D5DB;">Presiona <strong>Escanear Sitio Ahora</strong> para inspeccionar producción en vivo.</div>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:8px; line-height:1.4;">Verifica en vivo <code style="color:var(--radar-gold);">meta geo.region</code>, <code style="color:var(--radar-gold);">canonical</code>, JSON-LD, <code style="color:var(--radar-gold);">llms.txt</code>, <code style="color:var(--radar-gold);">sitemap.xml</code> y que <code style="color:var(--radar-green);">ad-tracker.js</code> esté activo.</p>
+            <div id="an-audit-result" style="max-height:230px; overflow-y:auto; font-size:11px; color:var(--radar-soft);">Presiona <strong>Escanear Sitio Ahora</strong> para inspeccionar producción en vivo.</div>
           </div>
         </div>
       </div>
@@ -4124,6 +4707,26 @@ alter table public.australdrone_analytics_events enable row level security;`;
         return 'direct';
       }
 
+      function syncThemeButtons() {
+        const theme = document.documentElement.dataset.theme === 'night' ? 'night' : 'light';
+        const isNight = theme === 'night';
+        ['btn-theme-light', 'btn-login-theme-light'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('active', !isNight);
+        });
+        ['btn-theme-night', 'btn-login-theme-night'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('active', isNight);
+        });
+      }
+
+      function setAdminTheme(theme) {
+        const next = theme === 'night' ? 'night' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ad_admin_theme', next); } catch (_) {}
+        syncThemeButtons();
+      }
+
       function switchWorkspaceTab(tab) {
         const isAnalytics = tab === 'analytics';
         STATE.activeWorkspaceTab = isAnalytics ? 'analytics' : 'quotes';
@@ -4204,22 +4807,22 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
           bars += `<g>
             <title>${escapeHtml(tip)}</title>
-            <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${innerH}" rx="4" fill="rgba(255,255,255,0.03)"></rect>
+            <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${innerH}" rx="4" fill="var(--radar-hm-empty)"></rect>
             ${sessH > 0 ? `<rect x="${x.toFixed(1)}" y="${ySess.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, sessH).toFixed(1)}" rx="4" fill="url(#adGoldGrad)"></rect>` : ''}
             ${leadH > 0 ? `<rect x="${x.toFixed(1)}" y="${yLead.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(4, leadH).toFixed(1)}" rx="3" fill="#10B981"></rect>` : ''}
           </g>`;
 
           if (idx % tickEvery === 0 || idx === n - 1) {
             const shortLbl = String(d.date || '').slice(5);
-            labels += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#9CA3AF" font-size="9.5">${escapeHtml(shortLbl)}</text>`;
+            labels += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--radar-muted)" font-size="9.5">${escapeHtml(shortLbl)}</text>`;
           }
         });
 
         const gridLines = [0, 0.5, 1].map((frac) => {
           const y = padT + innerH * (1 - frac);
           const val = Math.round(maxVal * frac);
-          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                  <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#6B7280" font-size="9.5">${val}</text>`;
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--radar-track)" stroke-dasharray="3 3" />
+                  <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="var(--radar-muted)" font-size="9.5">${val}</text>`;
         }).join('');
 
         host.innerHTML = `
@@ -4227,15 +4830,15 @@ alter table public.australdrone_analytics_events enable row level security;`;
             <defs>
               <linearGradient id="adGoldGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#DCCBAE" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#8C6D3F" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#8C6D3F" stop-opacity="0.72" />
               </linearGradient>
             </defs>
             ${gridLines}
             ${bars}
             ${labels}
           </svg>
-          <div style="display:flex; gap:14px; justify-content:flex-end; font-size:10.5px; color:#9CA3AF; margin-top:4px;">
-            <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:#DCCBAE; display:inline-block;"></span>Sesiones</span>
+          <div style="display:flex; gap:14px; justify-content:flex-end; font-size:10.5px; color:var(--radar-muted); margin-top:4px;">
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:#C4A87B; display:inline-block;"></span>Sesiones</span>
             <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:#10B981; display:inline-block;"></span>Clicks WhatsApp / Leads</span>
           </div>
         `;
@@ -4248,7 +4851,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
         if (!listEl || !pillsEl) return;
 
         if (!Array.isArray(sources) || sources.length === 0) {
-          listEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Aún no hay sesiones registradas en este rango.</div>';
+          listEl.innerHTML = '<div style="color:var(--radar-muted); font-size:12px;">Aún no hay sesiones registradas en este rango.</div>';
           pillsEl.innerHTML = '<span class="an-badge">Sin tráfico IA registrado aún</span>';
           if (badgeEl) badgeEl.textContent = 'Sin datos';
           return;
@@ -4264,9 +4867,9 @@ alter table public.australdrone_analytics_events enable row level security;`;
               <div class="an-bar-top">
                 <span style="display:inline-flex; align-items:center; gap:6px;">
                   <span class="an-badge ${getSourceBadgeClass(s.sourceCategory)}">${escapeHtml(s.sourceName)}</span>
-                  <span style="font-size:11px; color:#9CA3AF;">${formatDurationShort(s.avgDurationSec)} prom.</span>
+                  <span style="font-size:11px; color:var(--radar-muted);">${formatDurationShort(s.avgDurationSec)} prom.</span>
                 </span>
-                <span style="font-weight:700; color:#FFFFFF;">${s.sessions} <span style="color:#9CA3AF; font-weight:500;">(${pct}%)</span>${s.leads > 0 ? ` · <span style="color:#34D399;">${s.leads} leads</span>` : ''}</span>
+                <span style="font-weight:700; color:var(--radar-ink);">${s.sessions} <span style="color:var(--radar-muted); font-weight:500;">(${pct}%)</span>${s.leads > 0 ? ` · <span style="color:var(--radar-green);">${s.leads} leads</span>` : ''}</span>
               </div>
               <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.max(4, pct)}%;"></div></div>
             </div>
@@ -4290,7 +4893,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
           : (STATE.analyticsData.geoCities || []).map((c) => ({ name: c.city, sub: `${c.region || ''}${c.country ? ' · ' + c.country : ''}`, sessions: c.sessions, leads: c.leads, dur: c.avgDurationSec }));
 
         if (!rows.length) {
-          listEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Sin registros geográficos todavía.</div>';
+          listEl.innerHTML = '<div style="color:var(--radar-muted); font-size:12px;">Sin registros geográficos todavía.</div>';
           return;
         }
         const maxSess = Math.max(1, rows[0].sessions);
@@ -4299,8 +4902,8 @@ alter table public.australdrone_analytics_events enable row level security;`;
           return `
             <div class="an-bar-row">
               <div class="an-bar-top">
-                <span><strong style="color:#DCCBAE;">#${i + 1}</strong> <strong style="color:#FFFFFF;">${escapeHtml(r.name)}</strong> <span style="font-size:10.5px; color:#9CA3AF;">${escapeHtml(r.sub)}</span></span>
-                <span><strong>${r.sessions}</strong> vis.${r.dur ? ` · ${formatDurationShort(r.dur)}` : ''}${r.leads ? ` · <span style="color:#34D399; font-weight:700;">${r.leads} WA</span>` : ''}</span>
+                <span><strong style="color:var(--radar-gold);">#${i + 1}</strong> <strong style="color:var(--radar-ink);">${escapeHtml(r.name)}</strong> <span style="font-size:10.5px; color:var(--radar-muted);">${escapeHtml(r.sub)}</span></span>
+                <span style="color:var(--radar-ink);"><strong>${r.sessions}</strong> vis.${r.dur ? ` · ${formatDurationShort(r.dur)}` : ''}${r.leads ? ` · <span style="color:var(--radar-green); font-weight:700;">${r.leads} WA</span>` : ''}</span>
               </div>
               <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.max(4, w)}%;"></div></div>
             </div>
@@ -4314,16 +4917,16 @@ alter table public.australdrone_analytics_events enable row level security;`;
         const peakBadge = document.getElementById('an-peak-hour-badge');
         if (pagesEl) {
           if (!Array.isArray(pages) || pages.length === 0) {
-            pagesEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Sin datos por página aún.</div>';
+            pagesEl.innerHTML = '<div style="color:var(--radar-muted); font-size:12px;">Sin datos por página aún.</div>';
           } else {
             pagesEl.innerHTML = pages.map((p) => `
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:7px 9px; border-radius:9px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); margin-bottom:6px; font-size:11.5px;">
-                <strong style="color:#FFFFFF; font-family:monospace;">${escapeHtml(p.path)}</strong>
-                <span style="color:#D1D5DB;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:7px 9px; border-radius:9px; background:var(--radar-row-bg); border:1px solid var(--radar-card-border); margin-bottom:6px; font-size:11.5px;">
+                <strong style="color:var(--radar-ink); font-family:monospace;">${escapeHtml(p.path)}</strong>
+                <span style="color:var(--radar-soft);">
                   <strong>${p.sessions}</strong> ses. ·
-                  <span style="color:#DCCBAE;">${formatDurationShort(p.avgDurationSec)}</span> ·
+                  <span style="color:var(--radar-gold);">${formatDurationShort(p.avgDurationSec)}</span> ·
                   Scroll ${p.avgScrollPct}% ·
-                  <strong style="color:${p.leads > 0 ? '#34D399' : '#9CA3AF'};">${p.leads} leads (${p.convRatePct}%)</strong>
+                  <strong style="color:${p.leads > 0 ? 'var(--radar-green)' : 'var(--radar-muted)'};">${p.leads} leads (${p.convRatePct}%)</strong>
                 </span>
               </div>
             `).join('');
@@ -4349,20 +4952,20 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
           let headerRow = '<div></div>';
           for (let h = 0; h < 24; h += 1) {
-            headerRow += `<div style="text-align:center; font-size:8.5px; color:#6B7280;">${h % 3 === 0 ? String(h).padStart(2, '0') : ''}</div>`;
+            headerRow += `<div style="text-align:center; font-size:8.5px; color:var(--radar-muted);">${h % 3 === 0 ? String(h).padStart(2, '0') : ''}</div>`;
           }
           let rowsHtml = headerRow;
           for (let d = 0; d < 7; d += 1) {
-            rowsHtml += `<div style="font-weight:700; color:#9CA3AF;">${dayLabels[d]}</div>`;
+            rowsHtml += `<div style="font-weight:700; color:var(--radar-muted);">${dayLabels[d]}</div>`;
             for (let h = 0; h < 24; h += 1) {
               const v = Number(heatmap[d][h]) || 0;
               const l = heatmapLeads && heatmapLeads[d] ? Number(heatmapLeads[d][h]) || 0 : 0;
-              const intensity = v > 0 ? Math.max(0.18, v / maxCell) : 0;
+              const intensity = v > 0 ? Math.max(0.22, v / maxCell) : 0;
               const bg = l > 0
                 ? `rgba(16, 185, 129, ${Math.min(0.95, intensity + 0.25).toFixed(2)})`
                 : v > 0
-                  ? `rgba(220, 203, 174, ${intensity.toFixed(2)})`
-                  : 'rgba(255, 255, 255, 0.04)';
+                  ? `rgba(196, 168, 123, ${intensity.toFixed(2)})`
+                  : 'var(--radar-hm-empty)';
               rowsHtml += `<div class="an-hm-cell" style="background:${bg};" title="${dayLabels[d]} ${String(h).padStart(2, '0')}:00 CLT — ${v} sesiones${l ? `, ${l} leads` : ''}"></div>`;
             }
           }
@@ -4416,32 +5019,32 @@ alter table public.australdrone_analytics_events enable row level security;`;
           const journeyStr = (s.pagesVisited || [s.landingPath]).join(' → ');
           const convHtml = (s.conversions || []).length > 0
             ? s.conversions.map((c) => `<div style="margin-bottom:3px;"><span class="an-badge ${c.type === 'whatsapp_click' || c.type === 'form_submit' ? 'lead' : 'gold'}">${escapeHtml(c.label)}</span></div>`).join('')
-            : '<span style="color:#6B7280;">Solo lectura</span>';
+            : '<span style="color:var(--radar-muted);">Solo lectura</span>';
 
           return `
             <tr>
               <td style="white-space:nowrap;">
-                <div style="font-weight:700; color:#FFFFFF;">${escapeHtml(formatChileStamp(s.startedAt))}</div>
+                <div style="font-weight:700; color:var(--radar-ink);">${escapeHtml(formatChileStamp(s.startedAt))}</div>
                 <div style="margin-top:3px; display:flex; gap:4px;">
                   ${isRecent ? '<span class="an-badge lead">ACTIVO</span>' : ''}
                   ${s.isReturning ? '<span class="an-badge gold">RECURRENTE</span>' : ''}
                 </div>
               </td>
               <td>
-                <div style="font-weight:700; color:#FFFFFF;">${escapeHtml(s.cityName)}</div>
-                <div style="font-size:10.5px; color:#9CA3AF;">${escapeHtml(s.regionName)} · ${escapeHtml(s.deviceType)} (${escapeHtml(s.browserName)})</div>
+                <div style="font-weight:700; color:var(--radar-ink);">${escapeHtml(s.cityName)}</div>
+                <div style="font-size:10.5px; color:var(--radar-muted);">${escapeHtml(s.regionName)} · ${escapeHtml(s.deviceType)} (${escapeHtml(s.browserName)})</div>
               </td>
               <td>
                 <span class="an-badge ${getSourceBadgeClass(s.sourceCategory)}">${escapeHtml(s.sourceName)}</span>
-                ${s.referrerHost ? `<div style="font-size:10px; color:#9CA3AF; margin-top:3px;">${escapeHtml(s.referrerHost)}</div>` : ''}
-                ${utmTags ? `<div style="font-size:10px; color:#DCCBAE; margin-top:2px;">UTM: ${escapeHtml(utmTags)}</div>` : ''}
+                ${s.referrerHost ? `<div style="font-size:10px; color:var(--radar-muted); margin-top:3px;">${escapeHtml(s.referrerHost)}</div>` : ''}
+                ${utmTags ? `<div style="font-size:10px; color:var(--radar-gold); margin-top:2px;">UTM: ${escapeHtml(utmTags)}</div>` : ''}
               </td>
-              <td style="font-family:monospace; font-size:10.5px; color:#D1D5DB; max-width:210px;">
+              <td style="font-family:monospace; font-size:10.5px; color:var(--radar-soft); max-width:210px;">
                 ${escapeHtml(journeyStr)}
               </td>
               <td style="white-space:nowrap;">
-                <strong style="color:#DCCBAE;">${formatDurationShort(s.totalDurationSec)}</strong>
-                <div style="font-size:10.5px; color:#9CA3AF;">Scroll ${s.maxScrollPct}%</div>
+                <strong style="color:var(--radar-gold);">${formatDurationShort(s.totalDurationSec)}</strong>
+                <div style="font-size:10.5px; color:var(--radar-muted);">Scroll ${s.maxScrollPct}%</div>
               </td>
               <td>${convHtml}</td>
             </tr>
@@ -4465,7 +5068,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
           renderSourcesPanel([], []);
           renderGeoList();
           renderPagesAndHeatmap([], [], []);
-          document.getElementById('an-sessions-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#FBBF24; padding:22px;">Ejecuta el SQL en Supabase para comenzar a ver visitas en vivo.</td></tr>';
+          document.getElementById('an-sessions-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#D97706; padding:22px; font-weight:600;">Ejecuta el SQL en Supabase para comenzar a ver visitas en vivo.</td></tr>';
           return;
         }
 
@@ -4576,13 +5179,13 @@ alter table public.australdrone_analytics_events enable row level security;`;
         host.innerHTML = filtered.slice(0, 60).map((r) => {
           const isOpp = r.impressions >= 3 && r.clicks === 0;
           return `
-            <div style="display:flex; justify-content:space-between; gap:6px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-              <span style="color:#FFFFFF; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.query)}</span>
+            <div style="display:flex; justify-content:space-between; gap:6px; padding:5px 0; border-bottom:1px solid var(--radar-card-border);">
+              <span style="color:var(--radar-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.query)}</span>
               <span style="white-space:nowrap;">
-                <strong style="color:${r.clicks > 0 ? '#34D399' : '#9CA3AF'};">${r.clicks}c</strong> ·
-                <span style="color:#DCCBAE;">${r.impressions}i</span>
+                <strong style="color:${r.clicks > 0 ? 'var(--radar-green)' : 'var(--radar-muted)'};">${r.clicks}c</strong> ·
+                <span style="color:var(--radar-gold);">${r.impressions}i</span>
                 ${r.position ? ` · #${r.position.toFixed(1)}` : ''}
-                ${isOpp ? ' <span class="an-badge warn" style="padding:1px 5px; font-size:9px;">Mejorar CTR</span>' : ''}
+                ${isOpp ? ' <span class="an-badge gold" style="padding:1px 5px; font-size:9px;">Mejorar CTR</span>' : ''}
               </span>
             </div>
           `;
@@ -4594,18 +5197,18 @@ alter table public.australdrone_analytics_events enable row level security;`;
         const box = document.getElementById('an-audit-result');
         if (!box) return;
         if (btn) { btn.disabled = true; btn.textContent = 'Escaneando...'; }
-        box.innerHTML = '<div style="color:#9CA3AF;">Consultando páginas en vivo en australdrone.cl...</div>';
+        box.innerHTML = '<div style="color:var(--radar-muted);">Consultando páginas en vivo en australdrone.cl...</div>';
         try {
           const data = await apiFetch('seo_audit');
           const pagesHtml = (data.pages || []).map((p) => {
             const ok = p.status === 200 && p.hasTracker && p.jsonLdValid > 0 && p.geoRegion === 'CL';
             return `
-              <div style="padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); margin-bottom:6px;">
+              <div style="padding:6px 8px; border-radius:8px; background:var(--radar-row-bg); border:1px solid var(--radar-card-border); margin-bottom:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="color:#FFFFFF; font-family:monospace;">${escapeHtml(p.path)}</strong>
+                  <strong style="color:var(--radar-ink); font-family:monospace;">${escapeHtml(p.path)}</strong>
                   <span class="an-badge ${ok ? 'lead' : 'gold'}">${p.status === 200 ? '200 OK' : 'Err ' + p.status} · GEO: ${escapeHtml(p.geoRegion || '-')}</span>
                 </div>
-                <div style="font-size:10px; color:#9CA3AF; margin-top:3px;">
+                <div style="font-size:10px; color:var(--radar-muted); margin-top:3px;">
                   Schema JSON-LD: ${p.jsonLdValid}/${p.jsonLdCount} · Tracker: ${p.hasTracker ? 'Activo' : 'Falta'} · Title: ${p.titleLen || 0} car.
                 </div>
               </div>
@@ -5687,6 +6290,12 @@ alter table public.australdrone_analytics_events enable row level security;`;
           reader.readAsText(file);
           e.target.value = '';
         });
+
+        syncThemeButtons();
+        document.getElementById('btn-theme-light').addEventListener('click', () => setAdminTheme('light'));
+        document.getElementById('btn-theme-night').addEventListener('click', () => setAdminTheme('night'));
+        document.getElementById('btn-login-theme-light').addEventListener('click', () => setAdminTheme('light'));
+        document.getElementById('btn-login-theme-night').addEventListener('click', () => setAdminTheme('night'));
 
         document.getElementById('tab-mode-quotes').addEventListener('click', () => switchWorkspaceTab('quotes'));
         document.getElementById('tab-mode-analytics').addEventListener('click', () => switchWorkspaceTab('analytics'));
