@@ -210,6 +210,19 @@ function normalizeChileRegion(countryCode, regionCode) {
 const CLARITY_ID_RE = /^[a-z0-9_-]{6,32}$/i;
 let clarityCache = { id: '', expiresAt: 0 };
 
+function buildSupabaseHeaders(serviceKey, extra = {}) {
+  const key = String(serviceKey || '').trim();
+  const headers = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    ...extra,
+  };
+  if (!key.startsWith('sb_secret_')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 async function getClarityProjectId() {
   const envId = safeStr(process.env.CLARITY_PROJECT_ID || '', 40);
   const now = Date.now();
@@ -218,19 +231,15 @@ async function getClarityProjectId() {
   }
 
   let resolved = CLARITY_ID_RE.test(envId) ? envId : '';
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_KEY;
+  const url = String(process.env.SUPABASE_URL || '').trim();
+  const key = String(process.env.SUPABASE_SERVICE_KEY || '').trim();
   if (url && key) {
     try {
       const table = process.env.SUPABASE_QUOTES_TABLE || 'australdrone_quotes';
       const base = url.replace(/\/+$/, '');
       const resp = await fetch(`${base}/rest/v1/${table}?id=eq.__ad_radar_settings__&select=payload&limit=1`, {
         method: 'GET',
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          'Content-Type': 'application/json',
-        },
+        headers: buildSupabaseHeaders(key),
         signal: AbortSignal.timeout(2500),
       });
       if (resp.ok) {
@@ -249,8 +258,8 @@ async function getClarityProjectId() {
 }
 
 async function insertAnalyticsRow(row) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_KEY;
+  const url = String(process.env.SUPABASE_URL || '').trim();
+  const key = String(process.env.SUPABASE_SERVICE_KEY || '').trim();
   if (!url || !key) {
     return { saved: false, reason: 'supabase_not_configured' };
   }
@@ -258,12 +267,7 @@ async function insertAnalyticsRow(row) {
   const base = url.replace(/\/+$/, '');
   const resp = await fetch(`${base}/rest/v1/${table}`, {
     method: 'POST',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
+    headers: buildSupabaseHeaders(key, { Prefer: 'return=minimal' }),
     body: JSON.stringify(row),
   });
 

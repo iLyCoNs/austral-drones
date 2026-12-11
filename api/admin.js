@@ -851,20 +851,28 @@ const PRESETS = [
   },
 ];
 
+function buildSupabaseHeaders(serviceKey, prefer) {
+  const key = String(serviceKey || '').trim();
+  const headers = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    Prefer: prefer || 'return=representation',
+  };
+  if (!key.startsWith('sb_secret_')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 async function supabaseRequest(path, options = {}) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_KEY;
+  const url = String(process.env.SUPABASE_URL || '').trim();
+  const key = String(process.env.SUPABASE_SERVICE_KEY || '').trim();
   if (!url || !key) return null;
 
   const base = url.replace(/\/+$/, '');
   const resp = await fetch(`${base}/rest/v1/${path}`, {
     method: options.method || 'GET',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-      Prefer: options.prefer || 'return=representation',
-    },
+    headers: buildSupabaseHeaders(key, options.prefer),
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
 
