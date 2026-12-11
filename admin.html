@@ -3329,6 +3329,21 @@
         }
       });
 
+      function bindThemeControls() {
+        syncThemeButtons();
+        [
+          ['btn-theme-light', 'light'],
+          ['btn-theme-night', 'night'],
+          ['btn-login-theme-light', 'light'],
+          ['btn-login-theme-night', 'night'],
+        ].forEach(([id, mode]) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', () => setAdminTheme(mode));
+        });
+      }
+
+      bindThemeControls();
+
       window.__AD_READY = true;
 
       // Auto-restaurar sesión activa
@@ -6292,10 +6307,6 @@ alter table public.australdrone_analytics_events enable row level security;`;
         });
 
         syncThemeButtons();
-        document.getElementById('btn-theme-light').addEventListener('click', () => setAdminTheme('light'));
-        document.getElementById('btn-theme-night').addEventListener('click', () => setAdminTheme('night'));
-        document.getElementById('btn-login-theme-light').addEventListener('click', () => setAdminTheme('light'));
-        document.getElementById('btn-login-theme-night').addEventListener('click', () => setAdminTheme('night'));
 
         document.getElementById('tab-mode-quotes').addEventListener('click', () => switchWorkspaceTab('quotes'));
         document.getElementById('tab-mode-analytics').addEventListener('click', () => switchWorkspaceTab('analytics'));
