@@ -1583,6 +1583,94 @@
       gap: 12px;
     }
 
+    .an-tool-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .an-comp-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .an-comp-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .an-psi-card {
+      background: var(--radar-row-bg);
+      border: 1px solid var(--radar-card-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .an-psi-gauges {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 640px) {
+      .an-psi-gauges {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .an-psi-metric {
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid var(--radar-card-border);
+      background: var(--radar-card-bg);
+    }
+
+    .an-psi-score {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .an-psi-score.good { color: #10B981; }
+    .an-psi-score.avg { color: #F59E0B; }
+    .an-psi-score.poor { color: #EF4444; }
+
+    .an-psi-name {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--radar-muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .an-insight-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--radar-row-bg);
+      border: 1px solid var(--radar-card-border);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--radar-soft);
+    }
+
+    .an-insight-list {
+      margin: 5px 0 0 16px;
+      padding: 0;
+    }
+
+    .an-insight-list li {
+      margin-bottom: 3px;
+    }
+
     /* ==================== TEMA DUAL: BLANCO vs GRIS NOCHE (INCL. DOCK HEADER) ==================== */
     :root {
       --radar-bg: radial-gradient(circle at 12% 8%, rgba(220, 203, 174, 0.16), transparent 42%), #F8FAFC;
@@ -2949,8 +3037,78 @@
               <span class="an-card-title">Auditoría Técnica En Vivo</span>
               <button id="btn-run-seo-audit" type="button" class="an-btn emerald" style="padding:4px 9px; font-size:10.5px;">Escanear Sitio Ahora</button>
             </div>
-            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:8px; line-height:1.4;">Verifica en vivo <code style="color:var(--radar-gold);">meta geo.region</code>, <code style="color:var(--radar-gold);">canonical</code>, JSON-LD, <code style="color:var(--radar-gold);">llms.txt</code>, <code style="color:var(--radar-gold);">sitemap.xml</code> y que <code style="color:var(--radar-green);">ad-tracker.js</code> esté activo.</p>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:8px; line-height:1.4;">Verifica en vivo <code style="color:var(--radar-gold);">meta geo.region</code>, <code style="color:var(--radar-gold);">canonical</code>, JSON-LD, <code style="color:var(--radar-gold);">llms.txt</code>, bots IA y <code style="color:var(--radar-green);">ad-tracker.js</code>.</p>
             <div id="an-audit-result" style="max-height:230px; overflow-y:auto; font-size:11px; color:var(--radar-soft);">Presiona <strong>Escanear Sitio Ahora</strong> para inspeccionar producción en vivo.</div>
+          </div>
+        </div>
+
+        <!-- Comparador en Vivo vs. Competidores + Google PageSpeed Insights -->
+        <div class="an-card" style="margin-bottom:14px;">
+          <div class="an-card-head">
+            <div>
+              <span class="an-card-title">Comparador SEO · GEO · LLM &amp; Google PageSpeed vs. Competencia</span>
+              <div style="font-size:11px; color:var(--radar-muted); margin-top:2px;">Contrasta en vivo tu página frente a cualquier competidor (corredora, agencia o portal) + Core Web Vitals reales de Google Lighthouse.</div>
+            </div>
+            <span class="an-badge llm" id="an-psi-key-badge">Google PSI</span>
+          </div>
+
+          <div class="an-tool-controls">
+            <select id="an-comp-own-page" class="an-dark-select" title="Página propia a comparar">
+              <option value="/">Nuestra Home (/)</option>
+              <option value="/ai-solutions.html">AI Solutions &amp; Webs</option>
+              <option value="/masterplan360.html">MasterPlan 360°</option>
+              <option value="/agenda.html">Agenda Clima</option>
+            </select>
+            <input id="an-comp-url" type="url" class="an-dark-input" style="flex:1; min-width:240px;" placeholder="Pega URL competidor (ej. https://corredoraejemplo.cl)">
+            <select id="an-psi-strategy" class="an-dark-select" title="Dispositivo PageSpeed">
+              <option value="mobile">Móvil (Google Mobile-First)</option>
+              <option value="desktop">Escritorio (Desktop)</option>
+            </select>
+            <button id="btn-run-comp" type="button" class="an-btn gold">Comparar SEO · GEO · LLM</button>
+            <button id="btn-run-psi" type="button" class="an-btn emerald">Medir PageSpeed / Web Vitals</button>
+          </div>
+
+          <div id="an-comp-result" style="font-size:11.5px; color:var(--radar-muted);">Ingresa la URL de una competencia y presiona <strong>Comparar SEO · GEO · LLM</strong> para comparar Schema, GEO, <code>llms.txt</code>, acceso a bots IA y velocidad HTML lado a lado.</div>
+          <div id="an-psi-result" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Integraciones Externas: Microsoft Clarity + IndexNow -->
+        <div class="an-grid-2">
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Microsoft Clarity · Video y Mapas de Calor</span>
+              <span class="an-badge gold" id="an-clarity-badge">Sin ID configurado</span>
+            </div>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:10px; line-height:1.45;">
+              Graba sesiones y mapas de calor gratis (clarity.ms). <code style="color:var(--radar-green);">ad-tracker.js</code> etiqueta automáticamente cada video con <code style="color:var(--radar-gold);">intent_plan</code> ($160k / $320k / MasterPlan), <code style="color:var(--radar-gold);">source</code> y <code style="color:var(--radar-gold);">city_geo</code>.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+              <input id="an-clarity-id" type="text" class="an-dark-input" style="flex:1; min-width:170px; font-family:monospace;" placeholder="Project ID de Clarity (ej. q1w2e3r4t5)">
+              <button id="btn-save-clarity" type="button" class="an-btn gold">Guardar ID</button>
+              <a id="an-clarity-open-link" href="https://clarity.microsoft.com/" target="_blank" rel="noopener" class="an-btn" style="text-decoration:none;">Abrir Clarity ↗</a>
+            </div>
+            <div id="an-clarity-status" style="font-size:11px; color:var(--radar-muted);">Al guardarlo en la nube se activa sin volver a subir código al repositorio.</div>
+          </div>
+
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">IndexNow · Indexación Instantánea (Bing + ChatGPT Search)</span>
+              <span class="an-badge lead" id="an-indexnow-badge">Clave activa</span>
+            </div>
+            <p style="font-size:11.5px; color:var(--radar-muted); margin-bottom:10px; line-height:1.45;">
+              Avisa al instante a <strong>Bing, Microsoft Copilot, ChatGPT Search y DuckDuckGo</strong> cada vez que editas precios o páginas (Google sigue usando <code>sitemap.xml</code>).
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+              <select id="an-indexnow-scope" class="an-dark-select" style="flex:1; min-width:190px;">
+                <option value="all">Todas las páginas principales (4 URLs)</option>
+                <option value="/">Solo Home (https://australdrone.cl/)</option>
+                <option value="/ai-solutions.html">Solo AI Solutions (/ai-solutions.html)</option>
+                <option value="/masterplan360.html">Solo MasterPlan 360° (/masterplan360.html)</option>
+                <option value="/agenda.html">Solo Agenda Clima (/agenda.html)</option>
+              </select>
+              <button id="btn-send-indexnow" type="button" class="an-btn emerald">Notificar Cambios (IndexNow)</button>
+            </div>
+            <div id="an-indexnow-result" style="font-size:11px; color:var(--radar-muted);">Archivo verificador: <code style="color:var(--radar-gold);">8958514e013534f5a4a2b1d16fb80d4c.txt</code></div>
           </div>
         </div>
       </div>
@@ -3022,6 +3180,7 @@
         analyticsSessMode: 'all',
         analyticsData: null,
         gscCsvRows: [],
+        radarSettings: { clarityProjectId: '', claritySource: 'none', hasPageSpeedKey: false, indexNowKey: '8958514e013534f5a4a2b1d16fb80d4c' },
       };
 
       function buildApiEndpoint(actionQuery) {
@@ -3245,12 +3404,14 @@
         } else if (STATE.token) {
           headers['Authorization'] = `Bearer ${STATE.token}`;
         }
+        const method = options.method || (options.body ? 'POST' : 'GET');
+        const query = options.query || (method === 'GET' ? (action.startsWith('action=') ? action : `action=${action}`) : '');
         if (options.body) {
           headers['Content-Type'] = 'application/json';
         }
 
-        const resp = await fetch(buildApiEndpoint(options.query || ''), {
-          method: options.method || 'POST',
+        const resp = await fetch(buildApiEndpoint(query), {
+          method,
           headers,
           body: options.body ? JSON.stringify({ action, ...options.body }) : undefined,
         });
@@ -3267,6 +3428,7 @@
           const err = new Error(data.error || `Error HTTP ${resp.status}`);
           err.status = resp.status;
           err.code = data.code;
+          err.data = data;
           throw err;
         }
         return data;
@@ -3275,6 +3437,9 @@
       async function handleAuthSuccess(data) {
         STATE.token = data.token;
         STATE.workspace = data.workspace;
+        if (data.workspace && data.workspace.radarSettings) {
+          STATE.radarSettings = { ...STATE.radarSettings, ...data.workspace.radarSettings };
+        }
         sessionStorage.setItem(STORAGE_KEYS.SESSION_TOKEN, data.token);
 
         // Combinar historial local + cloud si existe Supabase
@@ -4755,6 +4920,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
           updateSelfIgnoreButton();
           updateUtmPreview();
           loadGscCsvFromStorage();
+          syncRadarSettingsUI();
           if (!STATE.analyticsData) loadAnalyticsDashboard();
         }
       }
@@ -4775,7 +4941,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
         }
         try {
           const qs = `days=${encodeURIComponent(STATE.analyticsDays)}&page=${encodeURIComponent(STATE.analyticsPage)}&source=${encodeURIComponent(STATE.analyticsSource)}`;
-          const data = await apiFetch(`analytics_dashboard&${qs}`);
+          const data = await apiFetch('analytics_dashboard', { method: 'GET', query: `action=analytics_dashboard&${qs}` });
           STATE.analyticsData = data;
           renderAnalyticsDashboard(data);
         } catch (err) {
@@ -5048,6 +5214,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
               <td>
                 <div style="font-weight:700; color:var(--radar-ink);">${escapeHtml(s.cityName)}</div>
                 <div style="font-size:10.5px; color:var(--radar-muted);">${escapeHtml(s.regionName)} · ${escapeHtml(s.deviceType)} (${escapeHtml(s.browserName)})</div>
+                ${(STATE.radarSettings && STATE.radarSettings.clarityProjectId && s.visitorId) ? `<div style="font-size:9.5px; color:var(--radar-muted); margin-top:2px; font-family:monospace;">Clarity ID: ${escapeHtml(s.visitorId)}</div>` : ''}
               </td>
               <td>
                 <span class="an-badge ${getSourceBadgeClass(s.sourceCategory)}">${escapeHtml(s.sourceName)}</span>
@@ -5069,6 +5236,10 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
       function renderAnalyticsDashboard(data) {
         STATE.analyticsData = data;
+        if (data && data.radarSettings) {
+          STATE.radarSettings = { ...STATE.radarSettings, ...data.radarSettings };
+          syncRadarSettingsUI();
+        }
         const setupBanner = document.getElementById('an-setup-banner');
         const setupReason = document.getElementById('an-setup-reason');
         if (setupBanner) {
@@ -5214,14 +5385,14 @@ alter table public.australdrone_analytics_events enable row level security;`;
         if (btn) { btn.disabled = true; btn.textContent = 'Escaneando...'; }
         box.innerHTML = '<div style="color:var(--radar-muted);">Consultando páginas en vivo en australdrone.cl...</div>';
         try {
-          const data = await apiFetch('seo_audit');
+          const data = await apiFetch('seo_audit', { method: 'GET', query: 'action=seo_audit' });
           const pagesHtml = (data.pages || []).map((p) => {
             const ok = p.status === 200 && p.hasTracker && p.jsonLdValid > 0 && p.geoRegion === 'CL';
             return `
               <div style="padding:6px 8px; border-radius:8px; background:var(--radar-row-bg); border:1px solid var(--radar-card-border); margin-bottom:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <strong style="color:var(--radar-ink); font-family:monospace;">${escapeHtml(p.path)}</strong>
-                  <span class="an-badge ${ok ? 'lead' : 'gold'}">${p.status === 200 ? '200 OK' : 'Err ' + p.status} · GEO: ${escapeHtml(p.geoRegion || '-')}</span>
+                  <span class="an-badge ${ok ? 'lead' : 'gold'}">${p.status === 200 ? '200 OK' : 'Err ' + p.status} · GEO: ${escapeHtml(p.geoRegion || '-')} · ${p.responseMs || 0}ms</span>
                 </div>
                 <div style="font-size:10px; color:var(--radar-muted); margin-top:3px;">
                   Schema JSON-LD: ${p.jsonLdValid}/${p.jsonLdCount} · Tracker: ${p.hasTracker ? 'Activo' : 'Falta'} · Title: ${p.titleLen || 0} car.
@@ -5235,11 +5406,304 @@ alter table public.australdrone_analytics_events enable row level security;`;
             <span class="an-badge ${info.status === 200 ? 'lead' : 'gold'}">${escapeHtml(name)}: ${info.status}${info.allowsLlmBots ? ' · LLMs OK' : ''}${info.lastmods && info.lastmods[0] ? ' · ' + escapeHtml(info.lastmods[0]) : ''}</span>
           `).join(' ');
 
-          box.innerHTML = `${pagesHtml}<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${fHtml}</div>`;
+          const policy = files['robots.txt'] && files['robots.txt'].aiPolicy ? files['robots.txt'].aiPolicy : null;
+          const botsHtml = policy
+            ? `<div style="margin-top:6px; font-size:10px; color:var(--radar-muted);">Bots IA en robots.txt: ${Object.entries(policy).map(([bot, st]) => `<strong style="color:${st === 'blocked' ? '#EF4444' : 'var(--radar-green)'};">${escapeHtml(bot)} (${st === 'blocked' ? 'bloqueado' : 'permitido'})</strong>`).join(' · ')}</div>`
+            : '';
+
+          box.innerHTML = `${pagesHtml}<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${fHtml}</div>${botsHtml}`;
         } catch (err) {
-          box.innerHTML = `<div style="color:#F87171;">${escapeHtml(err && err.message ? err.message : 'Error ejecutando auditoría')}</div>`;
+          box.innerHTML = `<div style="color:#EF4444;">${escapeHtml(err && err.message ? err.message : 'Error ejecutando auditoría')}</div>`;
         } finally {
           if (btn) { btn.disabled = false; btn.textContent = 'Escanear Sitio Ahora'; }
+        }
+      }
+
+      function renderLastIndexNowStatus() {
+        const host = document.getElementById('an-indexnow-result');
+        if (!host) return;
+        let saved = null;
+        try {
+          saved = JSON.parse(localStorage.getItem('ad_indexnow_last_v1') || 'null');
+        } catch (_) { saved = null; }
+        const keyTxt = (STATE.radarSettings && STATE.radarSettings.indexNowKey) || '8958514e013534f5a4a2b1d16fb80d4c';
+        if (!saved) {
+          host.innerHTML = `Archivo verificador: <a href="https://australdrone.cl/${escapeHtml(keyTxt)}.txt" target="_blank" rel="noopener" style="color:var(--radar-gold);">${escapeHtml(keyTxt)}.txt ↗</a>`;
+          return;
+        }
+        host.innerHTML = `
+          <div><span class="an-badge ${saved.ok ? 'lead' : 'gold'}">Último envío: HTTP ${saved.httpStatus || '-'} · ${escapeHtml(formatChileStamp(saved.submittedAt))}</span> (${saved.count || 0} URLs · Clave en web: ${saved.keyFileVerified ? 'Verificada' : 'Pendiente deploy'})</div>
+          <div style="margin-top:4px; color:var(--radar-muted);">Motores cubiertos: ${escapeHtml((saved.engines || []).join(', '))}</div>
+        `;
+      }
+
+      function syncRadarSettingsUI() {
+        const rs = STATE.radarSettings || {};
+        const cid = rs.clarityProjectId || '';
+        const input = document.getElementById('an-clarity-id');
+        if (input && document.activeElement !== input) input.value = cid;
+        const badge = document.getElementById('an-clarity-badge');
+        if (badge) {
+          badge.className = `an-badge ${cid ? 'lead' : 'gold'}`;
+          badge.textContent = cid ? `Activo (${cid})` : 'Sin ID configurado';
+        }
+        const link = document.getElementById('an-clarity-open-link');
+        if (link) {
+          link.href = cid ? `https://clarity.microsoft.com/projects/view/${encodeURIComponent(cid)}/impressions` : 'https://clarity.microsoft.com/';
+        }
+        const st = document.getElementById('an-clarity-status');
+        if (st) {
+          st.textContent = cid
+            ? `Clarity activo vía ${rs.claritySource === 'env' ? 'variable Vercel' : 'nube Supabase'}. Filtra grabaciones en Clarity por Custom Tag "intent_plan", "source" o "city_geo".`
+            : 'Crea un proyecto gratis en clarity.ms, pega tu Project ID aquí y presiona Guardar ID para activarlo sin redeploy.';
+        }
+        const psiBadge = document.getElementById('an-psi-key-badge');
+        if (psiBadge) {
+          psiBadge.className = `an-badge ${rs.hasPageSpeedKey ? 'lead' : 'llm'}`;
+          psiBadge.textContent = rs.hasPageSpeedKey ? 'Google PSI · API Key Activa' : 'Google PSI · Cuota Pública';
+        }
+        renderLastIndexNowStatus();
+      }
+
+      async function saveClaritySettingsUI() {
+        const input = document.getElementById('an-clarity-id');
+        const btn = document.getElementById('btn-save-clarity');
+        if (!input) return;
+        const val = input.value.trim();
+        if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
+        try {
+          const res = await apiFetch('save_radar_settings', { method: 'POST', body: { clarityProjectId: val } });
+          STATE.radarSettings = {
+            ...STATE.radarSettings,
+            clarityProjectId: res.clarityProjectId || '',
+            claritySource: res.claritySource || 'none',
+          };
+          syncRadarSettingsUI();
+          showToast(val ? `Microsoft Clarity (${val}) activado en producción.` : 'Microsoft Clarity desactivado.');
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Error guardando ID de Clarity.');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Guardar ID'; }
+        }
+      }
+
+      async function submitIndexNowUI() {
+        const btn = document.getElementById('btn-send-indexnow');
+        const scope = document.getElementById('an-indexnow-scope')?.value || 'all';
+        const host = document.getElementById('an-indexnow-result');
+        const payload = scope === 'all' ? {} : { urls: [`https://australdrone.cl${scope}`] };
+        if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
+        if (host) host.innerHTML = '<span style="color:var(--radar-muted);">Notificando a api.indexnow.org...</span>';
+        try {
+          const res = await apiFetch('indexnow_submit', { method: 'POST', body: payload });
+          const record = {
+            ok: Boolean(res.ok),
+            httpStatus: res.httpStatus,
+            submittedAt: res.submittedAt || new Date().toISOString(),
+            count: (res.submittedUrls || []).length,
+            keyFileVerified: Boolean(res.keyFileVerified),
+            engines: res.engines || [],
+          };
+          try { localStorage.setItem('ad_indexnow_last_v1', JSON.stringify(record)); } catch (_) {}
+          renderLastIndexNowStatus();
+          showToast(res.message || 'Notificación IndexNow enviada.');
+        } catch (err) {
+          if (host) host.innerHTML = `<span style="color:#EF4444;">${escapeHtml(err && err.message ? err.message : 'Error enviando IndexNow')}</span>`;
+          showToast(err && err.message ? err.message : 'Error en IndexNow.');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Notificar Cambios (IndexNow)'; }
+        }
+      }
+
+      function buildCompareRow(label, ownVal, compVal) {
+        return `
+          <tr>
+            <td style="font-weight:700; color:var(--radar-ink);">${escapeHtml(label)}</td>
+            <td style="color:var(--radar-soft);">${ownVal}</td>
+            <td style="color:var(--radar-soft);">${compVal}</td>
+          </tr>
+        `;
+      }
+
+      async function runCompetitorCompareUI() {
+        const ownPath = document.getElementById('an-comp-own-page')?.value || '/';
+        const compUrl = (document.getElementById('an-comp-url')?.value || '').trim();
+        const box = document.getElementById('an-comp-result');
+        const btn = document.getElementById('btn-run-comp');
+        if (!compUrl) {
+          showToast('Pega la URL de un competidor para comparar.');
+          document.getElementById('an-comp-url')?.focus();
+          return;
+        }
+        if (btn) { btn.disabled = true; btn.textContent = 'Comparando...'; }
+        if (box) box.innerHTML = '<div style="padding:10px; color:var(--radar-muted);">Analizando HTML, GEO, Schema JSON-LD, robots.txt y llms.txt en ambos dominios...</div>';
+
+        try {
+          const data = await apiFetch('competitor_compare', { method: 'POST', body: { ownPath, competitorUrl: compUrl } });
+          const o = data.own || {};
+          const c = data.competitor || {};
+          const os = o.signals || {};
+          const cs = c.signals || {};
+          const of = o.files || {};
+          const cf = c.files || {};
+          const oScore = (o.score && o.score.score) || 0;
+          const cScore = (c.score && c.score.score) || 0;
+
+          const fmtBots = (f) => {
+            const p = f['robots.txt'] && f['robots.txt'].aiPolicy;
+            if (!p) return '<span class="an-badge">Sin robots.txt</span>';
+            const blocked = Object.entries(p).filter(([, st]) => st === 'blocked').map(([b]) => b);
+            return blocked.length === 0
+              ? '<span class="an-badge lead">Todos permitidos</span>'
+              : `<span class="an-badge gold">Bloquea: ${escapeHtml(blocked.join(', '))}</span>`;
+          };
+
+          const tableHtml = `
+            <div style="overflow-x:auto; border:1px solid var(--radar-card-border); border-radius:12px;">
+              <table class="an-table">
+                <thead>
+                  <tr>
+                    <th>Criterio SEO · GEO · LLM</th>
+                    <th>AustralDrone (${escapeHtml(os.path || '/')})</th>
+                    <th>Competidor (${escapeHtml(cs.host || compUrl)})</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${buildCompareRow('Puntaje Global', `<span class="an-badge ${oScore >= cScore ? 'lead' : 'gold'}">${oScore} / 100</span>`, `<span class="an-badge ${cScore > oScore ? 'lead' : 'direct'}">${cScore} / 100</span>`)}
+                  ${buildCompareRow('HTTP & Respuesta HTML', `${os.status} · <strong>${os.responseMs}ms</strong> · ${os.htmlKb} KB`, `${cs.status} · <strong>${cs.responseMs}ms</strong> · ${cs.htmlKb} KB`)}
+                  ${buildCompareRow('Title (longitud)', `${escapeHtml((os.title || '-').slice(0, 58))} <span style="color:var(--radar-muted);">(${os.titleLen}c)</span>`, `${escapeHtml((cs.title || '-').slice(0, 58))} <span style="color:var(--radar-muted);">(${cs.titleLen}c)</span>`)}
+                  ${buildCompareRow('Meta Description', `${os.descriptionLen >= 80 ? '<span class="an-badge lead">OK</span>' : '<span class="an-badge gold">Corta</span>'} ${os.descriptionLen} car.`, `${cs.descriptionLen >= 80 ? '<span class="an-badge lead">OK</span>' : '<span class="an-badge gold">Débil</span>'} ${cs.descriptionLen} car.`)}
+                  ${buildCompareRow('H1 / Canonical / Móvil', `H1:${os.h1Count} · Canon:${os.canonical ? 'Sí' : 'No'} · VP:${os.hasViewport ? 'Sí' : 'No'}`, `H1:${cs.h1Count} · Canon:${cs.canonical ? 'Sí' : 'No'} · VP:${cs.hasViewport ? 'Sí' : 'No'}`)}
+                  ${buildCompareRow('Schema JSON-LD', `<strong>${os.jsonLdValid}</strong> (${escapeHtml((os.jsonLdTypes || []).join(', ') || '-')})`, `<strong>${cs.jsonLdValid}</strong> (${escapeHtml((cs.jsonLdTypes || []).join(', ') || '-')})`)}
+                  ${buildCompareRow('GEO Tags & Open Graph', `GEO: ${escapeHtml(os.geoRegion || 'No')}${os.geoPlacename ? ' · ' + escapeHtml(os.geoPlacename) : ''} · OG: ${os.hasOgImage ? 'Sí' : 'Parcial'}`, `GEO: ${escapeHtml(cs.geoRegion || 'No')}${cs.geoPlacename ? ' · ' + escapeHtml(cs.geoPlacename) : ''} · OG: ${cs.hasOgImage ? 'Sí' : 'Parcial'}`)}
+                  ${buildCompareRow('Archivo llms.txt', of['llms.txt']?.status === 200 ? `<span class="an-badge lead">200 OK (${of['llms.txt'].bytes} B)</span>` : '<span class="an-badge gold">No existe</span>', cf['llms.txt']?.status === 200 ? `<span class="an-badge lead">200 OK (${cf['llms.txt'].bytes} B)</span>` : '<span class="an-badge direct">No existe</span>')}
+                  ${buildCompareRow('Bots IA (GPT / Perplexity / Claude)', fmtBots(of), fmtBots(cf))}
+                  ${buildCompareRow('Contenido & Términos Clave', `${os.wordCount} pal. · <span style="font-size:10px;">${escapeHtml((os.keySignals || []).join(', ') || '-')}</span>`, `${cs.wordCount} pal. · <span style="font-size:10px;">${escapeHtml((cs.keySignals || []).join(', ') || '-')}</span>`)}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          const advList = (data.advantages || []).length
+            ? data.advantages.map((x) => `<li>${escapeHtml(x)}</li>`).join('')
+            : '<li>Resultados parejos en estructura básica; prueba PageSpeed para comparar rendimiento real.</li>';
+          const gapList = (data.gapsToImprove || []).length
+            ? data.gapsToImprove.map((x) => `<li>${escapeHtml(x)}</li>`).join('')
+            : '<li>Sin brechas críticas detectadas en esta comparación HTML/LLM.</li>';
+
+          if (box) {
+            box.innerHTML = `
+              ${tableHtml}
+              <div class="an-comp-cards">
+                <div class="an-insight-box">
+                  <strong style="color:var(--radar-green);">Dónde Gana AustralDrone</strong>
+                  <ul class="an-insight-list">${advList}</ul>
+                </div>
+                <div class="an-insight-box">
+                  <strong style="color:var(--radar-gold);">Oportunidades / Qué Mejorar</strong>
+                  <ul class="an-insight-list">${gapList}</ul>
+                </div>
+              </div>
+            `;
+          }
+        } catch (err) {
+          if (box) box.innerHTML = `<div style="color:#EF4444; padding:8px;">${escapeHtml(err && err.message ? err.message : 'Error comparando URLs')}</div>`;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Comparar SEO · GEO · LLM'; }
+        }
+      }
+
+      function psiScoreClass(v) {
+        if (typeof v !== 'number') return '';
+        if (v >= 90) return 'good';
+        if (v >= 50) return 'avg';
+        return 'poor';
+      }
+
+      function renderPsiCard(label, targetUrl, resData) {
+        if (!resData || !resData.ok) {
+          const msg = (resData && resData.error) || 'No fue posible medir Google PageSpeed.';
+          return `
+            <div class="an-psi-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="color:var(--radar-ink);">${escapeHtml(label)}</strong>
+                <span class="an-badge gold">Error PSI</span>
+              </div>
+              <div style="font-size:11px; color:#EF4444; margin-bottom:4px;">${escapeHtml(msg)}</div>
+              <div style="font-size:10px; color:var(--radar-muted); font-family:monospace;">${escapeHtml(targetUrl)}</div>
+            </div>
+          `;
+        }
+
+        const sc = resData.scores || {};
+        const tiles = [
+          ['Rendimiento', sc.performance],
+          ['SEO', sc.seo],
+          ['Accesib.', sc.accessibility],
+          ['Prácticas', sc.bestPractices],
+        ].map(([name, val]) => `
+          <div class="an-psi-metric">
+            <div class="an-psi-score ${psiScoreClass(val)}">${typeof val === 'number' ? val : '-'}</div>
+            <div class="an-psi-name">${name}</div>
+          </div>
+        `).join('');
+
+        const lab = resData.lab || {};
+        const field = resData.field;
+        const labLine = [
+          lab.lcp ? `LCP: <strong>${escapeHtml(lab.lcp.display)}</strong>` : '',
+          lab.fcp ? `FCP: <strong>${escapeHtml(lab.fcp.display)}</strong>` : '',
+          lab.cls ? `CLS: <strong>${escapeHtml(lab.cls.display)}</strong>` : '',
+          lab.tbt ? `TBT: <strong>${escapeHtml(lab.tbt.display)}</strong>` : '',
+        ].filter(Boolean).join(' · ');
+
+        const fieldHtml = field
+          ? `<div style="margin-top:6px; font-size:10.5px; color:var(--radar-soft);">CrUX Chrome (28d): <span class="an-badge ${field.overallCategory === 'FAST' ? 'lead' : 'gold'}">${escapeHtml(field.overallCategory)}</span>${field.lcpMs ? ` · LCP ${Math.round(field.lcpMs)}ms` : ''}${field.inpMs ? ` · INP ${Math.round(field.inpMs)}ms` : ''}${typeof field.cls === 'number' ? ` · CLS ${field.cls}` : ''}</div>`
+          : '<div style="margin-top:6px; font-size:10px; color:var(--radar-muted);">CrUX real Chrome: sin volumen suficiente (usando métricas Lab Lighthouse).</div>';
+
+        return `
+          <div class="an-psi-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="color:var(--radar-ink);">${escapeHtml(label)}</strong>
+              <span class="an-badge ${resData.strategy === 'mobile' ? 'llm' : 'direct'}">${resData.strategy === 'mobile' ? 'Móvil' : 'Desktop'}</span>
+            </div>
+            <div style="font-size:10px; color:var(--radar-muted); margin-top:2px; font-family:monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(resData.url || targetUrl)}</div>
+            <div class="an-psi-gauges">${tiles}</div>
+            <div style="font-size:10.5px; color:var(--radar-soft);">${labLine}</div>
+            ${fieldHtml}
+          </div>
+        `;
+      }
+
+      async function runPageSpeedCompareUI() {
+        const ownPath = document.getElementById('an-comp-own-page')?.value || '/';
+        const compUrl = (document.getElementById('an-comp-url')?.value || '').trim();
+        const strategy = document.getElementById('an-psi-strategy')?.value || 'mobile';
+        const btn = document.getElementById('btn-run-psi');
+        const box = document.getElementById('an-psi-result');
+        if (!box) return;
+
+        if (btn) { btn.disabled = true; btn.textContent = 'Midiendo PSI...'; }
+        box.innerHTML = `<div style="padding:10px; font-size:11.5px; color:var(--radar-muted);">Consultando Google PageSpeed Insights v5 (${strategy === 'mobile' ? 'Móvil' : 'Desktop'})... puede demorar 5–10 segundos.</div>`;
+
+        const ownFullUrl = `https://australdrone.cl${ownPath === '/index.html' ? '/' : ownPath}`;
+        const tasks = [
+          { label: `AustralDrone (${ownPath})`, url: ownFullUrl },
+          ...(compUrl ? [{ label: 'Competidor Externo', url: compUrl }] : []),
+        ];
+
+        try {
+          const settled = await Promise.allSettled(
+            tasks.map((t) => apiFetch('pagespeed_check', { method: 'POST', body: { url: t.url, strategy } }))
+          );
+          const cards = settled.map((s, idx) => {
+            const t = tasks[idx];
+            if (s.status === 'fulfilled') return renderPsiCard(t.label, t.url, s.value);
+            return renderPsiCard(t.label, t.url, { ok: false, error: s.reason && s.reason.message ? s.reason.message : 'Error Google PageSpeed' });
+          });
+          box.innerHTML = `<div class="${cards.length > 1 ? 'an-comp-cards' : ''}">${cards.join('')}</div>`;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Medir PageSpeed / Web Vitals'; }
         }
       }
 
@@ -6408,6 +6872,13 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
         document.getElementById('an-gsc-csv-filter').addEventListener('input', renderGscCsvTable);
         document.getElementById('btn-run-seo-audit').addEventListener('click', runSeoAuditUI);
+        document.getElementById('btn-run-comp').addEventListener('click', runCompetitorCompareUI);
+        document.getElementById('btn-run-psi').addEventListener('click', runPageSpeedCompareUI);
+        document.getElementById('btn-save-clarity').addEventListener('click', saveClaritySettingsUI);
+        document.getElementById('btn-send-indexnow').addEventListener('click', submitIndexNowUI);
+        document.getElementById('an-comp-url').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); runCompetitorCompareUI(); }
+        });
 
         document.getElementById('btn-logout').addEventListener('click', () => {
           STATE.token = '';

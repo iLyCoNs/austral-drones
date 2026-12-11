@@ -1,8 +1,19 @@
 'use strict';
 
 const crypto = require('crypto');
+const dns = require('dns').promises;
+const net = require('net');
 
 const SESSION_TTL_SECONDS = 12 * 3600;
+const INDEXNOW_KEY = String(process.env.INDEXNOW_KEY || '8958514e013534f5a4a2b1d16fb80d4c').trim();
+const RADAR_SETTINGS_ID = '__ad_radar_settings__';
+const CLARITY_ID_RE = /^[a-z0-9_-]{6,32}$/i;
+const PUBLIC_SITE_PAGES = [
+  { path: '/', url: 'https://australdrone.cl/', expectedGeo: 'CL' },
+  { path: '/masterplan360.html', url: 'https://australdrone.cl/masterplan360.html', expectedGeo: 'CL' },
+  { path: '/ai-solutions.html', url: 'https://australdrone.cl/ai-solutions.html', expectedGeo: 'CL' },
+  { path: '/agenda.html', url: 'https://australdrone.cl/agenda.html', expectedGeo: 'CL' },
+];
 
 const ALLOWED_ORIGINS = new Set([
   'https://australdrone.cl',
@@ -874,12 +885,87 @@ async function fetchCloudQuotes() {
   try {
     const rows = await supabaseRequest(`${table}?select=id,quote_number,client_name,total_clp,payload,updated_at&order=updated_at.desc&limit=100`);
     const quotes = Array.isArray(rows)
-      ? rows.map((r) => ({ ...(r.payload || {}), id: r.id, updatedAt: r.updated_at }))
+      ? rows
+          .filter((r) => !String(r.id || '').startsWith('__'))
+          .map((r) => ({ ...(r.payload || {}), id: r.id, updatedAt: r.updated_at }))
       : [];
     return { storageMode: 'supabase', quotes };
   } catch (err) {
     return { storageMode: 'local', cloudWarning: err.message, quotes: [] };
   }
+}
+
+async function fetchRadarSettings() {
+  const envClarity = String(process.env.CLARITY_PROJECT_ID || '').trim();
+  const fallbackClarity = CLARITY_ID_RE.test(envClarity) ? envClarity : '';
+  const hasPsiKey = Boolean(String(process.env.PAGESPEED_API_KEY || '').trim());
+  const baseMeta = {
+    clarityProjectId: fallbackClarity,
+    claritySource: fallbackClarity ? 'env' : 'none',
+    indexNowKey: INDEXNOW_KEY,
+    hasPageSpeedKey: hasPsiKey,
+    storageMode: process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY ? 'supabase' : 'local',
+  };
+
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
+    return baseMeta;
+  }
+
+  try {
+    const table = process.env.SUPABASE_QUOTES_TABLE || 'australdrone_quotes';
+    const rows = await supabaseRequest(`${table}?id=eq.${encodeURIComponent(RADAR_SETTINGS_ID)}&select=payload,updated_at&limit=1`);
+    if (Array.isArray(rows) && rows[0] && rows[0].payload) {
+      const p = rows[0].payload;
+      const savedId = String(p.clarityProjectId || '').trim();
+      const validSaved = CLARITY_ID_RE.test(savedId) ? savedId : '';
+      return {
+        ...baseMeta,
+        clarityProjectId: validSaved,
+        claritySource: validSaved ? 'supabase' : 'none',
+        updatedAt: rows[0].updated_at || p.updatedAt || null,
+      };
+    }
+  } catch (_) {}
+
+  return baseMeta;
+}
+
+async function saveRadarSettings({ clarityProjectId }) {
+  const cleanId = String(clarityProjectId || '').trim();
+  if (cleanId && !CLARITY_ID_RE.test(cleanId)) {
+    throw new Error('ID de Microsoft Clarity inválido (usa entre 6 y 32 caracteres alfanuméricos).');
+  }
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
+    throw new Error('Configura SUPABASE_URL y SUPABASE_SERVICE_KEY en Vercel para guardar en la nube.');
+  }
+
+  const table = process.env.SUPABASE_QUOTES_TABLE || 'australdrone_quotes';
+  const nowIso = new Date().toISOString();
+  const row = {
+    id: RADAR_SETTINGS_ID,
+    quote_number: '__RADAR_CONFIG__',
+    client_name: 'Radar SEO · GEO · LLM Settings',
+    total_clp: 0,
+    payload: {
+      clarityProjectId: cleanId,
+      updatedAt: nowIso,
+    },
+    updated_at: nowIso,
+  };
+
+  await supabaseRequest(`${table}?on_conflict=id`, {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates,return=representation',
+    body: row,
+  });
+
+  return {
+    ok: true,
+    storageMode: 'supabase',
+    clarityProjectId: cleanId,
+    claritySource: cleanId ? 'supabase' : 'none',
+    updatedAt: nowIso,
+  };
 }
 
 async function saveCloudQuote(quote) {
@@ -888,7 +974,7 @@ async function saveCloudQuote(quote) {
     return { storageMode: 'local', saved: false };
   }
   const id = String(quote.id || '').trim();
-  if (!id) throw new Error('ID de cotización inválido.');
+  if (!id || id.startsWith('__')) throw new Error('ID de cotización inválido.');
 
   const row = {
     id,
@@ -952,12 +1038,14 @@ function normalizePagePath(p) {
 
 async function fetchAnalyticsDashboard({ days = 30, pageFilter = 'all', sourceFilter = 'all' }) {
   const table = process.env.SUPABASE_ANALYTICS_TABLE || 'australdrone_analytics_events';
+  const radarSettings = await fetchRadarSettings();
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
     return {
       ok: true,
       setupRequired: true,
       storageMode: 'local',
       tableName: table,
+      radarSettings,
       reason: 'SUPABASE_URL / SUPABASE_SERVICE_KEY no configurados.',
     };
   }
@@ -977,6 +1065,7 @@ async function fetchAnalyticsDashboard({ days = 30, pageFilter = 'all', sourceFi
         setupRequired: true,
         storageMode: 'supabase',
         tableName: table,
+        radarSettings,
         reason: 'La tabla de analítica aún no existe en Supabase. Ejecuta el SQL de activación.',
       };
     }
@@ -1366,86 +1455,359 @@ async function fetchAnalyticsDashboard({ days = 30, pageFilter = 'all', sourceFi
     topCtas,
     utmCampaigns,
     recentSessions,
+    radarSettings,
   };
 }
 
 function extractTagContent(html, regex) {
-  const m = html.match(regex);
+  const m = String(html || '').match(regex);
   return m && m[1] ? m[1].replace(/\s+/g, ' ').trim() : '';
 }
 
-async function runLiveSeoAudit() {
-  const targets = [
-    { path: '/', url: 'https://australdrone.cl/', expectedGeo: 'CL' },
-    { path: '/ai-solutions.html', url: 'https://australdrone.cl/ai-solutions.html', expectedGeo: 'CL' },
-    { path: '/masterplan360.html', url: 'https://australdrone.cl/masterplan360.html', expectedGeo: 'CL' },
-    { path: '/agenda.html', url: 'https://australdrone.cl/agenda.html', expectedGeo: 'CL' },
+function extractMetaContent(html, key, value) {
+  const targetVal = String(value || '').toLowerCase();
+  const tags = String(html || '').match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const kMatch = tag.match(new RegExp(`\\b${key}\\s*=\\s*["']([^"']+)["']`, 'i'));
+    if (!kMatch || kMatch[1].trim().toLowerCase() !== targetVal) continue;
+    const cMatch = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    if (cMatch) return cMatch[1].replace(/\s+/g, ' ').trim();
+  }
+  return '';
+}
+
+function extractCanonicalHref(html) {
+  const tags = String(html || '').match(/<link\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    if (!/\brel\s*=\s*["'][^"']*\bcanonical\b[^"']*["']/i.test(tag)) continue;
+    const hMatch = tag.match(/\bhref\s*=\s*["']([^"']+)["']/i);
+    if (hMatch) return hMatch[1].trim();
+  }
+  return '';
+}
+
+function collectJsonLdTypes(node, outSet) {
+  if (!node) return;
+  if (Array.isArray(node)) {
+    node.forEach((item) => collectJsonLdTypes(item, outSet));
+    return;
+  }
+  if (typeof node === 'object') {
+    const t = node['@type'];
+    if (typeof t === 'string' && t.trim()) outSet.add(t.trim());
+    else if (Array.isArray(t)) {
+      t.forEach((x) => {
+        if (typeof x === 'string' && x.trim()) outSet.add(x.trim());
+      });
+    }
+    if (Array.isArray(node['@graph'])) collectJsonLdTypes(node['@graph'], outSet);
+    if (node.mainEntity) collectJsonLdTypes(node.mainEntity, outSet);
+  }
+}
+
+function isPrivateIpAddress(rawIp) {
+  let ip = String(rawIp || '').trim().toLowerCase();
+  if (!ip) return true;
+  if (ip.startsWith('::ffff:')) ip = ip.slice(7);
+  if (net.isIPv4(ip)) {
+    const [a, b] = ip.split('.').map(Number);
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a >= 224) return true;
+    return false;
+  }
+  if (net.isIPv6(ip)) {
+    const bare = ip.split('%')[0];
+    if (bare === '::' || bare === '::1') return true;
+    if (bare.startsWith('fe80:') || bare.startsWith('fc') || bare.startsWith('fd')) return true;
+    return false;
+  }
+  return true;
+}
+
+async function validatePublicHttpUrl(rawUrl, options = {}) {
+  let raw = String(rawUrl || '').trim();
+  if (!raw) throw new Error('Ingresa una URL válida para analizar.');
+  if (!/^https?:\/\//i.test(raw)) {
+    raw = `https://${raw}`;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch (_) {
+    throw new Error('Formato de URL inválido.');
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error('Solo se permiten URLs http:// o https://.');
+  }
+  if (parsed.username || parsed.password) {
+    throw new Error('No se permiten credenciales dentro de la URL.');
+  }
+  if (parsed.port && parsed.port !== '80' && parsed.port !== '443') {
+    throw new Error('Solo se permiten puertos web estándar (80 / 443).');
+  }
+
+  const host = (parsed.hostname || '').toLowerCase();
+  if (
+    !host ||
+    !host.includes('.') ||
+    host === 'localhost' ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.localhost') ||
+    net.isIP(host) !== 0
+  ) {
+    throw new Error('Solo se permite analizar dominios públicos válidos.');
+  }
+
+  if (!options.skipDnsCheck) {
+    let addrs;
+    try {
+      addrs = await dns.lookup(host, { all: true });
+    } catch (_) {
+      throw new Error(`No fue posible resolver el dominio ${host}.`);
+    }
+    if (!Array.isArray(addrs) || addrs.length === 0 || addrs.some((a) => isPrivateIpAddress(a.address))) {
+      throw new Error('El destino apunta a una dirección IP restringida o privada.');
+    }
+  }
+
+  return parsed.toString();
+}
+
+async function safeFetchPublicPage(rawUrl, options = {}) {
+  const maxRedirects = options.maxRedirects ?? 3;
+  const timeoutMs = options.timeoutMs ?? 8000;
+  const maxChars = options.maxChars ?? 550000;
+  let currentUrl = await validatePublicHttpUrl(rawUrl, options);
+  const startedAt = Date.now();
+
+  for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    const res = await fetch(currentUrl, {
+      method: 'GET',
+      redirect: 'manual',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; AustralDroneAudit/1.0; +https://australdrone.cl)',
+        Accept: 'text/html,application/xhtml+xml,text/plain,application/xml;q=0.9,*/*;q=0.8',
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      const nextRaw = new URL(res.headers.get('location'), currentUrl).toString();
+      currentUrl = await validatePublicHttpUrl(nextRaw, options);
+      continue;
+    }
+
+    const rawText = await res.text().catch(() => '');
+    const html = rawText.slice(0, maxChars);
+    return {
+      url: rawUrl,
+      finalUrl: currentUrl,
+      origin: new URL(currentUrl).origin,
+      host: new URL(currentUrl).hostname.replace(/^www\./i, ''),
+      status: res.status,
+      responseMs: Date.now() - startedAt,
+      bytes: rawText.length,
+      html,
+    };
+  }
+
+  throw new Error('Demasiadas redirecciones al consultar la URL.');
+}
+
+function extractSeoSignalsFromHtml(html, meta = {}) {
+  const source = String(html || '');
+  const title = extractTagContent(source, /<title[^>]*>([\s\S]*?)<\/title>/i);
+  const description = extractMetaContent(source, 'name', 'description');
+  const canonical = extractCanonicalHref(source);
+  const robots = extractMetaContent(source, 'name', 'robots');
+  const geoRegion = extractMetaContent(source, 'name', 'geo.region');
+  const geoPlacename = extractMetaContent(source, 'name', 'geo.placename');
+  const ogTitle = extractMetaContent(source, 'property', 'og:title');
+  const ogImage = extractMetaContent(source, 'property', 'og:image');
+  const viewport = extractMetaContent(source, 'name', 'viewport');
+
+  const h1Matches = [...source.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  const h1 = h1Matches[0]
+    ? h1Matches[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    : '';
+
+  const jsonLdBlocks = [...source.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let jsonLdValid = 0;
+  const schemaTypes = new Set();
+  for (const blk of jsonLdBlocks) {
+    try {
+      const parsed = JSON.parse(blk[1]);
+      jsonLdValid += 1;
+      collectJsonLdTypes(parsed, schemaTypes);
+    } catch (_) {}
+  }
+
+  const visibleText = source
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const wordCount = visibleText ? visibleText.split(' ').filter(Boolean).length : 0;
+
+  const lowerAll = `${title} ${description} ${h1} ${visibleText}`.toLowerCase();
+  const keySignals = ['corredora', 'masterplan', '360', 'dron', 'chile', 'los lagos', 'puerto montt', 'parcela', 'terreno', 'uf']
+    .filter((kw) => lowerAll.includes(kw));
+
+  return {
+    path: meta.path || '',
+    url: meta.url || '',
+    finalUrl: meta.finalUrl || meta.url || '',
+    origin: meta.origin || '',
+    host: meta.host || '',
+    status: meta.status || 0,
+    responseMs: meta.responseMs || 0,
+    htmlKb: Math.round(((meta.bytes || source.length) / 1024) * 10) / 10,
+    hasHttps: String(meta.finalUrl || meta.url || '').startsWith('https://'),
+    title,
+    titleLen: title.length,
+    description,
+    descriptionLen: description.length,
+    canonical,
+    robots,
+    geoRegion,
+    geoPlacename,
+    hasOg: Boolean(ogTitle || ogImage),
+    hasOgImage: Boolean(ogImage),
+    hasViewport: Boolean(viewport),
+    h1,
+    h1Count: h1Matches.length,
+    wordCount,
+    jsonLdCount: jsonLdBlocks.length,
+    jsonLdValid,
+    jsonLdTypes: [...schemaTypes].slice(0, 12),
+    hasTracker: source.includes('ad-tracker.js'),
+    hasClarity: source.includes('clarity.ms/tag'),
+    keySignals,
+  };
+}
+
+function parseRobotsTxtAiBots(txt) {
+  const bots = ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
+  const blocks = [];
+  let current = null;
+
+  for (const rawLine of String(txt || '').split(/\r?\n/)) {
+    const clean = rawLine.replace(/#.*$/, '').trim();
+    if (!clean) {
+      current = null;
+      continue;
+    }
+    const sepIdx = clean.indexOf(':');
+    if (sepIdx <= 0) continue;
+    const directive = clean.slice(0, sepIdx).trim().toLowerCase();
+    const val = clean.slice(sepIdx + 1).trim();
+
+    if (directive === 'user-agent') {
+      if (!current || current.hasRules) {
+        current = { agents: [], disallows: [], allows: [], hasRules: false };
+        blocks.push(current);
+      }
+      current.agents.push(val.toLowerCase());
+    } else if (current && (directive === 'disallow' || directive === 'allow')) {
+      current.hasRules = true;
+      if (directive === 'disallow') current.disallows.push(val);
+      else current.allows.push(val);
+    }
+  }
+
+  const wildcard = blocks.filter((b) => b.agents.includes('*'));
+  const wildcardBlocked = wildcard.some((b) => b.disallows.includes('/') && !b.allows.includes('/'));
+
+  const result = {};
+  for (const bot of bots) {
+    const low = bot.toLowerCase();
+    const specific = blocks.filter((b) => b.agents.includes(low));
+    if (specific.length > 0) {
+      const blocked = specific.some((b) => b.disallows.includes('/') && !b.allows.includes('/'));
+      result[bot] = blocked ? 'blocked' : 'allowed';
+    } else {
+      result[bot] = wildcardBlocked ? 'blocked' : 'open';
+    }
+  }
+  return result;
+}
+
+async function inspectOriginAiReadiness(origin, options = {}) {
+  const files = {};
+  await Promise.all(
+    ['robots.txt', 'sitemap.xml', 'llms.txt'].map(async (fname) => {
+      try {
+        const fetched = await safeFetchPublicPage(`${origin.replace(/\/+$/, '')}/${fname}`, {
+          ...options,
+          maxChars: 120000,
+          timeoutMs: 6000,
+        });
+        const txt = fetched.html || '';
+        const lastmods = [...txt.matchAll(/<lastmod>([^<]+)<\/lastmod>/gi)].map((m) => m[1]);
+        const aiPolicy = fname === 'robots.txt' ? parseRobotsTxtAiBots(txt) : null;
+        const allowsLlmBots = aiPolicy
+          ? Object.values(aiPolicy).every((v) => v !== 'blocked')
+          : false;
+        files[fname] = {
+          status: fetched.status,
+          bytes: txt.length,
+          lines: txt ? txt.split(/\r?\n/).length : 0,
+          lastmods,
+          allowsLlmBots,
+          aiPolicy,
+        };
+      } catch (err) {
+        files[fname] = { status: 0, error: err && err.message ? err.message : 'fetch_failed' };
+      }
+    })
+  );
+  return files;
+}
+
+function scorePageReadiness(sig, originFiles) {
+  const files = originFiles || {};
+  const robotsInfo = files['robots.txt'] || {};
+  const llmsInfo = files['llms.txt'] || {};
+  const sitemapInfo = files['sitemap.xml'] || {};
+
+  const checks = [
+    { key: 'http', label: 'HTTPS + 200 OK', max: 15, pts: sig.status === 200 && sig.hasHttps ? 15 : (sig.status === 200 ? 8 : 0) },
+    { key: 'title_desc', label: 'Title (30-68) & Meta Desc (>=80)', max: 15, pts: (sig.titleLen >= 25 && sig.titleLen <= 75 ? 8 : (sig.titleLen > 0 ? 4 : 0)) + (sig.descriptionLen >= 80 ? 7 : (sig.descriptionLen >= 30 ? 3 : 0)) },
+    { key: 'h1_canon', label: 'H1 + Canonical + Viewport', max: 15, pts: (sig.h1Count === 1 ? 6 : (sig.h1Count > 1 ? 3 : 0)) + (sig.canonical ? 5 : 0) + (sig.hasViewport ? 4 : 0) },
+    { key: 'schema', label: 'Schema JSON-LD válido', max: 15, pts: sig.jsonLdValid >= 2 ? 15 : (sig.jsonLdValid === 1 ? 10 : 0) },
+    { key: 'geo', label: 'Meta GEO (geo.region / placename)', max: 10, pts: (sig.geoRegion ? 6 : 0) + (sig.geoPlacename ? 4 : 0) },
+    { key: 'og', label: 'Open Graph RRSS / WhatsApp', max: 10, pts: (sig.hasOg ? 5 : 0) + (sig.hasOgImage ? 5 : 0) },
+    { key: 'llm', label: 'llms.txt + Bots IA + Sitemap', max: 15, pts: (llmsInfo.status === 200 ? 7 : 0) + (robotsInfo.status === 200 && robotsInfo.allowsLlmBots ? 4 : 0) + (sitemapInfo.status === 200 ? 4 : 0) },
+    { key: 'speed', label: 'Respuesta HTML rápida (<800ms)', max: 5, pts: sig.responseMs > 0 && sig.responseMs <= 500 ? 5 : (sig.responseMs <= 900 ? 3 : 1) },
   ];
 
+  const total = checks.reduce((acc, c) => acc + c.pts, 0);
+  return { score: Math.min(100, total), checks };
+}
+
+async function runLiveSeoAudit() {
   const pageResults = await Promise.all(
-    targets.map(async (t) => {
+    PUBLIC_SITE_PAGES.map(async (t) => {
       try {
-        const res = await fetch(t.url, { signal: AbortSignal.timeout(7000) });
-        const html = await res.text();
-        const title = extractTagContent(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
-        const description = extractTagContent(html, /<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)
-          || extractTagContent(html, /<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["']/i);
-        const canonical = extractTagContent(html, /<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
-        const robots = extractTagContent(html, /<meta[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i);
-        const geoRegion = extractTagContent(html, /<meta[^>]*name=["']geo\.region["'][^>]*content=["']([^"']+)["']/i);
-        const geoPlacename = extractTagContent(html, /<meta[^>]*name=["']geo\.placename["'][^>]*content=["']([^"']+)["']/i);
-        const h1Raw = extractTagContent(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i);
-        const h1 = h1Raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        const jsonLdBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-        let jsonLdValid = 0;
-        for (const blk of jsonLdBlocks) {
-          try {
-            JSON.parse(blk[1]);
-            jsonLdValid += 1;
-          } catch (_) {}
-        }
-        const hasTracker = html.includes('ad-tracker.js');
-        return {
-          path: t.path,
-          status: res.status,
-          title,
-          titleLen: title.length,
-          descriptionLen: description.length,
-          canonical,
-          robots,
-          geoRegion,
-          geoPlacename,
-          h1,
-          jsonLdCount: jsonLdBlocks.length,
-          jsonLdValid,
-          hasTracker,
-        };
+        const fetched = await safeFetchPublicPage(t.url, { timeoutMs: 7000 });
+        return extractSeoSignalsFromHtml(fetched.html, { ...fetched, path: t.path });
       } catch (err) {
         return { path: t.path, status: 0, error: err && err.message ? err.message : 'fetch_failed' };
       }
     })
   );
 
-  const metaFiles = {};
-  await Promise.all(
-    ['robots.txt', 'sitemap.xml', 'llms.txt'].map(async (fname) => {
-      try {
-        const r = await fetch(`https://australdrone.cl/${fname}`, { signal: AbortSignal.timeout(7000) });
-        const txt = await r.text();
-        const lastmods = [...txt.matchAll(/<lastmod>([^<]+)<\/lastmod>/gi)].map((m) => m[1]);
-        const allowsLlmBots = /GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i.test(txt);
-        metaFiles[fname] = {
-          status: r.status,
-          bytes: txt.length,
-          lines: txt.split(/\r?\n/).length,
-          lastmods,
-          allowsLlmBots,
-        };
-      } catch (err) {
-        metaFiles[fname] = { status: 0, error: err && err.message ? err.message : 'fetch_failed' };
-      }
-    })
-  );
+  const metaFiles = await inspectOriginAiReadiness('https://australdrone.cl');
 
   return {
     ok: true,
@@ -1455,7 +1817,213 @@ async function runLiveSeoAudit() {
   };
 }
 
-function buildWorkspacePayload(cloudState) {
+async function compareCompetitor({ ownPath = '/', competitorUrl }) {
+  const selectedOwn = PUBLIC_SITE_PAGES.find((p) => p.path === normalizePagePath(ownPath)) || PUBLIC_SITE_PAGES[0];
+  const validCompUrl = await validatePublicHttpUrl(competitorUrl);
+  const compOrigin = new URL(validCompUrl).origin;
+
+  const [ownFetch, ownFiles, compFetch, compFiles] = await Promise.all([
+    safeFetchPublicPage(selectedOwn.url, { timeoutMs: 8000 }),
+    inspectOriginAiReadiness('https://australdrone.cl'),
+    safeFetchPublicPage(validCompUrl, { timeoutMs: 8000 }),
+    inspectOriginAiReadiness(compOrigin),
+  ]);
+
+  const ownSignals = extractSeoSignalsFromHtml(ownFetch.html, { ...ownFetch, path: selectedOwn.path });
+  const compSignals = extractSeoSignalsFromHtml(compFetch.html, { ...compFetch, path: new URL(compFetch.finalUrl).pathname || '/' });
+
+  const ownScore = scorePageReadiness(ownSignals, ownFiles);
+  const compScore = scorePageReadiness(compSignals, compFiles);
+
+  const advantages = [];
+  const gapsToImprove = [];
+
+  if ((ownFiles['llms.txt']?.status === 200) && (compFiles['llms.txt']?.status !== 200)) {
+    advantages.push('AustralDrone incluye llms.txt oficial para IAs (el competidor no tiene).');
+  } else if ((ownFiles['llms.txt']?.status !== 200) && (compFiles['llms.txt']?.status === 200)) {
+    gapsToImprove.push('El competidor expone llms.txt; verifica tu archivo en producción.');
+  }
+  if (ownSignals.jsonLdValid > compSignals.jsonLdValid) {
+    advantages.push(`Más bloques Schema JSON-LD válidos (${ownSignals.jsonLdValid} vs ${compSignals.jsonLdValid}).`);
+  } else if (compSignals.jsonLdValid > ownSignals.jsonLdValid) {
+    gapsToImprove.push(`El competidor usa más Schema JSON-LD (${compSignals.jsonLdValid} tipos: ${compSignals.jsonLdTypes.join(', ') || 'Varios'}).`);
+  }
+  if (ownSignals.geoRegion && !compSignals.geoRegion) {
+    advantages.push(`Etiquetas GEO activas (${ownSignals.geoRegion}${ownSignals.geoPlacename ? ' · ' + ownSignals.geoPlacename : ''}) frente a ausencia en competidor.`);
+  }
+  if (ownSignals.responseMs > 0 && compSignals.responseMs > 0) {
+    if (ownSignals.responseMs < compSignals.responseMs) {
+      advantages.push(`Servidor HTML más veloz (${ownSignals.responseMs} ms vs ${compSignals.responseMs} ms).`);
+    } else if (compSignals.responseMs + 250 < ownSignals.responseMs) {
+      gapsToImprove.push(`El competidor respondió más rápido en TTFB HTML (${compSignals.responseMs} ms vs ${ownSignals.responseMs} ms).`);
+    }
+  }
+  if (compSignals.wordCount > ownSignals.wordCount * 1.4 && compSignals.wordCount > 500) {
+    gapsToImprove.push(`El competidor tiene más texto editorial indexable (${compSignals.wordCount} vs ${ownSignals.wordCount} palabras).`);
+  } else if (ownSignals.wordCount > compSignals.wordCount) {
+    advantages.push(`Mayor densidad de contenido indexable (${ownSignals.wordCount} vs ${compSignals.wordCount} palabras).`);
+  }
+
+  return {
+    ok: true,
+    checkedAt: new Date().toISOString(),
+    own: { signals: ownSignals, files: ownFiles, score: ownScore },
+    competitor: { signals: compSignals, files: compFiles, score: compScore },
+    advantages,
+    gapsToImprove,
+  };
+}
+
+function extractPsiMetrics(psiJson, targetUrl, strategy) {
+  const lh = psiJson && psiJson.lighthouseResult ? psiJson.lighthouseResult : {};
+  const cats = lh.categories || {};
+  const audits = lh.audits || {};
+  const scorePct = (cat) => (cat && typeof cat.score === 'number' ? Math.round(cat.score * 100) : null);
+
+  const pickAudit = (id) => {
+    const a = audits[id];
+    if (!a) return null;
+    return {
+      display: a.displayValue || '-',
+      numericValue: typeof a.numericValue === 'number' ? Math.round(a.numericValue * 1000) / 1000 : null,
+      score: typeof a.score === 'number' ? Math.round(a.score * 100) : null,
+    };
+  };
+
+  const crux = psiJson && psiJson.loadingExperience && psiJson.loadingExperience.metrics
+    ? psiJson.loadingExperience
+    : null;
+  const field = crux
+    ? {
+        overallCategory: crux.overall_category || 'UNKNOWN',
+        lcpMs: crux.metrics.LARGEST_CONTENTFUL_PAINT_MS ? crux.metrics.LARGEST_CONTENTFUL_PAINT_MS.percentile : null,
+        inpMs: crux.metrics.INTERACTION_TO_NEXT_PAINT ? crux.metrics.INTERACTION_TO_NEXT_PAINT.percentile : null,
+        cls: crux.metrics.CUMULATIVE_LAYOUT_SHIFT_SCORE ? crux.metrics.CUMULATIVE_LAYOUT_SHIFT_SCORE.percentile / 100 : null,
+      }
+    : null;
+
+  return {
+    ok: true,
+    url: (lh && lh.finalUrl) || targetUrl,
+    strategy,
+    fetchedAt: lh.fetchTime || new Date().toISOString(),
+    scores: {
+      performance: scorePct(cats.performance),
+      seo: scorePct(cats.seo),
+      accessibility: scorePct(cats.accessibility),
+      bestPractices: scorePct(cats['best-practices']),
+    },
+    lab: {
+      fcp: pickAudit('first-contentful-paint'),
+      lcp: pickAudit('largest-contentful-paint'),
+      tbt: pickAudit('total-blocking-time'),
+      cls: pickAudit('cumulative-layout-shift'),
+      speedIndex: pickAudit('speed-index'),
+    },
+    field,
+  };
+}
+
+async function runPageSpeedCheck({ targetUrl, strategy = 'mobile' }) {
+  const strat = strategy === 'desktop' ? 'desktop' : 'mobile';
+  const rawTarget = String(targetUrl || '').trim();
+  const normalizedTarget = rawTarget.startsWith('/')
+    ? `https://australdrone.cl${rawTarget === '/index.html' ? '/' : rawTarget}`
+    : await validatePublicHttpUrl(rawTarget);
+
+  const apiKey = String(process.env.PAGESPEED_API_KEY || '').trim();
+  const endpoint = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+  endpoint.searchParams.set('url', normalizedTarget);
+  endpoint.searchParams.set('strategy', strat);
+  endpoint.searchParams.set('locale', 'es');
+  for (const cat of ['performance', 'seo', 'accessibility', 'best-practices']) {
+    endpoint.searchParams.append('category', cat);
+  }
+  if (apiKey) endpoint.searchParams.set('key', apiKey);
+
+  const resp = await fetch(endpoint.toString(), {
+    method: 'GET',
+    signal: AbortSignal.timeout(15000),
+  });
+
+  if (!resp.ok) {
+    const errBody = await resp.json().catch(() => ({}));
+    const msg = (errBody && errBody.error && errBody.error.message) || `Google PageSpeed HTTP ${resp.status}`;
+    const quotaLimited = resp.status === 429 || /quota|rate limit/i.test(msg);
+    return {
+      ok: false,
+      url: normalizedTarget,
+      strategy: strat,
+      quotaLimited,
+      hasApiKey: Boolean(apiKey),
+      error: quotaLimited && !apiKey
+        ? 'Cuota pública de Google PageSpeed alcanzada sin API Key. Agrega PAGESPEED_API_KEY gratuita en Vercel (25.000/día).'
+        : msg,
+    };
+  }
+
+  const data = await resp.json();
+  return {
+    ...extractPsiMetrics(data, normalizedTarget, strat),
+    hasApiKey: Boolean(apiKey),
+  };
+}
+
+async function submitIndexNow({ urls } = {}) {
+  const defaultUrls = PUBLIC_SITE_PAGES.map((p) => `https://australdrone.cl${p.path}`);
+  let urlList = defaultUrls;
+  if (Array.isArray(urls) && urls.length > 0) {
+    urlList = urls
+      .map((u) => String(u || '').trim())
+      .filter((u) => /^https:\/\/australdrone\.cl(\/.*)?$/i.test(u))
+      .slice(0, 20);
+    if (urlList.length === 0) {
+      throw new Error('Solo se pueden notificar URLs válidas de https://australdrone.cl.');
+    }
+  }
+
+  const keyLocation = `https://australdrone.cl/${INDEXNOW_KEY}.txt`;
+  let keyFileVerified = false;
+  try {
+    const verifyResp = await fetch(keyLocation, { signal: AbortSignal.timeout(4500) });
+    const verifyText = (await verifyResp.text()).trim();
+    keyFileVerified = verifyResp.status === 200 && verifyText === INDEXNOW_KEY;
+  } catch (_) {}
+
+  const payload = {
+    host: 'australdrone.cl',
+    key: INDEXNOW_KEY,
+    keyLocation,
+    urlList,
+  };
+
+  const resp = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(8000),
+  });
+
+  const detail = await resp.text().catch(() => '');
+  const ok = resp.status === 200 || resp.status === 202;
+
+  return {
+    ok,
+    httpStatus: resp.status,
+    key: INDEXNOW_KEY,
+    keyLocation,
+    keyFileVerified,
+    submittedUrls: urlList,
+    engines: ['Microsoft Bing', 'ChatGPT Search', 'Microsoft Copilot', 'DuckDuckGo / Yep', 'Yandex', 'Naver', 'Seznam'],
+    submittedAt: new Date().toISOString(),
+    detail: detail.slice(0, 220),
+    message: ok
+      ? `Notificación IndexNow aceptada (${resp.status}).`
+      : `IndexNow devolvió HTTP ${resp.status}: ${detail.slice(0, 140) || 'Revisa archivo de clave .txt en producción.'}`,
+  };
+}
+
+function buildWorkspacePayload(cloudState, radarSettings) {
   return {
     emitter: EMITTER_CONFIG,
     categories: CATEGORIES,
@@ -1466,6 +2034,7 @@ function buildWorkspacePayload(cloudState) {
     cloudQuotes: cloudState.quotes || [],
     storageMode: cloudState.storageMode || 'local',
     cloudWarning: cloudState.cloudWarning || null,
+    radarSettings: radarSettings || null,
   };
 }
 
@@ -1513,12 +2082,12 @@ module.exports = async (req, res) => {
     const session = signSessionToken(adminKey);
 
     if (action === 'auth' || action === 'bootstrap') {
-      const cloudState = await fetchCloudQuotes();
+      const [cloudState, radarSettings] = await Promise.all([fetchCloudQuotes(), fetchRadarSettings()]);
       return res.status(200).json({
         ok: true,
         token: session.token,
         expiresAt: session.expiresAt,
-        workspace: buildWorkspacePayload(cloudState),
+        workspace: buildWorkspacePayload(cloudState, radarSettings),
       });
     }
 
@@ -1558,6 +2127,35 @@ module.exports = async (req, res) => {
       return res.status(200).json(result);
     }
 
+    if (action === 'get_radar_settings' && req.method === 'GET') {
+      const settings = await fetchRadarSettings();
+      return res.status(200).json({ ok: true, ...settings });
+    }
+
+    if (action === 'save_radar_settings' && req.method === 'POST') {
+      const saved = await saveRadarSettings({ clarityProjectId: body.clarityProjectId || '' });
+      return res.status(200).json(saved);
+    }
+
+    if (action === 'competitor_compare' && (req.method === 'GET' || req.method === 'POST')) {
+      const ownPath = url.searchParams.get('ownPath') || body.ownPath || '/';
+      const competitorUrl = url.searchParams.get('competitorUrl') || body.competitorUrl || '';
+      const result = await compareCompetitor({ ownPath, competitorUrl });
+      return res.status(200).json(result);
+    }
+
+    if (action === 'pagespeed_check' && (req.method === 'GET' || req.method === 'POST')) {
+      const targetUrl = url.searchParams.get('url') || body.url || '/';
+      const strategy = url.searchParams.get('strategy') || body.strategy || 'mobile';
+      const result = await runPageSpeedCheck({ targetUrl, strategy });
+      return res.status(200).json(result);
+    }
+
+    if (action === 'indexnow_submit' && req.method === 'POST') {
+      const result = await submitIndexNow({ urls: body.urls });
+      return res.status(200).json(result);
+    }
+
     return res.status(400).json({ ok: false, error: `Acción no soportada: ${action}` });
   } catch (err) {
     return res.status(500).json({
@@ -1565,4 +2163,13 @@ module.exports = async (req, res) => {
       error: err && err.message ? err.message : 'Error interno procesando solicitud admin.',
     });
   }
+};
+
+module.exports.__internals = {
+  isPrivateIpAddress,
+  validatePublicHttpUrl,
+  extractSeoSignalsFromHtml,
+  parseRobotsTxtAiBots,
+  scorePageReadiness,
+  extractPsiMetrics,
 };

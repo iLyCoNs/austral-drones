@@ -174,7 +174,52 @@
     return payload;
   }
 
-  function sendPayload(payload, preferBeacon) {
+  var clarityLoaded = false;
+
+  function pushClarityTag(k, v) {
+    if (!v || typeof window.clarity !== 'function') return;
+    try {
+      window.clarity('set', k, String(v).slice(0, 120));
+    } catch (_) {}
+  }
+
+  function initMicrosoftClarity(clarityId, meta) {
+    var cleanId = String(clarityId || '').trim();
+    if (!/^[a-z0-9_-]{6,32}$/i.test(cleanId)) return;
+
+    if (typeof window.clarity !== 'function') {
+      window.clarity = function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+    }
+
+    if (!clarityLoaded) {
+      clarityLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(cleanId);
+      var first = document.getElementsByTagName('script')[0];
+      if (first && first.parentNode) first.parentNode.insertBefore(s, first);
+      else if (document.head) document.head.appendChild(s);
+    }
+
+    try {
+      window.clarity('identify', visitorId, sessionCtx.sessionId, currentPath);
+    } catch (_) {}
+
+    pushClarityTag('landing_page', sessionCtx.landingPath || currentPath);
+    pushClarityTag('current_page', currentPath);
+    if (currentUtm.utmCampaign) pushClarityTag('utm_campaign', currentUtm.utmCampaign);
+    if (meta) {
+      if (meta.sourceName) {
+        pushClarityTag('source', meta.sourceName + (meta.sourceCategory ? ' (' + meta.sourceCategory + ')' : ''));
+      }
+      var geo = [meta.city, meta.region].filter(Boolean).join(', ');
+      if (geo) pushClarityTag('city_geo', geo);
+    }
+  }
+
+  function sendPayload(payload, preferBeacon, onResponse) {
     var body = JSON.stringify(payload);
     if (preferBeacon && navigator.sendBeacon) {
       try {
@@ -189,8 +234,25 @@
         body: body,
         keepalive: Boolean(preferBeacon),
         mode: 'cors',
-      }).catch(function () {});
+      })
+        .then(function (r) {
+          return r && r.ok && onResponse ? r.json() : null;
+        })
+        .then(function (data) {
+          if (data && onResponse) onResponse(data);
+        })
+        .catch(function () {});
     } catch (_) {}
+  }
+
+  function emitTrackedEvent(eventType, extra, preferBeacon) {
+    sendPayload(buildPayload(eventType, extra), preferBeacon);
+    if (clarityLoaded && typeof window.clarity === 'function') {
+      if (extra && extra.ctaLabel) pushClarityTag('intent_plan', extra.ctaLabel);
+      try {
+        window.clarity('event', eventType);
+      } catch (_) {}
+    }
   }
 
   function flushEngagement() {
@@ -229,37 +291,37 @@
     if (anchor) {
       var href = anchor.getAttribute('href') || '';
       if (/wa\.me|whatsapp\.com/i.test(href)) {
-        sendPayload(buildPayload('whatsapp_click', {
+        emitTrackedEvent('whatsapp_click', {
           ctaLabel: classifyWhatsAppCta(anchor),
           ctaTarget: href.split('?')[0].slice(0, 120),
-        }), true);
+        }, true);
         return;
       }
       if (/altobonito-1\.vercel\.app/i.test(href)) {
-        sendPayload(buildPayload('tool_use', { ctaLabel: 'Demo Externo · Alto Bonito Básico', ctaTarget: href }), true);
+        emitTrackedEvent('tool_use', { ctaLabel: 'Demo Externo · Alto Bonito Básico', ctaTarget: href }, true);
         return;
       }
       if (/austral-360-premium\.vercel\.app/i.test(href)) {
-        sendPayload(buildPayload('tool_use', { ctaLabel: 'Demo Externo · MasterPlan Premium + IA', ctaTarget: href }), true);
+        emitTrackedEvent('tool_use', { ctaLabel: 'Demo Externo · MasterPlan Premium + IA', ctaTarget: href }, true);
         return;
       }
     }
 
     var calcBtn = e.target && e.target.closest ? e.target.closest('#calcPresets button') : null;
     if (calcBtn) {
-      sendPayload(buildPayload('tool_use', {
+      emitTrackedEvent('tool_use', {
         ctaLabel: 'Calculadora Ahorro · ' + (calcBtn.textContent || '').trim(),
         ctaTarget: currentPath + '#comparativa',
-      }), false);
+      }, false);
       return;
     }
 
     var modelBtn = e.target && e.target.closest ? e.target.closest('#btnModelBasic, #btnModelPremium') : null;
     if (modelBtn) {
-      sendPayload(buildPayload('tool_use', {
+      emitTrackedEvent('tool_use', {
         ctaLabel: modelBtn.id === 'btnModelBasic' ? 'Visor MasterPlan · Cambio a Básico Alto Bonito' : 'Visor MasterPlan · Cambio a Premium IA',
         ctaTarget: currentPath,
-      }), false);
+      }, false);
       return;
     }
 
@@ -267,10 +329,10 @@
     if (searchBtn) {
       var qInput = document.getElementById('loc-search');
       var qVal = qInput && qInput.value ? qInput.value.trim().slice(0, 60) : 'búsqueda mapa';
-      sendPayload(buildPayload('tool_use', {
+      emitTrackedEvent('tool_use', {
         ctaLabel: 'Agenda Clima · Lugar: ' + qVal,
         ctaTarget: currentPath,
-      }), false);
+      }, false);
     }
   }, true);
 
@@ -282,13 +344,17 @@
     var locVal = locEl && locEl.value ? locEl.value.trim().slice(0, 50) : '';
     var svcVal = svcEl && svcEl.value ? svcEl.value.trim().slice(0, 60) : '';
     var label = 'Formulario Web' + (svcVal ? ' · ' + svcVal : '') + (locVal ? ' (' + locVal + ')' : '');
-    sendPayload(buildPayload('form_submit', {
+    emitTrackedEvent('form_submit', {
       ctaLabel: label.slice(0, 140),
       ctaTarget: currentPath,
-    }), true);
+    }, true);
   }, true);
 
   setTimeout(function () {
-    sendPayload(buildPayload('pageview'), false);
+    sendPayload(buildPayload('pageview'), false, function (data) {
+      if (data && data.clarityId) {
+        initMicrosoftClarity(data.clarityId, data);
+      }
+    });
   }, 350);
 })();

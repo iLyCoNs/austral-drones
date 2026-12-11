@@ -207,6 +207,47 @@ function normalizeChileRegion(countryCode, regionCode) {
   return regionCode;
 }
 
+const CLARITY_ID_RE = /^[a-z0-9_-]{6,32}$/i;
+let clarityCache = { id: '', expiresAt: 0 };
+
+async function getClarityProjectId() {
+  const envId = safeStr(process.env.CLARITY_PROJECT_ID || '', 40);
+  const now = Date.now();
+  if (clarityCache.expiresAt > now) {
+    return clarityCache.id || (CLARITY_ID_RE.test(envId) ? envId : '');
+  }
+
+  let resolved = CLARITY_ID_RE.test(envId) ? envId : '';
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  if (url && key) {
+    try {
+      const table = process.env.SUPABASE_QUOTES_TABLE || 'australdrone_quotes';
+      const base = url.replace(/\/+$/, '');
+      const resp = await fetch(`${base}/rest/v1/${table}?id=eq.__ad_radar_settings__&select=payload&limit=1`, {
+        method: 'GET',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          'Content-Type': 'application/json',
+        },
+        signal: AbortSignal.timeout(2500),
+      });
+      if (resp.ok) {
+        const rows = await resp.json().catch(() => []);
+        const p = rows && rows[0] && rows[0].payload;
+        if (p && Object.prototype.hasOwnProperty.call(p, 'clarityProjectId')) {
+          const cloudId = safeStr(p.clarityProjectId, 40);
+          resolved = CLARITY_ID_RE.test(cloudId) ? cloudId : '';
+        }
+      }
+    } catch (_) {}
+  }
+
+  clarityCache = { id: resolved, expiresAt: now + 60000 };
+  return resolved;
+}
+
 async function insertAnalyticsRow(row) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -334,8 +375,19 @@ module.exports = async (req, res) => {
   };
 
   try {
-    const result = await insertAnalyticsRow(row);
-    return res.status(200).json({ ok: true, ...result });
+    const [result, clarityId] = await Promise.all([
+      insertAnalyticsRow(row),
+      eventType === 'pageview' ? getClarityProjectId() : Promise.resolve(''),
+    ]);
+    const payloadOut = { ok: true, ...result };
+    if (eventType === 'pageview') {
+      payloadOut.clarityId = clarityId || '';
+      payloadOut.sourceCategory = sourceInfo.sourceCategory;
+      payloadOut.sourceName = sourceInfo.sourceName;
+      payloadOut.city = cityName || '';
+      payloadOut.region = row.region_name || '';
+    }
+    return res.status(200).json(payloadOut);
   } catch (err) {
     return res.status(200).json({ ok: false, error: err && err.message ? err.message : 'track_failed' });
   }
