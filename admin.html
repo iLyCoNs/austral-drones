@@ -1175,6 +1175,414 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
     }
 
+    /* ==================== RADAR SEO · GEO · LLM (MODO LUJO OBSIDIANA) ==================== */
+    .erp-mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+    }
+
+    .erp-mode-tab {
+      border: none;
+      background: transparent;
+      color: #4B5563;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .erp-mode-tab:hover {
+      color: #111827;
+    }
+
+    .erp-mode-tab.active {
+      background: #111827;
+      color: #DCCBAE;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.18);
+    }
+
+    .erp-mode-tab .live-dot-badge {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    #analytics-view {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(220, 203, 174, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 34%),
+        #070B12;
+      color: #F3F4F6;
+      min-height: calc(100vh - 58px);
+      padding: 20px 24px 48px;
+    }
+
+    .an-shell {
+      max-width: 1460px;
+      margin: 0 auto;
+    }
+
+    .an-hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.78));
+      border: 1px solid rgba(220, 203, 174, 0.24);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .an-title-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #DCCBAE;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .an-title-main {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .an-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .an-pill-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .an-pill-btn {
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .an-pill-btn.active {
+      background: #DCCBAE;
+      color: #0B1120;
+    }
+
+    .an-dark-select, .an-dark-input {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F9FAFB;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .an-dark-select:focus, .an-dark-input:focus {
+      border-color: #DCCBAE;
+    }
+
+    .an-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F3F4F6;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .an-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(220, 203, 174, 0.45);
+    }
+
+    .an-btn.gold {
+      background: linear-gradient(135deg, #DCCBAE, #C4A87B);
+      color: #0F172A;
+      border-color: #DCCBAE;
+    }
+
+    .an-btn.emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .an-btn.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FBBF24;
+    }
+
+    .an-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .an-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .an-card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #DCCBAE;
+    }
+
+    .an-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1260px) {
+      .an-kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .an-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .an-kpi-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(15, 23, 42, 0.6));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      padding: 14px 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .an-kpi-card::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(220, 203, 174, 0.65), transparent);
+    }
+
+    .an-kpi-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9CA3AF;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .an-kpi-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .an-kpi-sub {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 5px;
+    }
+
+    .an-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .an-grid-7-5 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .an-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1100px) {
+      .an-grid-2, .an-grid-7-5, .an-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .an-bar-row {
+      margin-bottom: 10px;
+    }
+
+    .an-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .an-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .an-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #DCCBAE, #10B981);
+      transition: width 0.35s ease;
+    }
+
+    .an-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E5E7EB;
+      white-space: nowrap;
+    }
+
+    .an-badge.google { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.4); color: #93C5FD; }
+    .an-badge.llm { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.45); color: #D8B4FE; }
+    .an-badge.social { background: rgba(236, 72, 153, 0.18); border-color: rgba(244, 114, 182, 0.4); color: #F9A8D4; }
+    .an-badge.direct { background: rgba(156, 163, 175, 0.15); border-color: rgba(156, 163, 175, 0.3); color: #D1D5DB; }
+    .an-badge.lead { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.5); color: #6EE7B7; }
+    .an-badge.gold { background: rgba(220, 203, 174, 0.18); border-color: rgba(220, 203, 174, 0.45); color: #DCCBAE; }
+
+    .an-heatmap-grid {
+      display: grid;
+      grid-template-columns: 36px repeat(24, minmax(12px, 1fr));
+      gap: 3px;
+      align-items: center;
+      font-size: 9.5px;
+      color: #9CA3AF;
+    }
+
+    .an-hm-cell {
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      position: relative;
+      cursor: default;
+    }
+
+    .an-table-wrap {
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .an-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .an-table th {
+      position: sticky;
+      top: 0;
+      background: #0F172A;
+      color: #9CA3AF;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 2;
+    }
+
+    .an-table td {
+      padding: 9px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #E5E7EB;
+      vertical-align: top;
+    }
+
+    .an-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .an-setup-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(17, 24, 39, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     /* ==================== ESTILOS DE IMPRESIÓN PDF ==================== */
     @media print {
       html, body {
@@ -1272,22 +1680,30 @@
     <header class="topbar no-print">
       <div class="topbar-left">
         <span class="brand-pill">AUSTRALDRONE ERP</span>
+        <div class="erp-mode-tabs">
+          <button id="tab-mode-quotes" type="button" class="erp-mode-tab active">Cotizador ERP</button>
+          <button id="tab-mode-analytics" type="button" class="erp-mode-tab"><span class="live-dot-badge"></span>Radar SEO · GEO · LLM</button>
+        </div>
         <span class="status-chip"><span class="status-dot"></span><span id="storage-badge">Conectado</span></span>
-        <select id="preset-select" class="select-ctrl mini-input" style="width: auto; min-width: 240px;">
-          <option value="">Cargar plantilla rápida...</option>
-        </select>
-        <button id="btn-new-quote" type="button" class="btn-sm">+ Nueva en Blanco</button>
+        <div id="quotes-topbar-left" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <select id="preset-select" class="select-ctrl mini-input" style="width: auto; min-width: 220px;">
+            <option value="">Cargar plantilla rápida...</option>
+          </select>
+          <button id="btn-new-quote" type="button" class="btn-sm">+ Nueva en Blanco</button>
+        </div>
       </div>
       <div class="topbar-right">
-        <button id="btn-open-history" type="button" class="btn-sm">Historial (<span id="history-count">0</span>)</button>
-        <button id="btn-save-quote" type="button" class="btn-sm">Guardar Cotización</button>
-        <button id="btn-copy-wa" type="button" class="btn-sm">Copiar WhatsApp</button>
-        <button id="btn-print-pdf" type="button" class="btn-sm gold">Descargar PDF A4</button>
+        <div id="quotes-topbar-right" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="btn-open-history" type="button" class="btn-sm">Historial (<span id="history-count">0</span>)</button>
+          <button id="btn-save-quote" type="button" class="btn-sm">Guardar Cotización</button>
+          <button id="btn-copy-wa" type="button" class="btn-sm">Copiar WhatsApp</button>
+          <button id="btn-print-pdf" type="button" class="btn-sm gold">Descargar PDF A4</button>
+        </div>
         <button id="btn-logout" type="button" class="btn-sm danger">Salir</button>
       </div>
     </header>
 
-    <div class="main-split">
+    <div id="quotes-split-view" class="main-split">
       <!-- COLUMNA IZQUIERDA: EDITOR Y CHECKLIST -->
       <aside class="editor-pane no-print">
 
@@ -1721,6 +2137,241 @@
         </div>
       </main>
     </div>
+
+    <!-- ==================== PANEL RADAR SEO · GEO · LLM & ATRIBUCIÓN ==================== -->
+    <div id="analytics-view" class="hidden no-print">
+      <div class="an-shell">
+        <!-- Hero Bar & Controles -->
+        <div class="an-hero-bar">
+          <div>
+            <div class="an-title-eyebrow">
+              <span class="status-dot"></span>
+              <span>TELEMETRÍA PROPIA EN VIVO · SUPABASE + VERCEL GEOIP + LLMs</span>
+            </div>
+            <div class="an-title-main">Centro de Inteligencia SEO · GEO · LLM &amp; Leads WhatsApp</div>
+          </div>
+
+          <div class="an-controls">
+            <div class="an-pill-group" id="an-days-group">
+              <button type="button" class="an-pill-btn" data-days="1">24h</button>
+              <button type="button" class="an-pill-btn" data-days="7">7d</button>
+              <button type="button" class="an-pill-btn active" data-days="30">30d</button>
+              <button type="button" class="an-pill-btn" data-days="90">90d</button>
+            </div>
+
+            <select id="an-page-filter" class="an-dark-select">
+              <option value="all">Todas las páginas</option>
+              <option value="/">/ (Portada Principal)</option>
+              <option value="/ai-solutions.html">/ai-solutions.html (Sin Corredora)</option>
+              <option value="/masterplan360.html">/masterplan360.html</option>
+              <option value="/agenda.html">/agenda.html (Clima)</option>
+            </select>
+
+            <select id="an-source-filter" class="an-dark-select">
+              <option value="all">Todos los orígenes</option>
+              <option value="google">Google (Orgánico / Ads / Maps)</option>
+              <option value="llm">Motores IA / LLMs (ChatGPT, Perplexity...)</option>
+              <option value="social">Redes Sociales (IG, FB, TikTok, YT)</option>
+              <option value="direct">Directo / URL Directa</option>
+              <option value="bing_other">Otros Buscadores / Referidos</option>
+            </select>
+
+            <button id="btn-an-refresh" type="button" class="an-btn gold">Actualizar en Vivo</button>
+            <button id="btn-an-self-ignore" type="button" class="an-btn" title="Evita ensuciar estadísticas cuando visitas australdrone.cl desde este navegador">Mi Navegador: Contando</button>
+          </div>
+        </div>
+
+        <!-- Banner Setup SQL Supabase (solo visible si falta tabla) -->
+        <div id="an-setup-banner" class="an-setup-banner hidden">
+          <div>
+            <div style="font-weight:800; color:#FBBF24; font-size:13px; margin-bottom:3px;">Falta activar la tabla de analítica en tu Supabase (1 solo paso, 30 segundos)</div>
+            <div style="font-size:11.5px; color:#E5E7EB;" id="an-setup-reason">Copia el SQL, pégalo en Supabase Dashboard → SQL Editor → Run, y presiona Reintentar.</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-an-copy-sql" type="button" class="an-btn warn">Copiar SQL Supabase</button>
+            <button id="btn-an-retry-setup" type="button" class="an-btn emerald">Ya lo ejecuté, Reintentar</button>
+          </div>
+        </div>
+
+        <!-- 6 KPIs Ejecutivos -->
+        <div class="an-kpi-grid">
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Sesiones Únicas</div>
+            <div class="an-kpi-value" id="an-kpi-sessions">0</div>
+            <div class="an-kpi-sub" id="an-kpi-sessions-sub">0 vistas • 0 activas (15m)</div>
+          </div>
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Tiempo Activo Prom.</div>
+            <div class="an-kpi-value" id="an-kpi-duration">0s</div>
+            <div class="an-kpi-sub" id="an-kpi-scroll-sub">Lectura scroll prom.: 0%</div>
+          </div>
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Clicks WhatsApp + Forms</div>
+            <div class="an-kpi-value" style="color:#34D399;" id="an-kpi-leads">0</div>
+            <div class="an-kpi-sub" id="an-kpi-conv-sub">Tasa conversión: 0%</div>
+          </div>
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Visitas desde IA / LLMs</div>
+            <div class="an-kpi-value" style="color:#D8B4FE;" id="an-kpi-llm">0</div>
+            <div class="an-kpi-sub" id="an-kpi-llm-sub">ChatGPT, Perplexity, Gemini</div>
+          </div>
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Ciudad Top GEO &amp; Móvil</div>
+            <div class="an-kpi-value" style="font-size:16px; padding-top:4px;" id="an-kpi-city">-</div>
+            <div class="an-kpi-sub" id="an-kpi-mobile-sub">0% desde celular</div>
+          </div>
+          <div class="an-kpi-card">
+            <div class="an-kpi-label">Interacciones Clave</div>
+            <div class="an-kpi-value" style="color:#DCCBAE;" id="an-kpi-tools">0</div>
+            <div class="an-kpi-sub" id="an-kpi-tools-sub">Calculadora, Visor 360, Clima</div>
+          </div>
+        </div>
+
+        <!-- Fila 2: Evolución Diaria + Fuentes y LLMs -->
+        <div class="an-grid-7-5">
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Evolución Diaria (Visitas vs Leads WhatsApp · Hora Chile)</span>
+              <span class="an-badge gold" id="an-timeline-summary">Últimos 30 días</span>
+            </div>
+            <div id="an-timeline-chart" style="width:100%; min-height:210px;"></div>
+          </div>
+
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Canales de Llegada &amp; Motores IA (LLMs)</span>
+              <span class="an-badge llm" id="an-top-source-badge">-</span>
+            </div>
+            <div id="an-sources-list"></div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.1);">
+              <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.09em; color:#D8B4FE; font-weight:700; margin-bottom:6px;">Desglose Referidos IA (ChatGPT / Perplexity / Gemini / Claude)</div>
+              <div id="an-llm-pills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 3: GEO Chile + Páginas & Heatmap Horario -->
+        <div class="an-grid-2">
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Inteligencia GEO · Ciudades y Regiones Reales</span>
+              <div class="an-pill-group">
+                <button type="button" class="an-pill-btn active" id="btn-geo-cities">Ciudades</button>
+                <button type="button" class="an-pill-btn" id="btn-geo-regions">Regiones</button>
+              </div>
+            </div>
+            <div id="an-geo-list" style="max-height:290px; overflow-y:auto;"></div>
+          </div>
+
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Rendimiento por Página + Horario Pico (CLT)</span>
+              <span class="an-badge" id="an-peak-hour-badge">Pico: -</span>
+            </div>
+            <div id="an-pages-list" style="margin-bottom:14px;"></div>
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:#DCCBAE; font-weight:700; margin-bottom:6px;">Mapa de Calor Horario (Lun–Dom · 00 a 23 hrs Chile)</div>
+            <div id="an-heatmap-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Fila 4: Botones WhatsApp más convertidos + Bitácora En Vivo -->
+        <div class="an-card" style="margin-bottom:16px;">
+          <div class="an-card-head">
+            <span class="an-card-title">Atribución Exacta · ¿Cómo Llegó Cada Persona y Qué Botón Apretó?</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input id="an-session-search" type="text" class="an-dark-input" style="min-width:240px; padding:5px 10px;" placeholder="Filtrar ciudad, ChatGPT, Google, $160k...">
+              <div class="an-pill-group">
+                <button type="button" class="an-pill-btn active" id="btn-sess-all">Todas las Sesiones</button>
+                <button type="button" class="an-pill-btn" id="btn-sess-leads">Solo Leads / Conversiones</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="an-top-ctas-bar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+
+          <div class="an-table-wrap">
+            <table class="an-table">
+              <thead>
+                <tr>
+                  <th>Fecha / Hora (Chile)</th>
+                  <th>Ciudad · Región · Dispositivo</th>
+                  <th>Cómo Llegó (Origen / UTM)</th>
+                  <th>Recorrido Exacto</th>
+                  <th>Tiempo · Scroll</th>
+                  <th>Acción / Lead WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody id="an-sessions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Fila 5: Generador UTM + Analizador CSV Search Console (sin API) + Auditor Técnico Live -->
+        <div class="an-grid-3">
+          <!-- Tool 1: UTM Link Builder -->
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Generador Links Rastreados (UTM)</span>
+              <span class="an-badge gold">100% Precisión</span>
+            </div>
+            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:10px; line-height:1.45;">Usa estos enlaces en Instagram, Meta Ads, YouTube o Google Maps para saber exacto qué anuncio trajo el WhatsApp.</p>
+            <div style="display:grid; gap:8px;">
+              <div>
+                <label style="font-size:10px; color:#DCCBAE; text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Página Destino</label>
+                <select id="utm-page" class="an-dark-select" style="width:100%;">
+                  <option value="https://australdrone.cl/ai-solutions.html">AI Solutions (Vender Sin Corredora)</option>
+                  <option value="https://australdrone.cl/masterplan360.html">MasterPlan 360° (Loteos)</option>
+                  <option value="https://australdrone.cl/">Portada Principal (Dron 4K / FPV)</option>
+                  <option value="https://australdrone.cl/agenda.html">Agenda Clima Interactivo</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:10px; color:#DCCBAE; text-transform:uppercase; font-weight:700; display:block; margin-bottom:3px;">Canal / Plataforma</label>
+                <select id="utm-channel" class="an-dark-select" style="width:100%;">
+                  <option value="instagram|reel|reel_parcelas">Instagram · Reel Parcelas</option>
+                  <option value="instagram|bio|perfil_ig">Instagram · Enlace Bio</option>
+                  <option value="facebook|paid|meta_ads">Facebook / Instagram · Pauta Meta Ads</option>
+                  <option value="google_maps|organic|ficha_gbp">Google Business Profile / Maps</option>
+                  <option value="youtube|video|descripcion_yt">YouTube · Descripción Video</option>
+                  <option value="tiktok|bio|tiktok_parcelas">TikTok · Perfil / Videos</option>
+                  <option value="whatsapp|estado|estado_wa">WhatsApp · Estado / Difusión</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input id="utm-custom-camp" type="text" class="an-dark-input" placeholder="Campaña (ej. el_tabo)">
+                <input id="utm-custom-term" type="text" class="an-dark-input" placeholder="Palabra / Creativo">
+              </div>
+              <input id="utm-output" type="text" readonly class="an-dark-input" style="font-family:monospace; font-size:11px; color:#34D399;">
+              <button id="btn-copy-utm" type="button" class="an-btn gold" style="justify-content:center;">Copiar Enlace Rastreable</button>
+            </div>
+          </div>
+
+          <!-- Tool 2: Importador Opcional CSV Search Console (Sin API) -->
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Lector CSV Search Console (Sin API)</span>
+              <label class="an-btn" style="padding:4px 9px; font-size:10.5px; cursor:pointer;">
+                Cargar Consultas.csv
+                <input id="an-gsc-csv-input" type="file" accept=".csv,text/csv" style="display:none;">
+              </label>
+            </div>
+            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:8px; line-height:1.4;">Opcional: exporta <em>Consultas.csv</em> desde Google Search Console y súbelo aquí para cruzar palabras e impresiones sin usar API.</p>
+            <input id="an-gsc-csv-filter" type="text" class="an-dark-input" style="width:100%; margin-bottom:8px;" placeholder="Filtrar palabras del CSV...">
+            <div id="an-gsc-csv-body" style="max-height:200px; overflow-y:auto; font-size:11.5px; color:#9CA3AF;">Sin CSV cargado aún (se guarda en este navegador).</div>
+          </div>
+
+          <!-- Tool 3: Auditor Técnico En Vivo SEO · GEO · LLM -->
+          <div class="an-card">
+            <div class="an-card-head">
+              <span class="an-card-title">Auditoría Técnica En Vivo</span>
+              <button id="btn-run-seo-audit" type="button" class="an-btn emerald" style="padding:4px 9px; font-size:10.5px;">Escanear Sitio Ahora</button>
+            </div>
+            <p style="font-size:11.5px; color:#9CA3AF; margin-bottom:8px; line-height:1.4;">Verifica en vivo <code style="color:#DCCBAE;">meta geo.region</code>, <code style="color:#DCCBAE;">canonical</code>, JSON-LD, <code style="color:#DCCBAE;">llms.txt</code>, <code style="color:#DCCBAE;">sitemap.xml</code> y que <code style="color:#34D399;">ad-tracker.js</code> esté activo.</p>
+            <div id="an-audit-result" style="max-height:230px; overflow-y:auto; font-size:11px; color:#D1D5DB;">Presiona <strong>Escanear Sitio Ahora</strong> para inspeccionar producción en vivo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- MODAL HISTORIAL DE COTIZACIONES -->
@@ -1780,6 +2431,14 @@
         customLocation: null,
         osrmCache: {},
         _lastAutoAddr: '',
+        activeWorkspaceTab: 'quotes',
+        analyticsDays: 30,
+        analyticsPage: 'all',
+        analyticsSource: 'all',
+        analyticsGeoTab: 'cities',
+        analyticsSessMode: 'all',
+        analyticsData: null,
+        gscCsvRows: [],
       };
 
       function buildApiEndpoint(actionQuery) {
@@ -3391,6 +4050,581 @@
         return metrics;
       }
 
+      // ==================== RADAR SEO · GEO · LLM & ATRIBUCIÓN ====================
+      const SUPABASE_ANALYTICS_SQL = `-- Ejecuta en Supabase -> SQL Editor -> New Query
+create table if not exists public.australdrone_analytics_events (
+  id text primary key,
+  session_id text not null,
+  visitor_id text,
+  event_type text not null,
+  page_path text not null,
+  page_title text,
+  referrer_url text,
+  referrer_host text,
+  source_category text not null default 'direct',
+  source_name text not null default 'Directo',
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  utm_content text,
+  utm_term text,
+  click_id_type text,
+  cta_label text,
+  cta_target text,
+  duration_sec integer not null default 0,
+  scroll_pct integer not null default 0,
+  device_type text,
+  os_name text,
+  browser_name text,
+  country_code text,
+  region_name text,
+  city_name text,
+  latitude double precision,
+  longitude double precision,
+  landing_path text,
+  journey_json jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_ad_analytics_created_at on public.australdrone_analytics_events (created_at desc);
+create index if not exists idx_ad_analytics_session on public.australdrone_analytics_events (session_id, created_at desc);
+create index if not exists idx_ad_analytics_type on public.australdrone_analytics_events (event_type, created_at desc);
+create index if not exists idx_ad_analytics_source on public.australdrone_analytics_events (source_category, created_at desc);
+create index if not exists idx_ad_analytics_page on public.australdrone_analytics_events (page_path, created_at desc);
+alter table public.australdrone_analytics_events enable row level security;`;
+
+      function formatDurationShort(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        if (s < 60) return `${s}s`;
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        if (m < 60) return `${m}m ${String(rem).padStart(2, '0')}s`;
+        const h = Math.floor(m / 60);
+        return `${h}h ${String(m % 60).padStart(2, '0')}m`;
+      }
+
+      function formatChileStamp(isoStr) {
+        if (!isoStr) return '--';
+        try {
+          return new Intl.DateTimeFormat('es-CL', {
+            timeZone: 'America/Santiago',
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(new Date(isoStr));
+        } catch (_) {
+          return String(isoStr).slice(0, 16);
+        }
+      }
+
+      function getSourceBadgeClass(cat) {
+        if (cat === 'google') return 'google';
+        if (cat === 'llm') return 'llm';
+        if (cat === 'social') return 'social';
+        return 'direct';
+      }
+
+      function switchWorkspaceTab(tab) {
+        const isAnalytics = tab === 'analytics';
+        STATE.activeWorkspaceTab = isAnalytics ? 'analytics' : 'quotes';
+        document.getElementById('tab-mode-quotes').classList.toggle('active', !isAnalytics);
+        document.getElementById('tab-mode-analytics').classList.toggle('active', isAnalytics);
+        document.getElementById('quotes-topbar-left').classList.toggle('hidden', isAnalytics);
+        document.getElementById('quotes-topbar-right').classList.toggle('hidden', isAnalytics);
+        document.getElementById('quotes-split-view').classList.toggle('hidden', isAnalytics);
+        document.getElementById('analytics-view').classList.toggle('hidden', !isAnalytics);
+        if (isAnalytics) {
+          updateSelfIgnoreButton();
+          updateUtmPreview();
+          loadGscCsvFromStorage();
+          if (!STATE.analyticsData) loadAnalyticsDashboard();
+        }
+      }
+
+      function updateSelfIgnoreButton() {
+        const btn = document.getElementById('btn-an-self-ignore');
+        if (!btn) return;
+        const ignored = localStorage.getItem('ad_ignore_tracking') === '1';
+        btn.textContent = ignored ? 'Mi Navegador: Ignorado (Admin)' : 'Mi Navegador: Contando';
+        btn.classList.toggle('emerald', ignored);
+      }
+
+      async function loadAnalyticsDashboard() {
+        const btn = document.getElementById('btn-an-refresh');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Cargando...';
+        }
+        try {
+          const qs = `days=${encodeURIComponent(STATE.analyticsDays)}&page=${encodeURIComponent(STATE.analyticsPage)}&source=${encodeURIComponent(STATE.analyticsSource)}`;
+          const data = await apiFetch(`analytics_dashboard&${qs}`);
+          STATE.analyticsData = data;
+          renderAnalyticsDashboard(data);
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Error cargando analítica');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Actualizar en Vivo';
+          }
+        }
+      }
+
+      function renderTimelineSvg(timeline) {
+        const host = document.getElementById('an-timeline-chart');
+        if (!host) return;
+        if (!Array.isArray(timeline) || timeline.length === 0) {
+          host.innerHTML = '<div style="padding:36px; text-align:center; color:#6B7280; font-size:12px;">Sin datos en el período seleccionado.</div>';
+          return;
+        }
+        const W = 720;
+        const H = 195;
+        const padL = 32;
+        const padR = 12;
+        const padT = 18;
+        const padB = 28;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const maxVal = Math.max(1, ...timeline.map((d) => Math.max(d.sessions || 0, d.leads || 0)));
+        const n = timeline.length;
+        const step = innerW / Math.max(1, n);
+        const barW = Math.max(4, Math.min(22, step * 0.62));
+
+        let bars = '';
+        let labels = '';
+        const tickEvery = n <= 10 ? 1 : n <= 31 ? 4 : 10;
+
+        timeline.forEach((d, idx) => {
+          const x = padL + idx * step + (step - barW) / 2;
+          const sessH = ((d.sessions || 0) / maxVal) * innerH;
+          const leadH = ((d.leads || 0) / maxVal) * innerH;
+          const ySess = padT + (innerH - sessH);
+          const yLead = padT + (innerH - leadH);
+          const tip = `${d.date}: ${d.sessions} sesiones • ${d.pageviews} vistas • ${d.leads} leads`;
+
+          bars += `<g>
+            <title>${escapeHtml(tip)}</title>
+            <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${innerH}" rx="4" fill="rgba(255,255,255,0.03)"></rect>
+            ${sessH > 0 ? `<rect x="${x.toFixed(1)}" y="${ySess.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(3, sessH).toFixed(1)}" rx="4" fill="url(#adGoldGrad)"></rect>` : ''}
+            ${leadH > 0 ? `<rect x="${x.toFixed(1)}" y="${yLead.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(4, leadH).toFixed(1)}" rx="3" fill="#10B981"></rect>` : ''}
+          </g>`;
+
+          if (idx % tickEvery === 0 || idx === n - 1) {
+            const shortLbl = String(d.date || '').slice(5);
+            labels += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#9CA3AF" font-size="9.5">${escapeHtml(shortLbl)}</text>`;
+          }
+        });
+
+        const gridLines = [0, 0.5, 1].map((frac) => {
+          const y = padT + innerH * (1 - frac);
+          const val = Math.round(maxVal * frac);
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                  <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#6B7280" font-size="9.5">${val}</text>`;
+        }).join('');
+
+        host.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+            <defs>
+              <linearGradient id="adGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCCBAE" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#8C6D3F" stop-opacity="0.6" />
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            ${bars}
+            ${labels}
+          </svg>
+          <div style="display:flex; gap:14px; justify-content:flex-end; font-size:10.5px; color:#9CA3AF; margin-top:4px;">
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:#DCCBAE; display:inline-block;"></span>Sesiones</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:#10B981; display:inline-block;"></span>Clicks WhatsApp / Leads</span>
+          </div>
+        `;
+      }
+
+      function renderSourcesPanel(sources, llmBreakdown) {
+        const listEl = document.getElementById('an-sources-list');
+        const pillsEl = document.getElementById('an-llm-pills');
+        const badgeEl = document.getElementById('an-top-source-badge');
+        if (!listEl || !pillsEl) return;
+
+        if (!Array.isArray(sources) || sources.length === 0) {
+          listEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Aún no hay sesiones registradas en este rango.</div>';
+          pillsEl.innerHTML = '<span class="an-badge">Sin tráfico IA registrado aún</span>';
+          if (badgeEl) badgeEl.textContent = 'Sin datos';
+          return;
+        }
+
+        const totalSess = Math.max(1, sources.reduce((acc, s) => acc + s.sessions, 0));
+        if (badgeEl) badgeEl.textContent = `Top: ${sources[0].sourceName} (${sources[0].sessions})`;
+
+        listEl.innerHTML = sources.slice(0, 8).map((s) => {
+          const pct = Math.round((s.sessions / totalSess) * 100);
+          return `
+            <div class="an-bar-row">
+              <div class="an-bar-top">
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span class="an-badge ${getSourceBadgeClass(s.sourceCategory)}">${escapeHtml(s.sourceName)}</span>
+                  <span style="font-size:11px; color:#9CA3AF;">${formatDurationShort(s.avgDurationSec)} prom.</span>
+                </span>
+                <span style="font-weight:700; color:#FFFFFF;">${s.sessions} <span style="color:#9CA3AF; font-weight:500;">(${pct}%)</span>${s.leads > 0 ? ` · <span style="color:#34D399;">${s.leads} leads</span>` : ''}</span>
+              </div>
+              <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.max(4, pct)}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        if (!Array.isArray(llmBreakdown) || llmBreakdown.length === 0) {
+          pillsEl.innerHTML = '<span class="an-badge">ChatGPT · Perplexity · Gemini · Claude monitoreados (0 visitas hoy)</span>';
+        } else {
+          pillsEl.innerHTML = llmBreakdown.map((l) => `
+            <span class="an-badge llm">${escapeHtml(l.name)}: <strong>${l.sessions}</strong> (${l.leads} leads)</span>
+          `).join('');
+        }
+      }
+
+      function renderGeoList() {
+        const listEl = document.getElementById('an-geo-list');
+        if (!listEl || !STATE.analyticsData) return;
+        const rows = STATE.analyticsGeoTab === 'regions'
+          ? (STATE.analyticsData.geoRegions || []).map((r) => ({ name: r.region, sub: r.country, sessions: r.sessions, leads: r.leads, dur: 0 }))
+          : (STATE.analyticsData.geoCities || []).map((c) => ({ name: c.city, sub: `${c.region || ''}${c.country ? ' · ' + c.country : ''}`, sessions: c.sessions, leads: c.leads, dur: c.avgDurationSec }));
+
+        if (!rows.length) {
+          listEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Sin registros geográficos todavía.</div>';
+          return;
+        }
+        const maxSess = Math.max(1, rows[0].sessions);
+        listEl.innerHTML = rows.map((r, i) => {
+          const w = Math.round((r.sessions / maxSess) * 100);
+          return `
+            <div class="an-bar-row">
+              <div class="an-bar-top">
+                <span><strong style="color:#DCCBAE;">#${i + 1}</strong> <strong style="color:#FFFFFF;">${escapeHtml(r.name)}</strong> <span style="font-size:10.5px; color:#9CA3AF;">${escapeHtml(r.sub)}</span></span>
+                <span><strong>${r.sessions}</strong> vis.${r.dur ? ` · ${formatDurationShort(r.dur)}` : ''}${r.leads ? ` · <span style="color:#34D399; font-weight:700;">${r.leads} WA</span>` : ''}</span>
+              </div>
+              <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.max(4, w)}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPagesAndHeatmap(pages, heatmap, heatmapLeads) {
+        const pagesEl = document.getElementById('an-pages-list');
+        const hmWrap = document.getElementById('an-heatmap-wrap');
+        const peakBadge = document.getElementById('an-peak-hour-badge');
+        if (pagesEl) {
+          if (!Array.isArray(pages) || pages.length === 0) {
+            pagesEl.innerHTML = '<div style="color:#6B7280; font-size:12px;">Sin datos por página aún.</div>';
+          } else {
+            pagesEl.innerHTML = pages.map((p) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:7px 9px; border-radius:9px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); margin-bottom:6px; font-size:11.5px;">
+                <strong style="color:#FFFFFF; font-family:monospace;">${escapeHtml(p.path)}</strong>
+                <span style="color:#D1D5DB;">
+                  <strong>${p.sessions}</strong> ses. ·
+                  <span style="color:#DCCBAE;">${formatDurationShort(p.avgDurationSec)}</span> ·
+                  Scroll ${p.avgScrollPct}% ·
+                  <strong style="color:${p.leads > 0 ? '#34D399' : '#9CA3AF'};">${p.leads} leads (${p.convRatePct}%)</strong>
+                </span>
+              </div>
+            `).join('');
+          }
+        }
+
+        if (hmWrap && Array.isArray(heatmap) && heatmap.length === 7) {
+          const dayLabels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+          let maxCell = 1;
+          let peak = { day: 0, hour: 0, val: 0 };
+          for (let d = 0; d < 7; d += 1) {
+            for (let h = 0; h < 24; h += 1) {
+              const v = Number(heatmap[d][h]) || 0;
+              if (v > maxCell) maxCell = v;
+              if (v > peak.val) peak = { day: d, hour: h, val: v };
+            }
+          }
+          if (peakBadge) {
+            peakBadge.textContent = peak.val > 0
+              ? `Pico: ${dayLabels[peak.day]} ${String(peak.hour).padStart(2, '0')}:00 CLT (${peak.val})`
+              : 'Pico: Sin visitas';
+          }
+
+          let headerRow = '<div></div>';
+          for (let h = 0; h < 24; h += 1) {
+            headerRow += `<div style="text-align:center; font-size:8.5px; color:#6B7280;">${h % 3 === 0 ? String(h).padStart(2, '0') : ''}</div>`;
+          }
+          let rowsHtml = headerRow;
+          for (let d = 0; d < 7; d += 1) {
+            rowsHtml += `<div style="font-weight:700; color:#9CA3AF;">${dayLabels[d]}</div>`;
+            for (let h = 0; h < 24; h += 1) {
+              const v = Number(heatmap[d][h]) || 0;
+              const l = heatmapLeads && heatmapLeads[d] ? Number(heatmapLeads[d][h]) || 0 : 0;
+              const intensity = v > 0 ? Math.max(0.18, v / maxCell) : 0;
+              const bg = l > 0
+                ? `rgba(16, 185, 129, ${Math.min(0.95, intensity + 0.25).toFixed(2)})`
+                : v > 0
+                  ? `rgba(220, 203, 174, ${intensity.toFixed(2)})`
+                  : 'rgba(255, 255, 255, 0.04)';
+              rowsHtml += `<div class="an-hm-cell" style="background:${bg};" title="${dayLabels[d]} ${String(h).padStart(2, '0')}:00 CLT — ${v} sesiones${l ? `, ${l} leads` : ''}"></div>`;
+            }
+          }
+          hmWrap.innerHTML = `<div class="an-heatmap-grid">${rowsHtml}</div>`;
+        }
+      }
+
+      function renderSessionsFeed() {
+        const tbody = document.getElementById('an-sessions-tbody');
+        const topCtasBar = document.getElementById('an-top-ctas-bar');
+        const searchVal = (document.getElementById('an-session-search')?.value || '').trim().toLowerCase();
+        if (!tbody || !STATE.analyticsData) return;
+
+        if (topCtasBar) {
+          const ctas = STATE.analyticsData.topCtas || [];
+          topCtasBar.innerHTML = ctas.length === 0
+            ? '<span style="font-size:11px; color:#6B7280;">Aún no hay clics en botones WhatsApp / herramientas en este rango.</span>'
+            : ctas.map((c) => `<span class="an-badge ${c.type === 'whatsapp_click' || c.type === 'form_submit' ? 'lead' : 'gold'}">${escapeHtml(c.label)}: <strong>${c.count}</strong> · vía ${escapeHtml(c.topSource)}</span>`).join('');
+        }
+
+        let rows = STATE.analyticsData.recentSessions || [];
+        if (STATE.analyticsSessMode === 'leads') {
+          rows = rows.filter((s) => s.isLead || (s.conversions && s.conversions.length > 0));
+        }
+        if (searchVal) {
+          rows = rows.filter((s) => {
+            const hay = [
+              s.cityName,
+              s.regionName,
+              s.sourceName,
+              s.referrerHost,
+              s.utmSource,
+              s.utmCampaign,
+              s.utmTerm,
+              ...(s.pagesVisited || []),
+              ...(s.conversions || []).map((c) => c.label),
+            ].join(' ').toLowerCase();
+            return hay.includes(searchVal);
+          });
+        }
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6B7280; padding:24px;">Sin sesiones que coincidan con este filtro.</td></tr>';
+          return;
+        }
+
+        const nowMs = Date.now();
+        tbody.innerHTML = rows.map((s) => {
+          const isRecent = (nowMs - new Date(s.lastAt).getTime()) <= 15 * 60 * 1000;
+          const utmTags = [s.utmSource, s.utmCampaign, s.utmTerm].filter(Boolean).join(' / ');
+          const journeyStr = (s.pagesVisited || [s.landingPath]).join(' → ');
+          const convHtml = (s.conversions || []).length > 0
+            ? s.conversions.map((c) => `<div style="margin-bottom:3px;"><span class="an-badge ${c.type === 'whatsapp_click' || c.type === 'form_submit' ? 'lead' : 'gold'}">${escapeHtml(c.label)}</span></div>`).join('')
+            : '<span style="color:#6B7280;">Solo lectura</span>';
+
+          return `
+            <tr>
+              <td style="white-space:nowrap;">
+                <div style="font-weight:700; color:#FFFFFF;">${escapeHtml(formatChileStamp(s.startedAt))}</div>
+                <div style="margin-top:3px; display:flex; gap:4px;">
+                  ${isRecent ? '<span class="an-badge lead">ACTIVO</span>' : ''}
+                  ${s.isReturning ? '<span class="an-badge gold">RECURRENTE</span>' : ''}
+                </div>
+              </td>
+              <td>
+                <div style="font-weight:700; color:#FFFFFF;">${escapeHtml(s.cityName)}</div>
+                <div style="font-size:10.5px; color:#9CA3AF;">${escapeHtml(s.regionName)} · ${escapeHtml(s.deviceType)} (${escapeHtml(s.browserName)})</div>
+              </td>
+              <td>
+                <span class="an-badge ${getSourceBadgeClass(s.sourceCategory)}">${escapeHtml(s.sourceName)}</span>
+                ${s.referrerHost ? `<div style="font-size:10px; color:#9CA3AF; margin-top:3px;">${escapeHtml(s.referrerHost)}</div>` : ''}
+                ${utmTags ? `<div style="font-size:10px; color:#DCCBAE; margin-top:2px;">UTM: ${escapeHtml(utmTags)}</div>` : ''}
+              </td>
+              <td style="font-family:monospace; font-size:10.5px; color:#D1D5DB; max-width:210px;">
+                ${escapeHtml(journeyStr)}
+              </td>
+              <td style="white-space:nowrap;">
+                <strong style="color:#DCCBAE;">${formatDurationShort(s.totalDurationSec)}</strong>
+                <div style="font-size:10.5px; color:#9CA3AF;">Scroll ${s.maxScrollPct}%</div>
+              </td>
+              <td>${convHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAnalyticsDashboard(data) {
+        STATE.analyticsData = data;
+        const setupBanner = document.getElementById('an-setup-banner');
+        const setupReason = document.getElementById('an-setup-reason');
+        if (setupBanner) {
+          setupBanner.classList.toggle('hidden', !data.setupRequired);
+          if (data.setupRequired && setupReason && data.reason) {
+            setupReason.textContent = data.reason;
+          }
+        }
+
+        if (data.setupRequired) {
+          renderTimelineSvg([]);
+          renderSourcesPanel([], []);
+          renderGeoList();
+          renderPagesAndHeatmap([], [], []);
+          document.getElementById('an-sessions-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#FBBF24; padding:22px;">Ejecuta el SQL en Supabase para comenzar a ver visitas en vivo.</td></tr>';
+          return;
+        }
+
+        const k = data.kpis || {};
+        document.getElementById('an-kpi-sessions').textContent = String(k.uniqueSessions || 0);
+        document.getElementById('an-kpi-sessions-sub').textContent = `${k.totalPageviews || 0} vistas • ${k.liveNow || 0} activas (15m) • ${k.returningSessions || 0} rec.`;
+        document.getElementById('an-kpi-duration').textContent = formatDurationShort(k.avgDurationSec || 0);
+        document.getElementById('an-kpi-scroll-sub').textContent = `Lectura scroll prom.: ${k.avgScrollPct || 0}%`;
+        document.getElementById('an-kpi-leads').textContent = String((k.whatsappClicks || 0) + (k.formSubmits || 0));
+        document.getElementById('an-kpi-conv-sub').textContent = `WA: ${k.whatsappClicks || 0} • Forms: ${k.formSubmits || 0} (${k.conversionRatePct || 0}%)`;
+
+        const llmCount = (data.llmBreakdown || []).reduce((acc, l) => acc + l.sessions, 0);
+        const llmLeads = (data.llmBreakdown || []).reduce((acc, l) => acc + l.leads, 0);
+        document.getElementById('an-kpi-llm').textContent = String(llmCount);
+        document.getElementById('an-kpi-llm-sub').textContent = llmCount > 0 ? `${llmLeads} leads desde IA` : 'ChatGPT, Perplexity, Gemini, Claude';
+
+        const topCity = (data.geoCities && data.geoCities[0]) ? data.geoCities[0].city : '-';
+        document.getElementById('an-kpi-city').textContent = topCity;
+        document.getElementById('an-kpi-mobile-sub').textContent = `${k.mobileSharePct || 0}% desde celular`;
+        document.getElementById('an-kpi-tools').textContent = String(k.toolUses || 0);
+        document.getElementById('an-timeline-summary').textContent = `Últimos ${data.days || 30} días (${data.totalEvents || 0} eventos)`;
+
+        renderTimelineSvg(data.timeline || []);
+        renderSourcesPanel(data.sources || [], data.llmBreakdown || []);
+        renderGeoList();
+        renderPagesAndHeatmap(data.pages || [], data.heatmap || [], data.heatmapLeads || []);
+        renderSessionsFeed();
+      }
+
+      function updateUtmPreview() {
+        const base = document.getElementById('utm-page')?.value || 'https://australdrone.cl/ai-solutions.html';
+        const ch = (document.getElementById('utm-channel')?.value || 'instagram|reel|reel_parcelas').split('|');
+        const campExtra = (document.getElementById('utm-custom-camp')?.value || '').trim().replace(/\s+/g, '_').toLowerCase();
+        const termExtra = (document.getElementById('utm-custom-term')?.value || '').trim().replace(/\s+/g, '_').toLowerCase();
+        const u = new URL(base);
+        u.searchParams.set('utm_source', ch[0] || 'instagram');
+        u.searchParams.set('utm_medium', ch[1] || 'social');
+        u.searchParams.set('utm_campaign', campExtra || ch[2] || 'general');
+        if (termExtra) u.searchParams.set('utm_term', termExtra);
+        const out = document.getElementById('utm-output');
+        if (out) out.value = u.toString();
+      }
+
+      function parseCsvLine(line, sep) {
+        const cells = [];
+        let cur = '';
+        let inQ = false;
+        for (let i = 0; i < line.length; i += 1) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i += 1; }
+            else inQ = !inQ;
+          } else if (ch === sep && !inQ) {
+            cells.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        cells.push(cur.trim());
+        return cells;
+      }
+
+      function loadGscCsvFromStorage() {
+        try {
+          const raw = localStorage.getItem('ad_gsc_csv_v1');
+          if (raw) STATE.gscCsvRows = JSON.parse(raw);
+        } catch (_) { STATE.gscCsvRows = []; }
+        renderGscCsvTable();
+      }
+
+      function parseGscCsvText(csvText) {
+        const lines = String(csvText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) return [];
+        const sep = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
+        const headers = parseCsvLine(lines[0], sep).map((h) => h.toLowerCase());
+        const qIdx = headers.findIndex((h) => h.includes('consulta') || h.includes('query') || h.includes('página') || h.includes('page'));
+        const clkIdx = headers.findIndex((h) => h.includes('clic') || h.includes('click'));
+        const impIdx = headers.findIndex((h) => h.includes('impres'));
+        const posIdx = headers.findIndex((h) => h.includes('posici') || h.includes('position'));
+        const rows = [];
+        for (let i = 1; i < lines.length; i += 1) {
+          const cols = parseCsvLine(lines[i], sep);
+          const query = cols[qIdx >= 0 ? qIdx : 0] || '';
+          if (!query) continue;
+          rows.push({
+            query,
+            clicks: Number(String(cols[clkIdx >= 0 ? clkIdx : 1] || '0').replace(/\./g, '').replace(',', '.')) || 0,
+            impressions: Number(String(cols[impIdx >= 0 ? impIdx : 2] || '0').replace(/\./g, '').replace(',', '.')) || 0,
+            position: Number(String(cols[posIdx >= 0 ? posIdx : 4] || '0').replace(',', '.')) || 0,
+          });
+        }
+        STATE.gscCsvRows = rows;
+        try { localStorage.setItem('ad_gsc_csv_v1', JSON.stringify(rows.slice(0, 500))); } catch (_) {}
+        renderGscCsvTable();
+      }
+
+      function renderGscCsvTable() {
+        const host = document.getElementById('an-gsc-csv-body');
+        if (!host) return;
+        const rows = STATE.gscCsvRows || [];
+        if (!rows.length) {
+          host.innerHTML = 'Sin CSV cargado aún (se guarda en este navegador).';
+          return;
+        }
+        const f = (document.getElementById('an-gsc-csv-filter')?.value || '').trim().toLowerCase();
+        const filtered = f ? rows.filter((r) => r.query.toLowerCase().includes(f)) : rows;
+        host.innerHTML = filtered.slice(0, 60).map((r) => {
+          const isOpp = r.impressions >= 3 && r.clicks === 0;
+          return `
+            <div style="display:flex; justify-content:space-between; gap:6px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+              <span style="color:#FFFFFF; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.query)}</span>
+              <span style="white-space:nowrap;">
+                <strong style="color:${r.clicks > 0 ? '#34D399' : '#9CA3AF'};">${r.clicks}c</strong> ·
+                <span style="color:#DCCBAE;">${r.impressions}i</span>
+                ${r.position ? ` · #${r.position.toFixed(1)}` : ''}
+                ${isOpp ? ' <span class="an-badge warn" style="padding:1px 5px; font-size:9px;">Mejorar CTR</span>' : ''}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function runSeoAuditUI() {
+        const btn = document.getElementById('btn-run-seo-audit');
+        const box = document.getElementById('an-audit-result');
+        if (!box) return;
+        if (btn) { btn.disabled = true; btn.textContent = 'Escaneando...'; }
+        box.innerHTML = '<div style="color:#9CA3AF;">Consultando páginas en vivo en australdrone.cl...</div>';
+        try {
+          const data = await apiFetch('seo_audit');
+          const pagesHtml = (data.pages || []).map((p) => {
+            const ok = p.status === 200 && p.hasTracker && p.jsonLdValid > 0 && p.geoRegion === 'CL';
+            return `
+              <div style="padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); margin-bottom:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="color:#FFFFFF; font-family:monospace;">${escapeHtml(p.path)}</strong>
+                  <span class="an-badge ${ok ? 'lead' : 'gold'}">${p.status === 200 ? '200 OK' : 'Err ' + p.status} · GEO: ${escapeHtml(p.geoRegion || '-')}</span>
+                </div>
+                <div style="font-size:10px; color:#9CA3AF; margin-top:3px;">
+                  Schema JSON-LD: ${p.jsonLdValid}/${p.jsonLdCount} · Tracker: ${p.hasTracker ? 'Activo' : 'Falta'} · Title: ${p.titleLen || 0} car.
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          const files = data.files || {};
+          const fHtml = Object.entries(files).map(([name, info]) => `
+            <span class="an-badge ${info.status === 200 ? 'lead' : 'gold'}">${escapeHtml(name)}: ${info.status}${info.allowsLlmBots ? ' · LLMs OK' : ''}${info.lastmods && info.lastmods[0] ? ' · ' + escapeHtml(info.lastmods[0]) : ''}</span>
+          `).join(' ');
+
+          box.innerHTML = `${pagesHtml}<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${fHtml}</div>`;
+        } catch (err) {
+          box.innerHTML = `<div style="color:#F87171;">${escapeHtml(err && err.message ? err.message : 'Error ejecutando auditoría')}</div>`;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Escanear Sitio Ahora'; }
+        }
+      }
+
       function renderEmitterStatic() {
         const em = STATE.workspace.emitter;
         document.getElementById('p-emitter-name').textContent = em.name;
@@ -4453,6 +5687,107 @@
           reader.readAsText(file);
           e.target.value = '';
         });
+
+        document.getElementById('tab-mode-quotes').addEventListener('click', () => switchWorkspaceTab('quotes'));
+        document.getElementById('tab-mode-analytics').addEventListener('click', () => switchWorkspaceTab('analytics'));
+        document.getElementById('btn-an-refresh').addEventListener('click', loadAnalyticsDashboard);
+        document.getElementById('btn-an-retry-setup').addEventListener('click', loadAnalyticsDashboard);
+
+        document.getElementById('btn-an-copy-sql').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(SUPABASE_ANALYTICS_SQL);
+            showToast('SQL de analítica copiado al portapapeles.');
+          } catch (_) {
+            showToast('Copia el SQL desde supabase_analytics.sql en el repositorio.');
+          }
+        });
+
+        document.getElementById('btn-an-self-ignore').addEventListener('click', () => {
+          const cur = localStorage.getItem('ad_ignore_tracking') === '1';
+          if (cur) localStorage.removeItem('ad_ignore_tracking');
+          else localStorage.setItem('ad_ignore_tracking', '1');
+          updateSelfIgnoreButton();
+          showToast(!cur ? 'Este navegador ya no sumará visitas propias.' : 'Este navegador volverá a contar visitas.');
+        });
+
+        document.querySelectorAll('#an-days-group .an-pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#an-days-group .an-pill-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            STATE.analyticsDays = Number(btn.getAttribute('data-days')) || 30;
+            loadAnalyticsDashboard();
+          });
+        });
+
+        document.getElementById('an-page-filter').addEventListener('change', (e) => {
+          STATE.analyticsPage = e.target.value || 'all';
+          loadAnalyticsDashboard();
+        });
+
+        document.getElementById('an-source-filter').addEventListener('change', (e) => {
+          STATE.analyticsSource = e.target.value || 'all';
+          loadAnalyticsDashboard();
+        });
+
+        document.getElementById('btn-geo-cities').addEventListener('click', () => {
+          STATE.analyticsGeoTab = 'cities';
+          document.getElementById('btn-geo-cities').classList.add('active');
+          document.getElementById('btn-geo-regions').classList.remove('active');
+          renderGeoList();
+        });
+
+        document.getElementById('btn-geo-regions').addEventListener('click', () => {
+          STATE.analyticsGeoTab = 'regions';
+          document.getElementById('btn-geo-regions').classList.add('active');
+          document.getElementById('btn-geo-cities').classList.remove('active');
+          renderGeoList();
+        });
+
+        document.getElementById('btn-sess-all').addEventListener('click', () => {
+          STATE.analyticsSessMode = 'all';
+          document.getElementById('btn-sess-all').classList.add('active');
+          document.getElementById('btn-sess-leads').classList.remove('active');
+          renderSessionsFeed();
+        });
+
+        document.getElementById('btn-sess-leads').addEventListener('click', () => {
+          STATE.analyticsSessMode = 'leads';
+          document.getElementById('btn-sess-leads').classList.add('active');
+          document.getElementById('btn-sess-all').classList.remove('active');
+          renderSessionsFeed();
+        });
+
+        document.getElementById('an-session-search').addEventListener('input', renderSessionsFeed);
+        ['utm-page', 'utm-channel', 'utm-custom-camp', 'utm-custom-term'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateUtmPreview);
+          document.getElementById(id).addEventListener('change', updateUtmPreview);
+        });
+
+        document.getElementById('btn-copy-utm').addEventListener('click', async () => {
+          updateUtmPreview();
+          const val = document.getElementById('utm-output').value;
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast('Enlace rastreable UTM copiado.');
+          } catch (_) {
+            showToast('Copia manualmente el enlace generado.');
+          }
+        });
+
+        document.getElementById('an-gsc-csv-input').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            parseGscCsvText(String(r.result || ''));
+            showToast(`CSV cargado (${(STATE.gscCsvRows || []).length} consultas).`);
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+
+        document.getElementById('an-gsc-csv-filter').addEventListener('input', renderGscCsvTable);
+        document.getElementById('btn-run-seo-audit').addEventListener('click', runSeoAuditUI);
 
         document.getElementById('btn-logout').addEventListener('click', () => {
           STATE.token = '';

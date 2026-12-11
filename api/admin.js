@@ -918,6 +918,543 @@ async function deleteCloudQuote(id) {
   return { storageMode: 'supabase', deleted: true };
 }
 
+function getChileTimeParts(isoStr) {
+  const dt = new Date(isoStr);
+  if (Number.isNaN(dt.getTime())) {
+    return { date: '', hour: 0, dayIdx: 0 };
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Santiago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    hour12: false,
+    weekday: 'short',
+  }).formatToParts(dt);
+  const get = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+  const date = `${get('year')}-${get('month')}-${get('day')}`;
+  const rawHour = Number(get('hour')) || 0;
+  const hour = rawHour === 24 ? 0 : Math.max(0, Math.min(23, rawHour));
+  const dayMap = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+  const dayIdx = dayMap[get('weekday')] !== undefined ? dayMap[get('weekday')] : 0;
+  return { date, hour, dayIdx };
+}
+
+function normalizePagePath(p) {
+  const raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
+  if (raw === '/index.html') return '/';
+  if (raw === '/ai-solutions') return '/ai-solutions.html';
+  if (raw === '/masterplan360') return '/masterplan360.html';
+  if (raw === '/agenda') return '/agenda.html';
+  return raw;
+}
+
+async function fetchAnalyticsDashboard({ days = 30, pageFilter = 'all', sourceFilter = 'all' }) {
+  const table = process.env.SUPABASE_ANALYTICS_TABLE || 'australdrone_analytics_events';
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_KEY) {
+    return {
+      ok: true,
+      setupRequired: true,
+      storageMode: 'local',
+      tableName: table,
+      reason: 'SUPABASE_URL / SUPABASE_SERVICE_KEY no configurados.',
+    };
+  }
+
+  const safeDays = [1, 7, 30, 90].includes(Number(days)) ? Number(days) : 30;
+  const sinceIso = new Date(Date.now() - safeDays * 86400 * 1000).toISOString();
+
+  let rows = [];
+  try {
+    const query = `${table}?select=id,session_id,visitor_id,event_type,page_path,page_title,referrer_host,source_category,source_name,utm_source,utm_medium,utm_campaign,utm_content,utm_term,click_id_type,cta_label,cta_target,duration_sec,scroll_pct,device_type,os_name,browser_name,country_code,region_name,city_name,latitude,longitude,landing_path,journey_json,created_at&created_at=gte.${encodeURIComponent(sinceIso)}&order=created_at.asc&limit=5000`;
+    rows = await supabaseRequest(query);
+  } catch (err) {
+    const msg = String(err && err.message ? err.message : '');
+    if (msg.includes('42P01') || msg.includes('does not exist') || msg.includes('404')) {
+      return {
+        ok: true,
+        setupRequired: true,
+        storageMode: 'supabase',
+        tableName: table,
+        reason: 'La tabla de analítica aún no existe en Supabase. Ejecuta el SQL de activación.',
+      };
+    }
+    throw err;
+  }
+
+  const events = Array.isArray(rows) ? rows : [];
+  const sessionsMap = new Map();
+  const visitorCounts = new Map();
+
+  for (const ev of events) {
+    const sid = ev.session_id || ev.id;
+    let s = sessionsMap.get(sid);
+    if (!s) {
+      s = {
+        sessionId: sid,
+        visitorId: ev.visitor_id || sid,
+        startedAt: ev.created_at,
+        lastAt: ev.created_at,
+        sourceCategory: ev.source_category || 'direct',
+        sourceName: ev.source_name || 'Directo',
+        referrerHost: ev.referrer_host || '',
+        utmSource: ev.utm_source || '',
+        utmMedium: ev.utm_medium || '',
+        utmCampaign: ev.utm_campaign || '',
+        utmContent: ev.utm_content || '',
+        utmTerm: ev.utm_term || '',
+        clickIdType: ev.click_id_type || '',
+        countryCode: ev.country_code || 'CL',
+        regionName: ev.region_name || '',
+        cityName: ev.city_name || '',
+        latitude: ev.latitude,
+        longitude: ev.longitude,
+        deviceType: ev.device_type || 'desktop',
+        osName: ev.os_name || '',
+        browserName: ev.browser_name || '',
+        landingPath: normalizePagePath(ev.landing_path || ev.page_path),
+        pageDurations: new Map(),
+        maxScrollPct: 0,
+        pageviews: 0,
+        pagesVisited: [],
+        conversions: [],
+        ctaTargets: [],
+      };
+      sessionsMap.set(sid, s);
+      if (s.visitorId) {
+        visitorCounts.set(s.visitorId, (visitorCounts.get(s.visitorId) || 0) + 1);
+      }
+    }
+
+    if (ev.created_at > s.lastAt) s.lastAt = ev.created_at;
+    if (!s.cityName && ev.city_name) s.cityName = ev.city_name;
+    if (!s.regionName && ev.region_name) s.regionName = ev.region_name;
+    if (s.sourceCategory === 'direct' && ev.source_category && ev.source_category !== 'direct') {
+      s.sourceCategory = ev.source_category;
+      s.sourceName = ev.source_name || s.sourceName;
+      s.referrerHost = ev.referrer_host || s.referrerHost;
+    }
+
+    const pPath = normalizePagePath(ev.page_path);
+    if (ev.event_type === 'pageview') {
+      s.pageviews += 1;
+      if (!s.pagesVisited.includes(pPath)) s.pagesVisited.push(pPath);
+    }
+    if (Array.isArray(ev.journey_json)) {
+      for (const jp of ev.journey_json) {
+        const normJ = normalizePagePath(jp);
+        if (normJ && !s.pagesVisited.includes(normJ)) s.pagesVisited.push(normJ);
+      }
+    }
+    if (!s.pagesVisited.includes(pPath)) s.pagesVisited.push(pPath);
+
+    const prevDur = s.pageDurations.get(pPath) || 0;
+    if ((Number(ev.duration_sec) || 0) > prevDur) {
+      s.pageDurations.set(pPath, Number(ev.duration_sec) || 0);
+    }
+    if ((Number(ev.scroll_pct) || 0) > s.maxScrollPct) {
+      s.maxScrollPct = Number(ev.scroll_pct) || 0;
+    }
+    if (['whatsapp_click', 'form_submit', 'cta_click', 'tool_use'].includes(ev.event_type)) {
+      s.conversions.push({
+        type: ev.event_type,
+        label: ev.cta_label || ev.event_type,
+        target: ev.cta_target || '',
+        pagePath: pPath,
+        at: ev.created_at,
+      });
+    }
+  }
+
+  let sessions = [...sessionsMap.values()].map((s) => {
+    let totalDuration = 0;
+    for (const d of s.pageDurations.values()) totalDuration += d;
+    const isLead = s.conversions.some((c) => c.type === 'whatsapp_click' || c.type === 'form_submit');
+    const clt = getChileTimeParts(s.startedAt);
+    return {
+      ...s,
+      totalDurationSec: totalDuration,
+      isReturning: (visitorCounts.get(s.visitorId) || 0) > 1,
+      isLead,
+      cltDate: clt.date,
+      cltHour: clt.hour,
+      cltDayIdx: clt.dayIdx,
+    };
+  });
+
+  if (pageFilter && pageFilter !== 'all') {
+    const normFilter = normalizePagePath(pageFilter);
+    sessions = sessions.filter((s) => s.landingPath === normFilter || s.pagesVisited.includes(normFilter));
+  }
+  if (sourceFilter && sourceFilter !== 'all') {
+    sessions = sessions.filter((s) => s.sourceCategory === sourceFilter);
+  }
+
+  const nowMs = Date.now();
+  const totalPageviews = sessions.reduce((acc, s) => acc + Math.max(1, s.pageviews), 0);
+  const uniqueSessions = sessions.length;
+  const returningSessions = sessions.filter((s) => s.isReturning).length;
+  const avgDurationSec = uniqueSessions
+    ? Math.round(sessions.reduce((acc, s) => acc + s.totalDurationSec, 0) / uniqueSessions)
+    : 0;
+  const avgScrollPct = uniqueSessions
+    ? Math.round(sessions.reduce((acc, s) => acc + s.maxScrollPct, 0) / uniqueSessions)
+    : 0;
+  const whatsappClicks = sessions.reduce(
+    (acc, s) => acc + s.conversions.filter((c) => c.type === 'whatsapp_click').length,
+    0
+  );
+  const formSubmits = sessions.reduce(
+    (acc, s) => acc + s.conversions.filter((c) => c.type === 'form_submit').length,
+    0
+  );
+  const toolUses = sessions.reduce(
+    (acc, s) => acc + s.conversions.filter((c) => c.type === 'tool_use').length,
+    0
+  );
+  const convertedSessions = sessions.filter((s) => s.isLead).length;
+  const conversionRatePct = uniqueSessions ? Number(((convertedSessions / uniqueSessions) * 100).toFixed(1)) : 0;
+  const liveNow = sessions.filter((s) => nowMs - new Date(s.lastAt).getTime() <= 15 * 60 * 1000).length;
+  const mobileSessions = sessions.filter((s) => s.deviceType === 'mobile').length;
+  const mobileSharePct = uniqueSessions ? Math.round((mobileSessions / uniqueSessions) * 100) : 0;
+
+  // Source aggregation
+  const sourceAgg = new Map();
+  const llmAgg = new Map();
+  const cityAgg = new Map();
+  const regionAgg = new Map();
+  const pageAgg = new Map();
+  const timelineMap = new Map();
+  const ctaAgg = new Map();
+  const utmAgg = new Map();
+  const heatmap = Array.from({ length: 7 }, () => Array(24).fill(0));
+  const heatmapLeads = Array.from({ length: 7 }, () => Array(24).fill(0));
+
+  for (let i = safeDays - 1; i >= 0; i -= 1) {
+    const dStr = getChileTimeParts(new Date(nowMs - i * 86400 * 1000).toISOString()).date;
+    if (dStr && !timelineMap.has(dStr)) {
+      timelineMap.set(dStr, { date: dStr, sessions: 0, pageviews: 0, leads: 0 });
+    }
+  }
+
+  for (const s of sessions) {
+    // Source
+    const srcKey = `${s.sourceCategory}:${s.sourceName}`;
+    if (!sourceAgg.has(srcKey)) {
+      sourceAgg.set(srcKey, {
+        sourceCategory: s.sourceCategory,
+        sourceName: s.sourceName,
+        sessions: 0,
+        durationSum: 0,
+        leads: 0,
+      });
+    }
+    const sa = sourceAgg.get(srcKey);
+    sa.sessions += 1;
+    sa.durationSum += s.totalDurationSec;
+    if (s.isLead) sa.leads += 1;
+
+    if (s.sourceCategory === 'llm') {
+      if (!llmAgg.has(s.sourceName)) {
+        llmAgg.set(s.sourceName, { name: s.sourceName, sessions: 0, leads: 0, durationSum: 0 });
+      }
+      const la = llmAgg.get(s.sourceName);
+      la.sessions += 1;
+      la.durationSum += s.totalDurationSec;
+      if (s.isLead) la.leads += 1;
+    }
+
+    // Geo city & region
+    const cityLabel = s.cityName || 'Ubicación no informada';
+    const regionLabel = s.regionName || (s.countryCode === 'CL' ? 'Chile (Otra)' : s.countryCode);
+    const cityKey = `${cityLabel}|${regionLabel}|${s.countryCode}`;
+    if (!cityAgg.has(cityKey)) {
+      cityAgg.set(cityKey, {
+        city: cityLabel,
+        region: regionLabel,
+        country: s.countryCode,
+        lat: s.latitude,
+        lon: s.longitude,
+        sessions: 0,
+        leads: 0,
+        durationSum: 0,
+      });
+    }
+    const ca = cityAgg.get(cityKey);
+    ca.sessions += 1;
+    ca.durationSum += s.totalDurationSec;
+    if (s.isLead) ca.leads += 1;
+
+    if (!regionAgg.has(regionLabel)) {
+      regionAgg.set(regionLabel, { region: regionLabel, country: s.countryCode, sessions: 0, leads: 0 });
+    }
+    const ra = regionAgg.get(regionLabel);
+    ra.sessions += 1;
+    if (s.isLead) ra.leads += 1;
+
+    // Pages visited
+    for (const p of s.pagesVisited) {
+      if (!pageAgg.has(p)) {
+        pageAgg.set(p, { path: p, sessions: 0, durationSum: 0, scrollSum: 0, leads: 0 });
+      }
+      const pa = pageAgg.get(p);
+      pa.sessions += 1;
+      pa.durationSum += s.pageDurations.get(p) || 0;
+      pa.scrollSum += s.maxScrollPct;
+      if (s.conversions.some((c) => c.pagePath === p && (c.type === 'whatsapp_click' || c.type === 'form_submit'))) {
+        pa.leads += 1;
+      }
+    }
+
+    // Timeline
+    if (s.cltDate) {
+      if (!timelineMap.has(s.cltDate)) {
+        timelineMap.set(s.cltDate, { date: s.cltDate, sessions: 0, pageviews: 0, leads: 0 });
+      }
+      const t = timelineMap.get(s.cltDate);
+      t.sessions += 1;
+      t.pageviews += Math.max(1, s.pageviews);
+      if (s.isLead) t.leads += 1;
+    }
+
+    // Heatmap
+    if (heatmap[s.cltDayIdx] && heatmap[s.cltDayIdx][s.cltHour] !== undefined) {
+      heatmap[s.cltDayIdx][s.cltHour] += 1;
+      if (s.isLead) heatmapLeads[s.cltDayIdx][s.cltHour] += 1;
+    }
+
+    // CTAs
+    for (const c of s.conversions) {
+      const ck = `${c.type}|${c.label}|${c.pagePath}`;
+      if (!ctaAgg.has(ck)) {
+        ctaAgg.set(ck, { type: c.type, label: c.label, pagePath: c.pagePath, count: 0, topSources: new Map() });
+      }
+      const cg = ctaAgg.get(ck);
+      cg.count += 1;
+      cg.topSources.set(s.sourceName, (cg.topSources.get(s.sourceName) || 0) + 1);
+    }
+
+    // UTMs
+    if (s.utmSource || s.utmCampaign || s.utmTerm) {
+      const uk = `${s.utmSource}|${s.utmCampaign}|${s.utmContent}|${s.utmTerm}`;
+      if (!utmAgg.has(uk)) {
+        utmAgg.set(uk, {
+          utmSource: s.utmSource || '-',
+          utmCampaign: s.utmCampaign || '-',
+          utmContent: s.utmContent || '-',
+          utmTerm: s.utmTerm || '-',
+          sessions: 0,
+          leads: 0,
+        });
+      }
+      const ua = utmAgg.get(uk);
+      ua.sessions += 1;
+      if (s.isLead) ua.leads += 1;
+    }
+  }
+
+  const sources = [...sourceAgg.values()]
+    .map((x) => ({
+      ...x,
+      avgDurationSec: x.sessions ? Math.round(x.durationSum / x.sessions) : 0,
+      convRatePct: x.sessions ? Number(((x.leads / x.sessions) * 100).toFixed(1)) : 0,
+    }))
+    .sort((a, b) => b.sessions - a.sessions);
+
+  const llmBreakdown = [...llmAgg.values()]
+    .map((x) => ({ ...x, avgDurationSec: x.sessions ? Math.round(x.durationSum / x.sessions) : 0 }))
+    .sort((a, b) => b.sessions - a.sessions);
+
+  const geoCities = [...cityAgg.values()]
+    .map((x) => ({ ...x, avgDurationSec: x.sessions ? Math.round(x.durationSum / x.sessions) : 0 }))
+    .sort((a, b) => b.sessions - a.sessions)
+    .slice(0, 20);
+
+  const geoRegions = [...regionAgg.values()]
+    .sort((a, b) => b.sessions - a.sessions)
+    .slice(0, 16);
+
+  const pages = [...pageAgg.values()]
+    .map((x) => ({
+      path: x.path,
+      sessions: x.sessions,
+      avgDurationSec: x.sessions ? Math.round(x.durationSum / x.sessions) : 0,
+      avgScrollPct: x.sessions ? Math.round(x.scrollSum / x.sessions) : 0,
+      leads: x.leads,
+      convRatePct: x.sessions ? Number(((x.leads / x.sessions) * 100).toFixed(1)) : 0,
+    }))
+    .sort((a, b) => b.sessions - a.sessions);
+
+  const timeline = [...timelineMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+
+  const topCtas = [...ctaAgg.values()]
+    .map((c) => {
+      const sortedSrc = [...c.topSources.entries()].sort((a, b) => b[1] - a[1]);
+      return {
+        type: c.type,
+        label: c.label,
+        pagePath: c.pagePath,
+        count: c.count,
+        topSource: sortedSrc[0] ? sortedSrc[0][0] : 'Directo',
+      };
+    })
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 18);
+
+  const utmCampaigns = [...utmAgg.values()].sort((a, b) => b.sessions - a.sessions).slice(0, 20);
+
+  const recentSessions = sessions
+    .slice()
+    .sort((a, b) => b.lastAt.localeCompare(a.lastAt))
+    .slice(0, 75)
+    .map((s) => ({
+      sessionId: s.sessionId,
+      startedAt: s.startedAt,
+      lastAt: s.lastAt,
+      cltDate: s.cltDate,
+      cltHour: s.cltHour,
+      sourceCategory: s.sourceCategory,
+      sourceName: s.sourceName,
+      referrerHost: s.referrerHost,
+      utmSource: s.utmSource,
+      utmCampaign: s.utmCampaign,
+      utmContent: s.utmContent,
+      utmTerm: s.utmTerm,
+      cityName: s.cityName || 'Sin ciudad',
+      regionName: s.regionName || s.countryCode || 'CL',
+      countryCode: s.countryCode,
+      deviceType: s.deviceType,
+      osName: s.osName,
+      browserName: s.browserName,
+      landingPath: s.landingPath,
+      pagesVisited: s.pagesVisited,
+      totalDurationSec: s.totalDurationSec,
+      maxScrollPct: s.maxScrollPct,
+      isLead: s.isLead,
+      isReturning: s.isReturning,
+      conversions: s.conversions,
+    }));
+
+  return {
+    ok: true,
+    setupRequired: false,
+    days: safeDays,
+    totalEvents: events.length,
+    kpis: {
+      totalPageviews,
+      uniqueSessions,
+      returningSessions,
+      avgDurationSec,
+      avgScrollPct,
+      whatsappClicks,
+      formSubmits,
+      toolUses,
+      convertedSessions,
+      conversionRatePct,
+      liveNow,
+      mobileSharePct,
+    },
+    sources,
+    llmBreakdown,
+    geoCities,
+    geoRegions,
+    pages,
+    timeline,
+    heatmap,
+    heatmapLeads,
+    topCtas,
+    utmCampaigns,
+    recentSessions,
+  };
+}
+
+function extractTagContent(html, regex) {
+  const m = html.match(regex);
+  return m && m[1] ? m[1].replace(/\s+/g, ' ').trim() : '';
+}
+
+async function runLiveSeoAudit() {
+  const targets = [
+    { path: '/', url: 'https://australdrone.cl/', expectedGeo: 'CL' },
+    { path: '/ai-solutions.html', url: 'https://australdrone.cl/ai-solutions.html', expectedGeo: 'CL' },
+    { path: '/masterplan360.html', url: 'https://australdrone.cl/masterplan360.html', expectedGeo: 'CL' },
+    { path: '/agenda.html', url: 'https://australdrone.cl/agenda.html', expectedGeo: 'CL' },
+  ];
+
+  const pageResults = await Promise.all(
+    targets.map(async (t) => {
+      try {
+        const res = await fetch(t.url, { signal: AbortSignal.timeout(7000) });
+        const html = await res.text();
+        const title = extractTagContent(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+        const description = extractTagContent(html, /<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)
+          || extractTagContent(html, /<meta[^>]*content=["']([^"']+)["'][^>]*name=["']description["']/i);
+        const canonical = extractTagContent(html, /<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+        const robots = extractTagContent(html, /<meta[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i);
+        const geoRegion = extractTagContent(html, /<meta[^>]*name=["']geo\.region["'][^>]*content=["']([^"']+)["']/i);
+        const geoPlacename = extractTagContent(html, /<meta[^>]*name=["']geo\.placename["'][^>]*content=["']([^"']+)["']/i);
+        const h1Raw = extractTagContent(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i);
+        const h1 = h1Raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const jsonLdBlocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+        let jsonLdValid = 0;
+        for (const blk of jsonLdBlocks) {
+          try {
+            JSON.parse(blk[1]);
+            jsonLdValid += 1;
+          } catch (_) {}
+        }
+        const hasTracker = html.includes('ad-tracker.js');
+        return {
+          path: t.path,
+          status: res.status,
+          title,
+          titleLen: title.length,
+          descriptionLen: description.length,
+          canonical,
+          robots,
+          geoRegion,
+          geoPlacename,
+          h1,
+          jsonLdCount: jsonLdBlocks.length,
+          jsonLdValid,
+          hasTracker,
+        };
+      } catch (err) {
+        return { path: t.path, status: 0, error: err && err.message ? err.message : 'fetch_failed' };
+      }
+    })
+  );
+
+  const metaFiles = {};
+  await Promise.all(
+    ['robots.txt', 'sitemap.xml', 'llms.txt'].map(async (fname) => {
+      try {
+        const r = await fetch(`https://australdrone.cl/${fname}`, { signal: AbortSignal.timeout(7000) });
+        const txt = await r.text();
+        const lastmods = [...txt.matchAll(/<lastmod>([^<]+)<\/lastmod>/gi)].map((m) => m[1]);
+        const allowsLlmBots = /GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i.test(txt);
+        metaFiles[fname] = {
+          status: r.status,
+          bytes: txt.length,
+          lines: txt.split(/\r?\n/).length,
+          lastmods,
+          allowsLlmBots,
+        };
+      } catch (err) {
+        metaFiles[fname] = { status: 0, error: err && err.message ? err.message : 'fetch_failed' };
+      }
+    })
+  );
+
+  return {
+    ok: true,
+    checkedAt: new Date().toISOString(),
+    pages: pageResults,
+    files: metaFiles,
+  };
+}
+
 function buildWorkspacePayload(cloudState) {
   return {
     emitter: EMITTER_CONFIG,
@@ -1006,6 +1543,19 @@ module.exports = async (req, res) => {
       const targetId = url.searchParams.get('id') || body.id;
       const result = await deleteCloudQuote(targetId);
       return res.status(200).json({ ok: true, ...result });
+    }
+
+    if (action === 'analytics_dashboard' && req.method === 'GET') {
+      const days = url.searchParams.get('days') || '30';
+      const pageFilter = url.searchParams.get('page') || 'all';
+      const sourceFilter = url.searchParams.get('source') || 'all';
+      const result = await fetchAnalyticsDashboard({ days, pageFilter, sourceFilter });
+      return res.status(200).json(result);
+    }
+
+    if (action === 'seo_audit' && req.method === 'GET') {
+      const result = await runLiveSeoAudit();
+      return res.status(200).json(result);
     }
 
     return res.status(400).json({ ok: false, error: `Acción no soportada: ${action}` });
