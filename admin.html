@@ -2550,6 +2550,27 @@
               </div>
             </div>
 
+            <div style="margin: 6px 0 8px; padding: 7px 9px; border-radius: 8px; border: 1px dashed #DFC99B; background: rgba(220, 203, 174, 0.08);">
+              <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; cursor:pointer;">
+                <input id="log-bus-rentcar" type="checkbox">
+                <span>Arrendar vehículo en ciudad cercana al sector (Rent a Car en destino)</span>
+              </label>
+              <div id="log-bus-rent-fields" class="grid-3 hidden" style="margin-top: 7px;">
+                <div>
+                  <label class="mini-label">Ciudad Rent a Car</label>
+                  <input id="log-bus-rent-city" type="text" value="Ancud" class="input-ctrl mini-input">
+                </div>
+                <div>
+                  <label class="mini-label">Arriendo Vehículo Total ($)</label>
+                  <input id="log-bus-rent-cost" type="number" min="0" step="1000" value="45000" class="input-ctrl mini-input">
+                </div>
+                <div>
+                  <label class="mini-label">Km Ciudad → Predio (ida)</label>
+                  <input id="log-bus-rent-km" type="number" min="0" step="1" value="51" class="input-ctrl mini-input">
+                </div>
+              </div>
+            </div>
+
             <div id="log-bus-route-banner" class="bus-route-banner"></div>
 
             <div class="grid-4">
@@ -4436,6 +4457,45 @@
         };
       }
 
+      const RENT_CAR_HUBS = [
+        { name: 'Puerto Montt', lat: -41.4693, lon: -72.9424, busRt: 0, busDesc: 'Base local PMC (sin bus)', busMin: 0 },
+        { name: 'Ancud', lat: -41.8686, lon: -73.8286, busRt: 15000, busDesc: 'Cruz del Sur / Queilen (PMC ↔ Ancud)', busMin: 135 },
+        { name: 'Castro', lat: -42.4822, lon: -73.7644, busRt: 22000, busDesc: 'Cruz del Sur / Queilen (PMC ↔ Castro)', busMin: 210 },
+        { name: 'Osorno', lat: -40.5739, lon: -73.1353, busRt: 12000, busDesc: 'Cruz del Sur / ETM (PMC ↔ Osorno)', busMin: 105 },
+        { name: 'Valdivia', lat: -39.8196, lon: -73.2452, busRt: 24000, busDesc: 'ETM / Cruz del Sur (PMC ↔ Valdivia)', busMin: 195 },
+        { name: 'Temuco', lat: -38.7359, lon: -72.5904, busRt: 30000, busDesc: 'ETM / Cruz del Sur (PMC ↔ Temuco)', busMin: 315 },
+        { name: 'Concepción', lat: -36.8201, lon: -73.0444, busRt: 38000, busDesc: 'ETM / Turbus (PMC ↔ Concepción)', busMin: 480 },
+        { name: 'Talca', lat: -35.4264, lon: -71.6554, busRt: 42000, busDesc: 'ETM / Turbus (PMC ↔ Talca)', busMin: 600 },
+        { name: 'Santiago', lat: -33.4489, lon: -70.6693, busRt: 48000, busDesc: 'ETM / Cruz del Sur (PMC ↔ Santiago)', busMin: 750 },
+        { name: 'Viña del Mar / Valparaíso', lat: -33.0472, lon: -71.6127, busRt: 56000, busDesc: 'Bus (PMC ↔ V Región)', busMin: 840 },
+        { name: 'La Serena', lat: -29.9027, lon: -71.2519, busRt: 86000, busDesc: 'Bus (PMC ↔ La Serena)', busMin: 1140 },
+        { name: 'Coyhaique', lat: -45.5752, lon: -72.0662, busRt: 96000, busDesc: 'Bus Interregional (PMC ↔ Coyhaique)', busMin: 900 },
+        { name: 'Punta Arenas', lat: -53.1638, lon: -70.9171, busRt: 165000, busDesc: 'Bus Austral (PMC ↔ Punta Arenas)', busMin: 1800 },
+      ];
+
+      function resolveNearestRentCarHub(destLat, destLon, seatTier) {
+        let best = RENT_CAR_HUBS[0];
+        let bestDist = Infinity;
+        for (const h of RENT_CAR_HUBS) {
+          const dKm = haversineKm(destLat, destLon, h.lat, h.lon);
+          if (dKm < bestDist) {
+            bestDist = dKm;
+            best = h;
+          }
+        }
+        const tierMult = (BUS_SEAT_TIERS[seatTier] && BUS_SEAT_TIERS[seatTier].mult) || 1;
+        const windingFactor = (best.name === 'Ancud' || best.name === 'Castro') ? 1.58 : 1.32;
+        const oneWayKm = Math.max(2, Math.round(bestDist * windingFactor));
+        const busFareRt = best.busRt > 0 ? roundFare500(best.busRt * tierMult) : 0;
+        return {
+          city: best.name,
+          busFareRt,
+          busDesc: `${best.busDesc}${best.busRt > 0 ? ' • ' + ((BUS_SEAT_TIERS[seatTier] && BUS_SEAT_TIERS[seatTier].label) || '') : ''}`,
+          busOneWayMin: best.busMin,
+          oneWayKm,
+        };
+      }
+
       function estimateNationalTolls(oneWayKm) {
         if (oneWayKm <= 35) return 0;
         return Math.round((oneWayKm * 130) / 500) * 500;
@@ -4596,10 +4656,15 @@
             : `Bus ${busPlan.seatTierLabel} + Locomoción (i/v)`;
         }
 
+        const rentCarEnabled = tripMode === 'bus' && Boolean(document.getElementById('log-bus-rentcar') && document.getElementById('log-bus-rentcar').checked);
+        const rentCarFieldsEl = document.getElementById('log-bus-rent-fields');
+        if (rentCarFieldsEl) rentCarFieldsEl.classList.toggle('hidden', !rentCarEnabled);
+        const suggestedRentHub = resolveNearestRentCarHub(destLat, destLon, seatTier);
+
         if (busPanelEl) busPanelEl.classList.toggle('hidden', tripMode !== 'bus');
         if (tollsLabelEl && tollsInputEl) {
           if (tripMode === 'bus') {
-            tollsLabelEl.textContent = 'Total Pasajes + Locomoción ($)';
+            tollsLabelEl.textContent = rentCarEnabled ? 'Bus + Rent a Car + Bencina ($)' : 'Total Pasajes + Locomoción ($)';
             tollsInputEl.readOnly = true;
             tollsInputEl.style.background = '#F3F4F6';
             tollsInputEl.style.fontWeight = '700';
@@ -4614,11 +4679,22 @@
         if (useLocationDefaults) {
           if (tripMode === 'bus') {
             STATE._manualBusDestLocal = false;
-            document.getElementById('log-bus-origin-local').value = String(busPlan.originLocal);
-            document.getElementById('log-bus-fare-rt').value = String(busPlan.mainBusFareRt);
-            document.getElementById('log-bus-conn-rt').value = String(busPlan.connBusFareRt);
-            document.getElementById('log-bus-dest-local').value = String(busPlan.destLocalRt);
-            const autoBusMeal = busPlan.isIntraUrban || baseRoadKmOneWay < 45
+            if (rentCarEnabled) {
+              document.getElementById('log-bus-origin-local').value = String(busPlan.originLocal);
+              document.getElementById('log-bus-fare-rt').value = String(suggestedRentHub.busFareRt);
+              document.getElementById('log-bus-conn-rt').value = '0';
+              document.getElementById('log-bus-dest-local').value = '0';
+              if (!STATE._manualRentCity) document.getElementById('log-bus-rent-city').value = suggestedRentHub.city;
+              if (!STATE._manualRentKm) document.getElementById('log-bus-rent-km').value = String(suggestedRentHub.oneWayKm);
+              const rentDays = Math.max(1, Number(suggestedNights) + 1);
+              if (!STATE._manualRentCost) document.getElementById('log-bus-rent-cost').value = String(rentDays * 45000);
+            } else {
+              document.getElementById('log-bus-origin-local').value = String(busPlan.originLocal);
+              document.getElementById('log-bus-fare-rt').value = String(busPlan.mainBusFareRt);
+              document.getElementById('log-bus-conn-rt').value = String(busPlan.connBusFareRt);
+              document.getElementById('log-bus-dest-local').value = String(busPlan.destLocalRt);
+            }
+            const autoBusMeal = (busPlan.isIntraUrban && !rentCarEnabled) || baseRoadKmOneWay < 45
               ? 0
               : baseRoadKmOneWay < 225 && suggestedNights === 0
                 ? d.mealMediumTrip
@@ -4642,7 +4718,7 @@
                     : d.mealLongTrip + Math.max(0, suggestedNights - 1) * 20000;
             document.getElementById('log-meal').value = String(autoMeal);
           }
-        } else if (tripMode === 'bus' && !STATE._manualBusDestLocal && document.activeElement !== document.getElementById('log-bus-dest-local')) {
+        } else if (tripMode === 'bus' && !rentCarEnabled && !STATE._manualBusDestLocal && document.activeElement !== document.getElementById('log-bus-dest-local')) {
           document.getElementById('log-bus-dest-local').value = String(busPlan.destLocalRt);
         }
 
@@ -4650,26 +4726,41 @@
         let busMainCost = 0;
         let busConnCost = 0;
         let busDestCost = 0;
+        let rentCarCity = '';
+        let rentCarDailyCost = 0;
+        let rentCarFuelCost = 0;
+        let rentCarKmOneWay = 0;
         if (tripMode === 'bus') {
           busOriginCost = Math.max(0, Number(document.getElementById('log-bus-origin-local').value) || 0);
           busMainCost = Math.max(0, Number(document.getElementById('log-bus-fare-rt').value) || 0);
-          busConnCost = Math.max(0, Number(document.getElementById('log-bus-conn-rt').value) || 0);
-          busDestCost = Math.max(0, Number(document.getElementById('log-bus-dest-local').value) || 0);
-          const totalBusTickets = busOriginCost + busMainCost + busConnCost + busDestCost;
+          busConnCost = rentCarEnabled ? 0 : Math.max(0, Number(document.getElementById('log-bus-conn-rt').value) || 0);
+          busDestCost = rentCarEnabled ? 0 : Math.max(0, Number(document.getElementById('log-bus-dest-local').value) || 0);
+          if (rentCarEnabled) {
+            rentCarCity = (document.getElementById('log-bus-rent-city')?.value || suggestedRentHub.city || '').trim();
+            rentCarDailyCost = Math.max(0, Number(document.getElementById('log-bus-rent-cost')?.value) || 0);
+            rentCarKmOneWay = Math.max(0, Number(document.getElementById('log-bus-rent-km')?.value) || 0);
+            rentCarFuelCost = Math.round(rentCarKmOneWay * 2 * (d.fuelPricePerLiter / d.kmPerLiter));
+            const rentDriveMin = Math.round(((rentCarKmOneWay * 2) / 52) * 60);
+            driveMinutesRoundTrip = 28 + suggestedRentHub.busOneWayMin * 2 + rentDriveMin + 30;
+            routeSourceLabel = `Bus + Rent a Car (${rentCarCity})`;
+          }
+          const totalBusTickets = busOriginCost + busMainCost + busConnCost + busDestCost + rentCarDailyCost + rentCarFuelCost;
           document.getElementById('log-tolls-ferry').value = String(Math.round(totalBusTickets));
 
           const bannerEl = document.getElementById('log-bus-route-banner');
           if (bannerEl) {
-            bannerEl.innerHTML = `<strong>Ruta Bus + Locomoción:</strong> ${escapeHtml(busPlan.routePathLabel)}`;
+            bannerEl.innerHTML = rentCarEnabled
+              ? `<strong>Ruta Multimodal:</strong> Altos de Mirasol (PMC) ➔ Terminal PMC ➔ ${escapeHtml(rentCarCity)} (Retiro Auto ${formatCLP(rentCarDailyCost)} + Bencina ${formatCLP(rentCarFuelCost)}) ➔ ${escapeHtml(cleanTitlePlace || 'Sector Predio')}`
+              : `<strong>Ruta Bus + Locomoción:</strong> ${escapeHtml(busPlan.routePathLabel)}`;
           }
           const h1 = document.getElementById('log-bus-origin-hint');
           const h2 = document.getElementById('log-bus-main-hint');
           const h3 = document.getElementById('log-bus-conn-hint');
           const h4 = document.getElementById('log-bus-dest-hint');
           if (h1) h1.textContent = busPlan.originLocalDesc;
-          if (h2) h2.textContent = busPlan.mainBusDesc;
-          if (h3) h3.textContent = busPlan.connBusDesc;
-          if (h4) h4.textContent = busPlan.destLocalDesc;
+          if (h2) h2.textContent = rentCarEnabled ? suggestedRentHub.busDesc : busPlan.mainBusDesc;
+          if (h3) h3.textContent = rentCarEnabled ? `Directo con Rent a Car (${rentCarCity})` : busPlan.connBusDesc;
+          if (h4) h4.textContent = rentCarEnabled ? `Bencina ${rentCarKmOneWay * 2} km i/v (~${formatCLP(rentCarFuelCost)})` : busPlan.destLocalDesc;
         }
 
         const tollsAndTicketsCost = Math.max(0, Number(document.getElementById('log-tolls-ferry').value) || 0);
@@ -4719,6 +4810,12 @@
                 busMainCost,
                 busConnCost,
                 busDestCost,
+                rentCarEnabled,
+                rentCarCity,
+                rentCarDailyCost,
+                rentCarFuelCost,
+                rentCarKmOneWay,
+                rentCarBusDesc: suggestedRentHub.busDesc,
               }
             : null,
         };
@@ -4776,9 +4873,12 @@
             </div>
             <div style="font-size:11px; color:#4B5563; background:#FFFFFF; border:1px solid #E5E7EB; border-radius:6px; padding:5px 8px; margin-bottom:6px;">
               <div><strong>1. Mirasol ↔ Term. PMC (i/v):</strong> ${formatCLP(b.busOriginCost)} <span style="color:#6B7280;">(${escapeHtml(b.originLocalDesc)})</span></div>
-              <div><strong>2. Bus Interurbano Principal (i/v):</strong> ${formatCLP(b.busMainCost)} <span style="color:#6B7280;">(${escapeHtml(b.mainBusDesc)})</span></div>
-              <div><strong>3. Bus Transbordo / Conexión (i/v):</strong> ${formatCLP(b.busConnCost)} <span style="color:#6B7280;">(${escapeHtml(b.connBusDesc)})</span></div>
-              <div><strong>4. Locomoción Final Destino (i/v):</strong> ${formatCLP(b.busDestCost)} <span style="color:#6B7280;">(${escapeHtml(b.destLocalDesc)})</span></div>
+              <div><strong>2. Bus Interurbano Principal (i/v):</strong> ${formatCLP(b.busMainCost)} <span style="color:#6B7280;">(${escapeHtml(b.rentCarEnabled ? b.rentCarBusDesc : b.mainBusDesc)})</span></div>
+              ${b.rentCarEnabled
+                ? `<div><strong>3. Arriendo Vehículo en ${escapeHtml(b.rentCarCity)}:</strong> ${formatCLP(b.rentCarDailyCost)} + <strong>Bencina (${b.rentCarKmOneWay * 2} km i/v):</strong> ${formatCLP(b.rentCarFuelCost)}</div>`
+                : `<div><strong>3. Bus Transbordo / Conexión (i/v):</strong> ${formatCLP(b.busConnCost)} <span style="color:#6B7280;">(${escapeHtml(b.connBusDesc)})</span></div>
+                   <div><strong>4. Locomoción Final Destino (i/v):</strong> ${formatCLP(b.busDestCost)} <span style="color:#6B7280;">(${escapeHtml(b.destLocalDesc)})</span></div>`
+              }
             </div>
             <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px 10px;">
               <div><span style="color:#6B7280;">Trayecto Ref.:</span> <strong>${metrics.totalKmRoundTrip} km</strong> <span style="color:#6B7280;">(${metrics.totalKmOneWay} km ida)</span></div>
@@ -6649,6 +6749,24 @@ alter table public.australdrone_analytics_events enable row level security;`;
           STATE._manualBusDestLocal = true;
           refreshLogisticsCalculator(false);
         });
+        document.getElementById('log-bus-rentcar').addEventListener('change', () => {
+          STATE._manualRentCity = false;
+          STATE._manualRentKm = false;
+          STATE._manualRentCost = false;
+          refreshLogisticsCalculator(true);
+        });
+        document.getElementById('log-bus-rent-city').addEventListener('input', () => {
+          STATE._manualRentCity = true;
+          refreshLogisticsCalculator(false);
+        });
+        document.getElementById('log-bus-rent-cost').addEventListener('input', () => {
+          STATE._manualRentCost = true;
+          refreshLogisticsCalculator(false);
+        });
+        document.getElementById('log-bus-rent-km').addEventListener('input', () => {
+          STATE._manualRentKm = true;
+          refreshLogisticsCalculator(false);
+        });
 
         document.getElementById('btn-apply-logistics').addEventListener('click', () => {
           const metrics = refreshLogisticsMetricsBeforeApply();
@@ -6657,13 +6775,18 @@ alter table public.australdrone_analytics_events enable row level security;`;
           const includePlace = document.getElementById('log-include-place').checked;
           const cleanPlace = metrics.cleanTitlePlace || nearestShortName(metrics.loc.name);
 
-          const title = includePlace ? `Logística Operacional — ${cleanPlace}` : 'Logística Operacional';
+          const isRentMode = metrics.tripMode === 'bus' && metrics.busDetail && metrics.busDetail.rentCarEnabled;
+          const title = includePlace
+            ? `Logística Operacional — ${cleanPlace}${isRentMode ? ` (Bus + Rent a Car ${metrics.busDetail.rentCarCity})` : ''}`
+            : 'Logística Operacional';
           const desc =
             metrics.tripMode === 'local'
               ? `Cobertura operacional en terreno y coordinación técnica de desplazamiento local en ${cleanPlace} para ejecución del proyecto.`
-              : metrics.tripMode === 'bus'
-                ? `Cobertura operacional en terreno y coordinación integral de desplazamiento terrestre interurbano y locomoción local desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`
-                : `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
+              : isRentMode
+                ? `Desplazamiento a pie en bus interurbano desde base Puerto Montt hasta ${metrics.busDetail.rentCarCity} más arriendo de vehículo en destino, combustible (${metrics.busDetail.rentCarKmOneWay * 2} km i/v) y colación técnica para traslado hacia ${cleanPlace} y rodaje completo en terreno.`
+                : metrics.tripMode === 'bus'
+                  ? `Cobertura operacional en terreno y coordinación integral de desplazamiento terrestre interurbano y locomoción local desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`
+                  : `Cobertura operacional en terreno y coordinación integral de desplazamiento técnico desde base Puerto Montt hacia ${cleanPlace} para ejecución del proyecto.`;
 
           const existingIdx = STATE.quote.items.findIndex((it) => it.code === 'LOGISTICA');
           const logLine = {

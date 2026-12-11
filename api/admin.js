@@ -852,7 +852,7 @@ const PRESETS = [
   },
   {
     id: 'chiloe_lliuco_laguna',
-    name: 'Parcela Chiloé sin Material — Lliuco Laguna ($420k + IVA)',
+    name: 'Parcela Chiloé sin Material — Lliuco (Bus + Arriendo Auto Ancud $435k + IVA)',
     quote: {
       number: 'COT-AD-2026-LQ001',
       project: 'Landing + Producción Dron 4K · Parcela Laguna Lliuco',
@@ -862,7 +862,7 @@ const PRESETS = [
       showBankNote: false,
       compactMode: 'auto',
       client: {
-        name: 'Cliente Parcela Borde Laguna (Por definir)',
+        name: 'Propietario Parcela Laguna Lliuco (Por definir)',
         address: 'Montaña 85, Lliuco (-42.0457, -73.5237)',
         cityRegion: 'Quemchi, Chiloé, Región de Los Lagos',
         country: 'Chile',
@@ -884,16 +884,16 @@ const PRESETS = [
         },
         {
           code: 'LOGISTICA',
-          title: 'Logística Operacional — Lliuco Montaña, Quemchi (Chiloé)',
-          desc: 'Cobertura operacional en terreno y traslado técnico ida y vuelta desde base Puerto Montt hasta sector Lliuco, Quemchi (-42.0457, -73.5237): 188 km reales en vehículo por Ruta 5 vía Pargua, cruce marítimo Canal de Chacao en barcaza ida/vuelta, peaje y colación técnica para jornada de rodaje aéreo y terrestre.',
+          title: 'Logística Operacional — Lliuco, Quemchi (Bus PMC + Arriendo Vehículo en Ancud)',
+          desc: 'Desplazamiento a pie en bus interurbano ida y vuelta Puerto Montt ↔ Ancud (ciudad más cercana con Rent a Car, cruce de pasajero Canal de Chacao incluido) + arriendo de vehículo por el día en Ancud + combustible para trayecto Ancud ↔ sector Lliuco Montaña (102 km i/v) y colación técnica para jornada completa de rodaje.',
           qty: 1,
           unit: 'Serv.',
-          unitPrice: 100000,
+          unitPrice: 115000,
           discountPct: 0,
           floorEnabled: false,
           floorTotal: 0,
           tax: 'IVA 19% Vta',
-          internalCost: 87689,
+          internalCost: 97300,
         },
       ],
     },
