@@ -2611,9 +2611,14 @@
           <div id="log-breakdown-box" style="background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:11.5px; color:#374151; line-height:1.55;"></div>
 
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer;">
-              <input id="log-include-place" type="checkbox" checked> Incluir localidad en título de cotización
-            </label>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer;">
+                <input id="log-include-place" type="checkbox" checked> Incluir localidad en título
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4B5563; cursor:pointer;" title="Oculta el detalle de traslado/bus/arriendo para el cliente en la tabla">
+                <input id="log-hide-desc" type="checkbox"> Ocultar descripción (solo título y monto)
+              </label>
+            </div>
             <button id="btn-apply-logistics" type="button" class="btn-sm gold">+ Aplicar Logística a Cotización</button>
           </div>
         </div>
@@ -6296,7 +6301,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
             tr.innerHTML = `
               <td>
                 <span class="item-code">[${escapeHtml(item.code)}] ${escapeHtml(item.title)}</span>
-                <span class="item-sub">${escapeHtml(item.desc)}</span>
+                ${item.desc ? `<span class="item-sub">${escapeHtml(item.desc)}</span>` : ''}
               </td>
               <td class="num">${formatCommaDec(item.qty, 2)} ${escapeHtml(item.unit)}</td>
               <td class="num">${formatPlainNum(item.unitPrice)}</td>
@@ -6773,14 +6778,16 @@ alter table public.australdrone_analytics_events enable row level security;`;
           if (!metrics) return;
           const finalPrice = Math.max(0, Math.round(Number(document.getElementById('log-final-price').value) || 0));
           const includePlace = document.getElementById('log-include-place').checked;
+          const hideDesc = Boolean(document.getElementById('log-hide-desc') && document.getElementById('log-hide-desc').checked);
           const cleanPlace = metrics.cleanTitlePlace || nearestShortName(metrics.loc.name);
 
           const isRentMode = metrics.tripMode === 'bus' && metrics.busDetail && metrics.busDetail.rentCarEnabled;
           const title = includePlace
-            ? `Logística Operacional — ${cleanPlace}${isRentMode ? ` (Bus + Rent a Car ${metrics.busDetail.rentCarCity})` : ''}`
-            : 'Logística Operacional';
-          const desc =
-            metrics.tripMode === 'local'
+            ? `Logística Operacional${hideDesc ? ' y Traslado a Terreno' : ''} — ${cleanPlace}${hideDesc ? ' (Todo Incluido)' : (isRentMode ? ` (Bus + Rent a Car ${metrics.busDetail.rentCarCity})` : '')}`
+            : (hideDesc ? 'Logística Operacional y Traslado a Terreno (Todo Incluido)' : 'Logística Operacional');
+          const desc = hideDesc
+            ? ''
+            : metrics.tripMode === 'local'
               ? `Cobertura operacional en terreno y coordinación técnica de desplazamiento local en ${cleanPlace} para ejecución del proyecto.`
               : isRentMode
                 ? `Desplazamiento a pie en bus interurbano desde base Puerto Montt hasta ${metrics.busDetail.rentCarCity} más arriendo de vehículo en destino, combustible (${metrics.busDetail.rentCarKmOneWay * 2} km i/v) y colación técnica para traslado hacia ${cleanPlace} y rodaje completo en terreno.`
