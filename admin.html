@@ -3180,7 +3180,7 @@
         analyticsSessMode: 'all',
         analyticsData: null,
         gscCsvRows: [],
-        radarSettings: { clarityProjectId: '', claritySource: 'none', hasPageSpeedKey: false, indexNowKey: '8958514e013534f5a4a2b1d16fb80d4c' },
+        radarSettings: { clarityProjectId: 'zr5yaq8jga', claritySource: 'builtin', hasPageSpeedKey: false, indexNowKey: '8958514e013534f5a4a2b1d16fb80d4c' },
       };
 
       function buildApiEndpoint(actionQuery) {
@@ -5453,8 +5453,13 @@ alter table public.australdrone_analytics_events enable row level security;`;
         }
         const st = document.getElementById('an-clarity-status');
         if (st) {
+          const srcTxt = rs.claritySource === 'env'
+            ? 'variable Vercel'
+            : rs.claritySource === 'builtin'
+              ? 'configuración integrada'
+              : 'nube Supabase';
           st.textContent = cid
-            ? `Clarity activo vía ${rs.claritySource === 'env' ? 'variable Vercel' : 'nube Supabase'}. Filtra grabaciones en Clarity por Custom Tag "intent_plan", "source" o "city_geo".`
+            ? `Clarity activo vía ${srcTxt}. Filtra grabaciones en Clarity por Custom Tag "intent_plan", "source" o "city_geo".`
             : 'Crea un proyecto gratis en clarity.ms, pega tu Project ID aquí y presiona Guardar ID para activarlo sin redeploy.';
         }
         const psiBadge = document.getElementById('an-psi-key-badge');

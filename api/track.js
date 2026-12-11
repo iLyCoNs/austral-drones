@@ -207,6 +207,7 @@ function normalizeChileRegion(countryCode, regionCode) {
   return regionCode;
 }
 
+const DEFAULT_CLARITY_ID = 'zr5yaq8jga';
 const CLARITY_ID_RE = /^[a-z0-9_-]{6,32}$/i;
 let clarityCache = { id: '', expiresAt: 0 };
 
@@ -227,10 +228,10 @@ async function getClarityProjectId() {
   const envId = safeStr(process.env.CLARITY_PROJECT_ID || '', 40);
   const now = Date.now();
   if (clarityCache.expiresAt > now) {
-    return clarityCache.id || (CLARITY_ID_RE.test(envId) ? envId : '');
+    return clarityCache.id;
   }
 
-  let resolved = CLARITY_ID_RE.test(envId) ? envId : '';
+  let resolved = CLARITY_ID_RE.test(envId) ? envId : DEFAULT_CLARITY_ID;
   const url = String(process.env.SUPABASE_URL || '').trim();
   const key = String(process.env.SUPABASE_SERVICE_KEY || '').trim();
   if (url && key) {

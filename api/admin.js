@@ -904,12 +904,14 @@ async function fetchCloudQuotes() {
 }
 
 async function fetchRadarSettings() {
+  const DEFAULT_CLARITY_ID = 'zr5yaq8jga';
   const envClarity = String(process.env.CLARITY_PROJECT_ID || '').trim();
-  const fallbackClarity = CLARITY_ID_RE.test(envClarity) ? envClarity : '';
+  const fallbackClarity = CLARITY_ID_RE.test(envClarity) ? envClarity : DEFAULT_CLARITY_ID;
+  const fallbackSource = CLARITY_ID_RE.test(envClarity) ? 'env' : 'builtin';
   const hasPsiKey = Boolean(String(process.env.PAGESPEED_API_KEY || '').trim());
   const baseMeta = {
     clarityProjectId: fallbackClarity,
-    claritySource: fallbackClarity ? 'env' : 'none',
+    claritySource: fallbackSource,
     indexNowKey: INDEXNOW_KEY,
     hasPageSpeedKey: hasPsiKey,
     storageMode: process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY ? 'supabase' : 'local',
