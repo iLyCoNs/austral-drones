@@ -3623,6 +3623,12 @@
           const lon = Number(atMatch[2]);
           if (lat >= -57 && lat <= -17 && lon >= -77 && lon <= -65) return { lat, lon };
         }
+        const searchPathMatch = s.match(/\/maps\/search\/(-?\d+(?:\.\d+)?)[,+\s]+(-?\d+(?:\.\d+)?)/i);
+        if (searchPathMatch) {
+          const lat = Number(searchPathMatch[1]);
+          const lon = Number(searchPathMatch[2]);
+          if (lat >= -57 && lat <= -17 && lon >= -77 && lon <= -65) return { lat, lon };
+        }
         const m = s.match(/^(-?\d+(?:\.\d+)?)[°\s,;]+(-?\d+(?:\.\d+)?)°?$/);
         if (!m) return null;
         const lat = Number(m[1]);
