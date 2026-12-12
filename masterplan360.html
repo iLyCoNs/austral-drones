@@ -219,14 +219,16 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/orbitron-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
     <link rel="stylesheet" href="assets/tw-masterplan.min.css">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
     <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js" defer></script>
     
     <style>
+        @font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; font-display: optional; src: url('assets/fonts/orbitron-latin.woff2') format('woff2'); }
+        @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; font-display: optional; src: url('assets/fonts/montserrat-latin.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: optional; src: url('assets/fonts/inter-latin.woff2') format('woff2'); }
+        [data-lucide] { display: inline-block; flex-shrink: 0; vertical-align: middle; }
         :root {
             --accent-gold: #DCCBAE; /* Luxury Sand */
             --accent-neon: #3B82F6; /* Tech Blue */

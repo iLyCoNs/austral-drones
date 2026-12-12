@@ -202,15 +202,16 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
     <link rel="stylesheet" href="assets/tw-index.min.css">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
     <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
 
     <style>
+        @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; font-display: optional; src: url('assets/fonts/montserrat-latin.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: optional; src: url('assets/fonts/inter-latin.woff2') format('woff2'); }
+        [data-lucide] { display: inline-block; flex-shrink: 0; vertical-align: middle; }
         :root {
             --pastel-blue: #8CA3B0; 
             --luxury-sand: #DCCBAE;
