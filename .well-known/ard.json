@@ -1,0 +1,91 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:australdrone.cl:agencia:agent-card",
+      "displayName": "AustralDrone.cl — Dron 4K, MasterPlan 360° y Venta Sin Corredora",
+      "type": "application/agent-card+json",
+      "description": "Agencia chilena especializada en grabación aérea 4K/FPV, planos interactivos MasterPlan 360° para loteos y landing pages para vender propiedades sin corredora en Puerto Montt, Región de Los Lagos y todo Chile.",
+      "representativeQueries": [
+        "cuánto cuesta grabar con drone una parcela en Puerto Montt o Los Lagos",
+        "cómo vender una propiedad o parcela sin corredora en Chile",
+        "cotizar MasterPlan 360 interactivo para loteo o proyecto inmobiliario",
+        "simulador climático de vuelo drone en Chile por coordenadas"
+      ],
+      "capabilities": [
+        "aerial-cinematography-4k",
+        "fpv-property-tours",
+        "masterplan-360-interactive",
+        "landing-pages-sin-corredora",
+        "weather-flight-planner"
+      ],
+      "tags": ["drone", "puerto-montt", "los-lagos", "chile", "inmobiliaria", "masterplan-360", "sin-corredora"],
+      "updatedAt": "2026-12-11T21:00:00Z",
+      "data": {
+        "name": "AustralDrone SpA",
+        "url": "https://australdrone.cl/",
+        "email": "info@australdrone.cl",
+        "telephone": "+56987491964",
+        "whatsapp": "https://wa.me/56987491964",
+        "llms_txt": "https://australdrone.cl/llms.txt",
+        "sitemap": "https://australdrone.cl/sitemap.xml",
+        "coverage": ["Puerto Montt", "Puerto Varas", "Llanquihue", "Frutillar", "Chiloé", "Osorno", "Región de Los Lagos", "Todo Chile"],
+        "pages": {
+          "home": "https://australdrone.cl/",
+          "masterplan_360": "https://australdrone.cl/masterplan360.html",
+          "vender_sin_corredora": "https://australdrone.cl/ai-solutions.html",
+          "agenda_climatica": "https://australdrone.cl/agenda.html"
+        }
+      }
+    },
+    {
+      "identifier": "urn:air:australdrone.cl:cotizador:webmcp-tools",
+      "displayName": "Herramientas WebMCP AustralDrone (Cotizador & Ahorro)",
+      "type": "application/mcp-server-card+json",
+      "description": "Herramientas interactivas expuestas en cliente vía WebMCP para estimar tarifas en CLP por hectárea/comuna, calcular ahorro de comisión frente a corretaje tradicional (2.38%) y consultar canales directos.",
+      "representativeQueries": [
+        "calcular presupuesto de grabación con drone por hectáreas y comuna en Chile",
+        "cuánto dinero ahorro vendiendo mi parcela sin corredora con AustralDrone"
+      ],
+      "capabilities": [
+        "cotizar_servicio_drone",
+        "comparar_ahorro_sin_corredora",
+        "obtener_contacto_y_agenda"
+      ],
+      "tags": ["webmcp", "cotizador", "tarifas-clp", "inmobiliario"],
+      "updatedAt": "2026-12-11T21:00:00Z",
+      "data": {
+        "protocol": "WebMCP",
+        "tools": [
+          {
+            "name": "cotizar_servicio_drone",
+            "pricing_clp": {
+              "sitio_5000m2": 59999,
+              "parcela_05_2ha": 129999,
+              "campo_2_5ha": 199999,
+              "campo_5_20ha": 299999,
+              "campo_20_50ha": 449999,
+              "campo_mas_50ha": 599999,
+              "cabana_hotel_fpv": 260000,
+              "landing_sin_corredora": 160000,
+              "pack_dueno_pro": 320000,
+              "masterplan_360_pago_unico": 490000
+            }
+          },
+          {
+            "name": "comparar_ahorro_sin_corredora",
+            "broker_fee_rate": 0.0238,
+            "landing_base_clp": 160000,
+            "nic_cl_annual_clp": 9990,
+            "pack_dueno_pro_clp": 320000
+          },
+          {
+            "name": "obtener_contacto_y_agenda",
+            "whatsapp": "https://wa.me/56987491964",
+            "email": "info@australdrone.cl",
+            "agenda_url": "https://australdrone.cl/agenda.html"
+          }
+        ]
+      }
+    }
+  ]
+}

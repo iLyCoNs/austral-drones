@@ -12,16 +12,19 @@
     <meta name="description" content="Simula el agendamiento de tu grabación con dron 4K o MasterPlan 360° en Chile. Ubica un pin en tu parcela o propiedad, consulta viento por altura (10m/80m), ráfagas, lluvia y hora dorada para los próximos 7 a 14 días reales o pre-reserva el mes completo.">
     <meta name="keywords" content="clima para volar drones chile, viento para drones puerto montt, agendar grabacion con dron puerto varas, simulador clima drone chile, hora dorada puerto montt, condiciones vuelo dron sur de chile">
     <link rel="canonical" href="https://australdrone.cl/agenda.html">
+    <link rel="alternate" hreflang="es-CL" href="https://australdrone.cl/agenda.html">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Documentación AustralDrone para Agentes IA">
+    <link rel="ard" type="application/json" href="/.well-known/ard.json">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CL">
     <meta property="og:url" content="https://australdrone.cl/agenda.html">
     <meta property="og:title" content="Agenda Climática de Vuelo Dron | Simula Pin y Clima Real - Austral Drone">
     <meta property="og:description" content="Pon un pin sobre tu terreno en el mapa y simula al instante los mejores días y horarios operacionales de vuelo con datos climáticos reales para Chile.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png">
+    <meta property="og:image" content="https://australdrone.cl/logobanner.png">
 
-    <link rel="icon" type="image/png" sizes="512x512" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
-    <link rel="apple-touch-icon" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
 
     <script type="application/ld+json">
     {
@@ -49,9 +52,12 @@
     }
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/tw-agenda.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js" defer></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -479,7 +485,7 @@
     <div class="mac-dock-wrapper">
         <nav class="mac-dock">
             <a href="index.html" class="flex items-center bg-white px-3 sm:px-3.5 py-1.5 rounded-full shadow-sm shrink-0">
-                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
+                <img src="assets/logobanner.webp" width="85" height="48" fetchpriority="high" decoding="async" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
                 <span class="hidden sm:inline font-orbitron text-[10px] sm:text-xs font-extrabold tracking-tight text-gray-900 pl-2.5 ml-2.5 border-l border-gray-300">
                     AUSTRAL<span class="text-[#8CA3B0] font-normal">DRONE.CL</span>
                 </span>
@@ -602,6 +608,7 @@
             <div class="grid lg:grid-cols-12 gap-4 mb-4">
                 <div class="lg:col-span-5 relative z-[1200]">
                     <div class="flex gap-2">
+                        <label for="location-search" class="sr-only">Buscar ubicación en Chile para simular clima</label>
                         <input id="location-search" type="text" autocomplete="off" placeholder="Buscar dirección, calle, sector, comuna o pegar Google Maps / GPS..." class="w-full px-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500">
                         <button type="button" id="btn-search-loc" class="px-4 py-2.5 bg-gray-900 hover:bg-emerald-700 text-white rounded-xl text-xs font-orbitron font-bold transition-colors shrink-0">Buscar</button>
                     </div>
@@ -751,7 +758,7 @@
                     <span class="font-orbitron text-[10px] font-bold uppercase tracking-widest text-[#DCCBAE]">Paso 3 &bull; Enviar Simulación de Agenda</span>
                     <h3 class="font-orbitron text-lg font-bold mt-1 mb-4">Coordinar este Pin y Horario</h3>
 
-                    <form id="sim-form" action="https://formsubmit.co/info@australdrone.cl" method="POST" class="space-y-3.5">
+                    <form id="sim-form" action="https://formsubmit.co/info@australdrone.cl" method="POST" toolname="enviar_agenda_climatica" tooldescription="Coordina horario y ubicacion de vuelo dron segun ventana climatica simulada en AustralDrone" class="space-y-3.5">
                         <input type="hidden" name="_subject" value="Nueva Simulación de Agendamiento Climático - AustralDrone.cl">
                         <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_template" value="table">
@@ -760,21 +767,21 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Nombre</label>
+                                <label for="f-name" class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Nombre</label>
                                 <input id="f-name" name="nombre" type="text" required placeholder="Ej. Rodrigo Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
                             </div>
                             <div>
-                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Correo (para copia automática)</label>
+                                <label for="f-email" class="text-[11px] font-semibold text-gray-300 block mb-1">Tu Correo (para copia automática)</label>
                                 <input id="f-email" name="email" type="email" placeholder="ejemplo@correo.cl" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Tu WhatsApp / Teléfono</label>
+                                <label for="f-phone" class="text-[11px] font-semibold text-gray-300 block mb-1">Tu WhatsApp / Teléfono</label>
                                 <input id="f-phone" name="telefono" type="tel" required placeholder="+56 9 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#DCCBAE]">
                             </div>
                             <div>
-                                <label class="text-[11px] font-semibold text-gray-300 block mb-1">Servicio / Tramo</label>
+                                <label for="f-service" class="text-[11px] font-semibold text-gray-300 block mb-1">Servicio / Tramo</label>
                                 <select id="f-service" name="servicio" class="w-full px-3 py-2.5 rounded-xl bg-[#1F2937] border border-white/15 text-xs text-white focus:outline-none focus:border-[#DCCBAE]">
                                     <option value="Grabación Dron hasta 5.000 m² ($59.999)" data-price="59999">Sitio hasta 5.000 m² ($59.999)</option>
                                     <option value="Pack Parcelas 4K 0,5 a 2 ha ($129.999)" data-price="129999" selected>Pack Parcelas 4K 0,5-2 ha ($129.999)</option>
@@ -835,7 +842,15 @@
     </footer>
 
     <script>
-        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        function safeInitLucide() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', safeInitLucide);
+        } else {
+            safeInitLucide();
+        }
+        window.addEventListener('load', safeInitLucide);
         if (new URLSearchParams(location.search).get('enviado') === '1') {
             document.getElementById('sent-banner').classList.remove('hidden');
         }
@@ -1833,8 +1848,26 @@
     </script>
 
     <!-- CHATBOTAD — Gigi Copiloto -->
-    <link rel="stylesheet" href="https://chatbot-ad-mocha.vercel.app/vibe-copilot.css">
-    <script src="https://chatbot-ad-mocha.vercel.app/vibe-copilot.js" data-chatbot-id="austral-drone"></script>
+    <script>
+        (function deferVibeCopilot() {
+            let loaded = false;
+            const loadCopilot = () => {
+                if (loaded) return;
+                loaded = true;
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.css';
+                document.head.appendChild(css);
+                const js = document.createElement('script');
+                js.src = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.js';
+                js.dataset.chatbotId = 'austral-drone';
+                js.defer = true;
+                document.body.appendChild(js);
+            };
+            ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'scroll', 'keydown'].forEach(evt => window.addEventListener(evt, loadCopilot, { once: true, passive: true }));
+            window.addEventListener('load', () => setTimeout(loadCopilot, 6000));
+        })();
+    </script>
     <script src="ad-tracker.js" defer></script>
 </body>
 </html>

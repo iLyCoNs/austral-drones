@@ -1,6 +1,146 @@
 (function () {
   'use strict';
 
+  function registerAustralWebMCPTools() {
+    try {
+      var mc =
+        (typeof document !== 'undefined' && document.modelContext) ||
+        (typeof navigator !== 'undefined' && navigator.modelContext);
+      if (!mc) return;
+
+      var tools = [
+        {
+          name: 'cotizar_servicio_drone',
+          description:
+            'Calcula tarifa referencial en CLP para grabacion con dron 4K/FPV, fotografia o MasterPlan 360 segun tipo de propiedad y comuna en Chile / Region de Los Lagos.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              tipo_propiedad: {
+                type: 'string',
+                enum: [
+                  'sitio_5000m2',
+                  'parcela_05_2ha',
+                  'campo_2_5ha',
+                  'campo_5_20ha',
+                  'campo_20_50ha',
+                  'campo_mas_50ha',
+                  'cabana_hotel_fpv',
+                  'landing_sin_corredora',
+                  'pack_dueno_pro',
+                  'masterplan_360',
+                ],
+                description: 'Categoria de servicio audiovisual o digital requerida.',
+              },
+              ubicacion: {
+                type: 'string',
+                description: 'Comuna o localidad en Chile (ej. Puerto Montt, Puerto Varas, Chiloe, Santiago).',
+              },
+              edicion_express: {
+                type: 'boolean',
+                description: 'Si requiere entrega prioritaria en 24 horas (+$30.000 CLP).',
+              },
+            },
+            required: ['tipo_propiedad'],
+          },
+          execute: function (args) {
+            var basePrices = {
+              sitio_5000m2: { nombre: 'Sitio o Terreno hasta 5.000 m2', clp: 59999 },
+              parcela_05_2ha: { nombre: 'Pack Parcela 4K (0,5 a 2 ha)', clp: 129999 },
+              campo_2_5ha: { nombre: 'Campo o Loteo (2 a 5 ha)', clp: 199999 },
+              campo_5_20ha: { nombre: 'Campo / Agricola (5 a 20 ha)', clp: 299999 },
+              campo_20_50ha: { nombre: 'Campo Extenso (20 a 50 ha)', clp: 449999 },
+              campo_mas_50ha: { nombre: 'Fundo +50 ha', clp: 599999 },
+              cabana_hotel_fpv: { nombre: 'Tour FPV + 4K Cabanas y Hoteles', clp: 260000 },
+              landing_sin_corredora: { nombre: 'Landing Page Vender Sin Corredora + Dominio .cl NIC.cl', clp: 169990 },
+              pack_dueno_pro: { nombre: 'Pack Dueno Pro (Web + Dron 4K + 15 Fotos + Video RRSS)', clp: 320000 },
+              masterplan_360: { nombre: 'MasterPlan 360 Interactivo Loteo (Pago Unico)', clp: 490000 },
+            };
+            var item = basePrices[(args && args.tipo_propiedad) || 'parcela_05_2ha'] || basePrices.parcela_05_2ha;
+            var expressFee = args && args.edicion_express ? 30000 : 0;
+            var loc = (args && args.ubicacion) ? String(args.ubicacion).trim() : 'Puerto Montt / Los Lagos';
+            var out = {
+              servicio: item.nombre,
+              valor_base_clp: item.clp,
+              adicional_express_clp: expressFee,
+              estimado_sin_traslado_clp: item.clp + expressFee,
+              ubicacion_consultada: loc,
+              nota_logistica: /puerto montt/i.test(loc)
+                ? 'Sin recargo base de traslado dentro de Puerto Montt.'
+                : 'Traslado cotizado segun distancia real desde Puerto Montt (todo Chile).',
+              whatsapp_directo: 'https://wa.me/56987491964',
+            };
+            return { content: [{ type: 'text', text: JSON.stringify(out) }] };
+          },
+        },
+        {
+          name: 'comparar_ahorro_sin_corredora',
+          description:
+            'Estima el ahorro neto en CLP al vender una propiedad directo sin corredora frente al 2.38% (2% + IVA) de comision tradicional.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              valor_propiedad_clp: {
+                type: 'number',
+                description: 'Precio estimado de venta de la propiedad en pesos chilenos (CLP).',
+              },
+            },
+            required: ['valor_propiedad_clp'],
+          },
+          execute: function (args) {
+            var price = Math.max(1000000, Number(args && args.valor_propiedad_clp) || 50000000);
+            var comisionTipica = Math.round(price * 0.0238);
+            var packPro = 320000;
+            var landingBase = 169990;
+            var out = {
+              valor_propiedad_clp: price,
+              comision_corredora_referencial_clp: comisionTipica,
+              ahorro_neto_con_pack_dueno_pro_clp: Math.max(0, comisionTipica - packPro),
+              ahorro_neto_con_landing_base_clp: Math.max(0, comisionTipica - landingBase),
+              url_planes: 'https://australdrone.cl/ai-solutions.html#planes',
+            };
+            return { content: [{ type: 'text', text: JSON.stringify(out) }] };
+          },
+        },
+        {
+          name: 'obtener_contacto_y_agenda',
+          description:
+            'Entrega canales directos de AustralDrone.cl, cobertura en todo Chile y enlace al simulador climatico de vuelos.',
+          inputSchema: {
+            type: 'object',
+            properties: {},
+          },
+          execute: function () {
+            var out = {
+              empresa: 'AustralDrone.cl',
+              telefono_whatsapp: '+56 9 8749 1964',
+              whatsapp_url: 'https://wa.me/56987491964',
+              email: 'info@australdrone.cl',
+              agenda_climatica_url: 'https://australdrone.cl/agenda.html',
+              masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
+              vender_sin_corredora_url: 'https://australdrone.cl/ai-solutions.html',
+            };
+            return { content: [{ type: 'text', text: JSON.stringify(out) }] };
+          },
+        },
+      ];
+
+      if (typeof mc.registerTool === 'function') {
+        tools.forEach(function (tool) {
+          try {
+            Promise.resolve(mc.registerTool(tool)).catch(function () {});
+          } catch (_) {}
+        });
+      } else if (typeof mc.provideContext === 'function') {
+        try {
+          Promise.resolve(mc.provideContext({ tools: tools })).catch(function () {});
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  registerAustralWebMCPTools();
+
   try {
     var params = new URLSearchParams(window.location.search || '');
     if (params.get('notrack') === '1') return;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es-CL" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +8,8 @@
     
     <title>Grabación con Dron Puerto Montt & Puerto Varas | Video Aéreo Parcelas, Propiedades y Cabañas - Austral Drone</title>
     
-    <link rel="icon" type="image/png" sizes="512x512" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
-    <link rel="apple-touch-icon" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
 
     <meta name="description" content="Servicio de grabación con dron en Puerto Montt, Puerto Varas y Chiloé. Videos aéreos 4K y fotografía para parcelas, terrenos, cabañas, casas y corredoras de propiedades. Pack 2 Videos desde $129.999. Entrega en 24-48 hrs.">
     <meta name="keywords" content="dron puerto montt, drone puerto montt, grabacion con dron, grabacion con drone, dron puerto varas, drone puerto varas, video con dron parcela, video drone parcela, fotografia aerea parcelas, video aereo terrenos, dron cabañas puerto varas, grabacion aerea de propiedades, fotografo inmobiliario puerto montt, dron para inmobiliarias, video inmobiliario chile, masterplan 360 parcelas, plano interactivo loteo, dron decima region, cuanto cuesta grabar con drone una parcela, drone frutillar, drone chiloe">
@@ -17,7 +17,7 @@
     
     <meta property="og:title" content="Grabación con Dron Puerto Montt & Puerto Varas | Video Aéreo para Parcelas y Propiedades - Austral Drone">
     <meta property="og:description" content="Servicio profesional de grabación con dron en Puerto Montt, Puerto Varas y Los Lagos. Video aéreo 4K para parcelas, sitios, cabañas, casas y corredoras de propiedades.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png">
+    <meta property="og:image" content="https://australdrone.cl/logobanner.png">
     <meta property="og:url" content="https://australdrone.cl/">
     <meta property="og:type" content="website">
 
@@ -25,6 +25,9 @@
     <meta name="geo.placename" content="Puerto Montt, Región de Los Lagos, Décima Región, Chile" />
     
     <link rel="canonical" href="https://australdrone.cl/">
+    <link rel="alternate" hreflang="es-CL" href="https://australdrone.cl/">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Documentación AustralDrone para Agentes IA">
+    <link rel="ard" type="application/json" href="/.well-known/ard.json">
 
     <!-- SCHEMA.ORG: Multi-Service + LocalBusiness + FAQPage -->
     <script type="application/ld+json">
@@ -57,7 +60,7 @@
         "Plan Maestro 360 Inmobiliario",
         "Austral Drone Chile"
       ],
-      "image": "https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png",
+      "image": "https://australdrone.cl/logobanner.png",
       "@id": "https://australdrone.cl/#organization",
       "url": "https://australdrone.cl/",
       "telephone": "+56 9 8749 1964",
@@ -199,10 +202,13 @@
     }
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/tw-index.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+    <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
 
     <style>
         :root {
@@ -284,11 +290,10 @@
         .radar-ping::after { content: ''; position: absolute; width: 100%; height: 100%; background-color: var(--whatsapp-green); border-radius: 50%; animation: ping 2s infinite; }
         @keyframes ping { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.5); opacity: 0; } }
         
-        .animate-shimmer { background: linear-gradient(to right, #1F2937, #8CA3B0, #1F2937); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; animation: shimmer-flow 6s linear infinite; }
-        @keyframes shimmer-flow { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        .animate-shimmer { background: linear-gradient(120deg, #1F2937 0%, #5F7A8A 50%, #1F2937 100%); -webkit-background-clip: text; background-clip: text; }
+        @keyframes shimmer-flow { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
         
-        .animate-shimmer-gold { background: linear-gradient(to right, #FFD700, #DCCBAE, #8CA3B0, #FFD700); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; animation: shimmer-flow-gold 8s linear infinite; }
-        @keyframes shimmer-flow-gold { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        .animate-shimmer-gold { background: linear-gradient(120deg, #B8860B 0%, #8CA3B0 50%, #DCCBAE 100%); -webkit-background-clip: text; background-clip: text; }
 
         .faq-item { border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
         .faq-question { width: 100%; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; text-align: left; transition: color 0.3s ease; color: var(--text-dark); }
@@ -336,7 +341,7 @@
             
             <div class="dock-logo-static">
                 <a href="#inicio" class="flex items-center gap-3 bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-1.5 rounded-full shadow-[inset_0_1px_3px_rgba(255,255,255,1),_0_4px_10px_rgba(0,0,0,0.15)] border border-gray-100 transition-opacity hover:opacity-90">
-                    <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone - Grabación y Servicio de Drone en Puerto Montt" title="Austral Drone Puerto Montt - Marketing Inmobiliario" class="h-5 sm:h-6 w-auto object-contain">
+                    <img src="assets/logobanner.webp" width="85" height="48" fetchpriority="high" decoding="async" alt="Austral Drone - Grabación y Servicio de Drone en Puerto Montt" title="Austral Drone Puerto Montt - Marketing Inmobiliario" class="h-5 sm:h-6 w-auto object-contain">
                     <span class="hidden md:block font-orbitron text-xs font-bold tracking-tight text-gray-900 pl-3 border-l border-gray-300">
                         AUSTRAL<span class="text-[#8CA3B0] font-light">DRONE.CL</span>
                     </span>
@@ -473,30 +478,30 @@
     <!-- HERO SECTION (Light Mode Original con Tarjetas Centradas Móvil) -->
     <section id="inicio" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-white pb-10">
         <div class="absolute inset-0 z-0 overflow-hidden">
-            <video id="hero-bg-video" autoplay loop muted playsinline webkit-playsinline x5-playsinline preload="auto" class="w-full h-full object-cover opacity-30 grayscale scale-105 pointer-events-none">
-                <source src="loop10seg.mp4" type="video/mp4">
-                <source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/loop10seg_z5wugh.mp4" type="video/mp4">
+            <video id="hero-bg-video" loop muted playsinline webkit-playsinline x5-playsinline preload="none" aria-hidden="true" data-lazy-hero class="w-full h-full object-cover opacity-0 transition-opacity duration-1000 grayscale scale-105 pointer-events-none">
+                <source data-src="loop10seg.mp4" type="video/mp4">
+                <source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/loop10seg_z5wugh.mp4" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/80 to-[#FAFAF9]"></div>
         </div>
 
         <div class="relative z-10 text-center px-4 max-w-5xl pt-32 flex flex-col items-center flex-grow justify-center w-full">
-            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 bg-gray-600/80 backdrop-blur-md mb-6 shadow-sm reveal">
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 bg-gray-600/80 backdrop-blur-md mb-6 shadow-sm">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#DCCBAE] animate-pulse"></span>
                 <span class="text-gray-100 font-orbitron text-[10px] uppercase tracking-[0.3em] font-bold">Grabación con Dron • Parcelas, Propiedades & Cabañas • Puerto Montt & Puerto Varas</span>
             </div>
 
-            <h1 class="font-orbitron font-bold text-[#111827] mb-6 leading-[1.1] tracking-tighter text-center reveal w-full max-w-4xl mx-auto" style="transition-delay: 100ms;">
+            <h1 class="font-orbitron font-bold text-[#111827] mb-6 leading-[1.1] tracking-tighter text-center w-full max-w-4xl mx-auto">
                 <span class="block text-3xl sm:text-5xl md:text-6xl">GRABACIÓN CON DRON Y</span>
                 <span class="block text-3xl sm:text-5xl md:text-7xl text-transparent bg-clip-text animate-shimmer py-2">VIDEO AÉREO PARA PROPIEDADES</span>
                 <span class="block text-2xl sm:text-4xl md:text-5xl text-[#8CA3B0] font-light">PUERTO MONTT, PUERTO VARAS & DÉCIMA REGIÓN</span>
             </h1>
 
-            <p class="text-sm md:text-lg text-gray-600 mb-20 max-w-3xl mx-auto font-light leading-relaxed text-center px-2 reveal" style="transition-delay: 200ms;">
+            <p class="text-sm md:text-lg text-gray-600 mb-20 max-w-3xl mx-auto font-light leading-relaxed text-center px-2">
                 Servicio profesional de <strong class="font-bold text-gray-900">grabación con dron y fotografía aérea</strong> para toda la gama de bienes raíces: <strong class="font-semibold text-gray-900">parcelas de agrado, cabañas turísticas, casas, campos y loteos</strong> en Puerto Montt, Puerto Varas, Frutillar y Chiloé. Videos 4K editados para vender o arrendar más rápido en Facebook Marketplace, Instagram Reels, TikTok y portales inmobiliarios.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-8 reveal mb-16 relative" style="transition-delay: 300ms;">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-8 mb-16 relative">
                 <a href="#tecnologia" class="group relative px-8 py-3.5 bg-[#111827] border border-[#111827] transition-all duration-300 rounded-full flex items-center gap-3 text-white shadow-[0_10px_20px_rgba(17,24,39,0.2)] hover:bg-[#1F2937] hover:shadow-[0_15px_30px_rgba(17,24,39,0.3)] hover:-translate-y-1">
                     <span class="font-orbitron font-bold text-[11px] tracking-[0.2em] uppercase">Nuestro Enfoque</span>
                     <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
@@ -514,7 +519,7 @@
 
                     <!-- Body del Botón -->
                     <a href="ai-solutions.html" title="Vende tu parcela o casa sin corredora con tu propia Landing Page" class="relative px-8 py-3.5 bg-[#0a0518] rounded-full flex items-center gap-3 text-white border border-purple-400/60 shadow-[0_0_20px_rgba(168,85,247,0.4)] group-hover:shadow-[0_0_35px_rgba(168,85,247,0.8)] group-hover:border-purple-300 group-hover:-translate-y-0.5 transition-all duration-500 overflow-hidden z-10">
-                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent translate-x-[-100%] group-hover:animate-[shimmer-flow_2s_infinite]"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                         <i data-lucide="bot" class="w-4.5 h-4.5 text-purple-400 group-hover:text-purple-200 transition-colors relative z-10 animate-pulse"></i>
                         <span class="font-orbitron font-bold text-[11px] tracking-[0.2em] uppercase text-purple-200 group-hover:text-white transition-colors relative z-10 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)]">VENDE SIN CORREDORA (IA)</span>
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-fuchsia-400 relative z-10 animate-spin" style="animation-duration: 4s;"></i>
@@ -530,12 +535,12 @@
             </div>
         </div>
 
-        <div class="relative z-20 w-full max-w-6xl px-4 lg:px-6 reveal mt-auto" style="transition-delay: 400ms;">
+        <div class="relative z-20 w-full max-w-6xl px-4 lg:px-6 mt-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="bg-white/60 backdrop-blur-xl border border-white/50 shadow-[0_10px_40px_rgba(0,0,0,0.04)] rounded-[1.5rem] p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 group transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:bg-white/80">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8CA3B0]/20 to-transparent border border-[#8CA3B0]/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i data-lucide="monitor-smartphone" class="w-7 h-7 text-[#6B8494]"></i></div>
                     <div>
-                        <h4 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Formatos de Entrega</h4>
+                        <h2 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Formatos de Entrega</h2>
                         <p class="text-[10px] text-gray-600 leading-tight mb-1"><strong class="text-gray-900">9:16 Vertical:</strong> Nativo para TikTok e Instagram.</p>
                         <p class="text-[10px] text-gray-600 leading-tight"><strong class="text-gray-900">16:9 Horizontal:</strong> Cine 4K HDR para Web y YouTube.</p>
                     </div>
@@ -543,7 +548,7 @@
                 <div class="bg-white/60 backdrop-blur-xl border border-white/50 shadow-[0_10px_40px_rgba(0,0,0,0.04)] rounded-[1.5rem] p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 group transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:bg-white/80">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-200 to-gray-50 border border-gray-300 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i data-lucide="cpu" class="w-7 h-7 text-gray-700"></i></div>
                     <div>
-                        <h4 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Flota Tecnológica Elite</h4>
+                        <h2 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Flota Tecnológica Elite</h2>
                         <p class="text-[10px] text-gray-600 leading-tight mb-1"><strong class="text-gray-900">DJI Mini 5 Pro:</strong> Tomas aéreas estabilizadas HDR.</p>
                         <p class="text-[10px] text-gray-600 leading-tight"><strong class="text-gray-900">DJI Avata 2:</strong> Recorridos FPV de alta precisión.</p>
                     </div>
@@ -551,7 +556,7 @@
                 <div class="bg-white/60 backdrop-blur-xl border border-white/50 shadow-[0_10px_40px_rgba(0,0,0,0.04)] rounded-[1.5rem] p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 group transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:bg-white/80">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#DCCBAE]/40 to-[#DCCBAE]/10 border border-[#DCCBAE]/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i data-lucide="target" class="w-7 h-7 text-[#B8A588]"></i></div>
                     <div>
-                        <h4 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Arquitectura Visual</h4>
+                        <h2 class="font-orbitron font-bold text-gray-900 text-[11px] uppercase tracking-widest mb-1.5">Arquitectura Visual</h2>
                         <p class="text-[10px] text-gray-600 leading-tight mb-1">Neuromarketing aplicado al rubro de bienes raíces.</p>
                         <p class="text-[10px] text-gray-600 leading-tight">Diseñamos cada toma para <strong class="text-gray-900">acelerar conversiones</strong>.</p>
                     </div>
@@ -770,8 +775,8 @@
                             </div>
 
                             <!-- Video 2 -->
-                            <video id="reel-video-2" loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
-                                <source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/WEB_rwysqs.mp4" type="video/mp4">
+                            <video id="reel-video-2" loop muted playsinline preload="none" data-lazy-video class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+                                <source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/WEB_rwysqs.mp4" type="video/mp4">
                             </video>
 
                             <!-- Overlay UI Reel 2 -->
@@ -821,8 +826,8 @@
                             </div>
 
                             <!-- Video 1 -->
-                            <video id="reel-video-1" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover pointer-events-none">
-                                <source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/R1_jjvx3p.mp4" type="video/mp4">
+                            <video id="reel-video-1" loop muted playsinline preload="none" data-lazy-video class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+                                <source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/R1_jjvx3p.mp4" type="video/mp4">
                             </video>
 
                             <!-- Overlay UI Reel 1 -->
@@ -1084,9 +1089,9 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 lg:gap-10 max-w-5xl mx-auto">
-                <a href="https://wa.me/56987491964" target="_blank" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(220,203,174,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400">
+                <a href="https://wa.me/56987491964" target="_blank" rel="noopener noreferrer" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(220,203,174,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400">
                     <div class="social-simulator w-full max-w-[300px] transition-colors duration-500 group-hover:border-[#DCCBAE]/50">
-                        <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/FRESIACLOUD_a6dxgi.mp4" type="video/mp4"></video>
+                        <video loop muted playsinline preload="none" data-lazy-video class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/FRESIACLOUD_a6dxgi.mp4" type="video/mp4"></video>
                         <div class="social-overlay">
                             <div class="flex justify-between items-center w-full"><span class="font-orbitron text-white text-xs font-bold drop-shadow-md">Para ti</span><i data-lucide="search" class="text-white w-5 h-5 drop-shadow-md"></i></div>
                             <i data-lucide="heart" class="floating-heart" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-2" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-3" fill="currentColor"></i>
@@ -1095,7 +1100,7 @@
                                     <div class="flex items-center gap-2 mb-2"><div class="w-8 h-8 rounded-full bg-white/20 border border-white flex items-center justify-center overflow-hidden"><i data-lucide="trees" class="w-4 h-4 text-white"></i></div><span class="font-bold text-sm">ParcelasLosTresMaitenes</span><span class="border border-white/50 rounded text-[9px] px-1.5 py-0.5 bg-white/20 backdrop-blur-sm">Seguir</span></div>
                                     <p class="text-xs font-light mb-3">Parcelaciones desde 5.000 m2. #RealEstate #LosLagos</p>
                                     <div class="mt-2 bg-gradient-to-r from-[#1F2937]/95 to-black/95 backdrop-blur-md border border-[#DCCBAE]/40 rounded-xl p-3 w-full shadow-[0_0_20px_rgba(220,203,174,0.15)] relative overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
-                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] animate-[shimmer-flow_3s_infinite]"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                                         <div class="flex items-center gap-3 relative z-10"><div class="w-8 h-8 rounded-full bg-[#25D366]/20 flex items-center justify-center border border-[#25D366] shrink-0"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></div><div class="text-left"><p class="text-white font-orbitron font-bold text-[9px] uppercase tracking-widest leading-none mb-1">Impacto FPV</p><p class="text-[#DCCBAE] text-[10px] font-bold mt-1 flex items-center gap-1 leading-none drop-shadow-md">Ver Caso Completo <i data-lucide="chevron-right" class="w-3 h-3"></i></p></div></div>
                                     </div>
                                 </div>
@@ -1105,9 +1110,9 @@
                     </div>
                 </a>
 
-                <a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20proyecto%20audiovisual%20como%20el%20de%20Terragestion" target="_blank" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(140,163,176,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400" style="transition-delay: 100ms;">
+                <a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20proyecto%20audiovisual%20como%20el%20de%20Terragestion" target="_blank" rel="noopener noreferrer" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(140,163,176,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400" style="transition-delay: 100ms;">
                     <div class="social-simulator w-full max-w-[300px] border-[#1F2937] transition-colors duration-500 group-hover:border-[#8CA3B0]/50">
-                        <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Secuencia_01_1_bfk8lx.mp4" type="video/mp4"></video>
+                        <video loop muted playsinline preload="none" data-lazy-video class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Secuencia_01_1_bfk8lx.mp4" type="video/mp4"></video>
                         <div class="social-overlay">
                             <div class="flex justify-between items-center w-full"><span class="font-orbitron text-white text-xs font-bold drop-shadow-md">Para ti</span><i data-lucide="search" class="text-white w-5 h-5 drop-shadow-md"></i></div>
                             <i data-lucide="heart" class="floating-heart" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-2" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-3" fill="currentColor"></i>
@@ -1116,7 +1121,7 @@
                                     <div class="flex items-center gap-2 mb-2"><div class="w-8 h-8 rounded-full bg-white/20 border border-white flex items-center justify-center overflow-hidden"><i data-lucide="trees" class="w-4 h-4 text-white"></i></div><span class="font-bold text-sm">Terragestion.cl</span><span class="border border-white/50 rounded text-[9px] px-1.5 py-0.5 bg-white/20 backdrop-blur-sm">Seguir</span></div>
                                     <p class="text-xs font-light mb-3">Geolocalización espacial y deslindes dinámicos de terrenos en alta definición. #RealEstate</p>
                                     <div class="mt-2 bg-gradient-to-r from-[#1F2937]/95 to-black/95 backdrop-blur-md border border-[#DCCBAE]/40 rounded-xl p-3 w-full shadow-[0_0_20px_rgba(220,203,174,0.15)] relative overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
-                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] animate-[shimmer-flow_3s_infinite]"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                                         <div class="flex items-center gap-3 relative z-10"><div class="w-8 h-8 rounded-full bg-[#25D366]/20 flex items-center justify-center border border-[#25D366] shrink-0"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></div><div class="text-left"><p class="text-white font-orbitron font-bold text-[9px] uppercase tracking-widest leading-none mb-1">Impacto FPV</p><p class="text-[#DCCBAE] text-[10px] font-bold mt-1 flex items-center gap-1 leading-none drop-shadow-md">Ver Caso Completo <i data-lucide="chevron-right" class="w-3 h-3"></i></p></div></div>
                                     </div>
                                 </div>
@@ -1126,9 +1131,9 @@
                     </div>
                 </a>
 
-                <a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20proyecto%20audiovisual%20de%20parcelas%20como%20el%20de%20Terragestion" target="_blank" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(140,163,176,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400" style="transition-delay: 200ms;">
+                <a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20proyecto%20audiovisual%20de%20parcelas%20como%20el%20de%20Terragestion" target="_blank" rel="noopener noreferrer" class="reveal relative flex justify-center group cursor-pointer transition-all duration-700 hover:-translate-y-3 hover:drop-shadow-[0_20px_30px_rgba(140,163,176,0.15)]" data-tilt data-tilt-max="12" data-tilt-speed="400" style="transition-delay: 200ms;">
                     <div class="social-simulator w-full max-w-[300px] border-[#1F2937] transition-colors duration-500 group-hover:border-[#8CA3B0]/50">
-                        <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Secuencia1_tbkld6.mp4" type="video/mp4"></video>
+                        <video loop muted playsinline preload="none" data-lazy-video class="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"><source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Secuencia1_tbkld6.mp4" type="video/mp4"></video>
                         <div class="social-overlay">
                             <div class="flex justify-between items-center w-full"><span class="font-orbitron text-white text-xs font-bold drop-shadow-md">Para ti</span><i data-lucide="search" class="text-white w-5 h-5 drop-shadow-md"></i></div>
                             <i data-lucide="heart" class="floating-heart" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-2" fill="currentColor"></i><i data-lucide="heart" class="floating-heart fh-3" fill="currentColor"></i>
@@ -1137,7 +1142,7 @@
                                     <div class="flex items-center gap-2 mb-2"><div class="w-8 h-8 rounded-full bg-white/20 border border-white flex items-center justify-center overflow-hidden"><i data-lucide="map" class="w-4 h-4 text-white"></i></div><span class="font-bold text-sm">Terragestion.cl</span><span class="border border-white/50 rounded text-[9px] px-1.5 py-0.5 bg-white/20 backdrop-blur-sm">Seguir</span></div>
                                     <p class="text-xs font-light mb-3">Panorámica de propiedad de alta plusvalía con vista a la bahía de Puerto Montt. #RealEstate</p>
                                     <div class="mt-2 bg-gradient-to-r from-[#1F2937]/95 to-black/95 backdrop-blur-md border border-[#DCCBAE]/40 rounded-xl p-3 w-full shadow-[0_0_20px_rgba(220,203,174,0.15)] relative overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
-                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] animate-[shimmer-flow_3s_infinite]"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                                         <div class="flex items-center gap-3 relative z-10"><div class="w-8 h-8 rounded-full bg-[#25D366]/20 flex items-center justify-center border border-[#25D366] shrink-0"><i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i></div><div class="text-left"><p class="text-white font-orbitron font-bold text-[9px] uppercase tracking-widest leading-none mb-1">Impacto FPV</p><p class="text-[#DCCBAE] text-[10px] font-bold mt-1 flex items-center gap-1 leading-none drop-shadow-md">Ver Caso Completo <i data-lucide="chevron-right" class="w-3 h-3"></i></p></div></div>
                                     </div>
                                 </div>
@@ -1155,8 +1160,8 @@
         <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0"><div class="absolute -top-1/2 -right-1/4 w-[800px] h-[800px] bg-[#DCCBAE]/10 rounded-full blur-[120px]"></div><div class="absolute -bottom-1/2 -left-1/4 w-[600px] h-[600px] bg-[#8CA3B0]/10 rounded-full blur-[100px]"></div></div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal"><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DCCBAE]/30 bg-[#DCCBAE]/10 mb-6"><span class="w-2 h-2 rounded-full bg-[#DCCBAE] animate-pulse"></span><span class="text-[#DCCBAE] font-orbitron text-[10px] tracking-[0.2em] font-bold uppercase">Exclusivo Corredoras de Propiedades</span></div><h2 class="font-orbitron text-4xl md:text-5xl font-bold text-white mb-6 leading-tight tracking-tighter">VENDE PROPIEDADES <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DCCBAE] to-[#8CA3B0]">HASTA 3X MÁS RÁPIDO</span></h2><p class="text-gray-400 text-sm md:text-base leading-relaxed mb-8 font-light">El cliente moderno ya no se conforma con fotos editadas. Quieren caminar por la casa antes de visitarla. Diseñamos recorridos FPV "One-Shot" (sin cortes) que entran por la puerta principal, navegan cada habitación y salen por la terraza.</p><ul class="space-y-6 mb-10"><li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-1"><i data-lucide="eye" class="w-5 h-5 text-[#8CA3B0]"></i></div><div><h4 class="text-white font-orbitron text-sm font-bold tracking-wide mb-1">Filtra Curiosos</h4><p class="text-xs text-gray-500 leading-relaxed">El cliente que agenda una visita presencial ya está un 80% convencido tras vivir el recorrido inmersivo.</p></div></li><li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-1"><svg class="w-5 h-5 text-[#ff0000]" viewBox="0 0 24 24" fill="currentColor"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.86-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M9.996,15.005l0-6.01l5.483,3.005L9.996,15.005z"/></svg></div><div><h4 class="text-white font-orbitron text-sm font-bold tracking-wide mb-1">Ecosistema YouTube</h4><p class="text-xs text-gray-500 leading-relaxed">Entregamos material en formato 16:9 cinematográfico listo para potenciar el canal de YouTube de tu agencia.</p></div></li></ul><a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20el%20servicio%20para%20Corredoras%20de%20Propiedades" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#1F2937] rounded-xl font-orbitron text-xs font-bold uppercase tracking-widest hover:bg-[#DCCBAE] transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(220,203,174,0.3)]">Hablemos de Inmuebles <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
-                <div class="reveal group relative" style="transition-delay: 200ms;"><div class="absolute -inset-1 bg-gradient-to-tr from-[#DCCBAE] to-[#8CA3B0] rounded-[2rem] blur opacity-20 group-hover:opacity-40 transition duration-700"></div><div class="relative bg-black rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl aspect-video w-full"><iframe loading="lazy" class="absolute inset-0 w-full h-full z-10" src="https://www.youtube.com/embed/jWwg7QaQqoI?rel=0&modestbranding=1" title="Video en colaboración con Terragestion.cl" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="absolute -right-6 -bottom-6 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 hidden md:flex items-center gap-4 animate-[floating_5s_ease-in-out_infinite] z-20"><div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center"><i data-lucide="mouse-pointer-click" class="w-6 h-6 text-red-600"></i></div><div><p class="text-xs text-gray-500 font-orbitron font-bold uppercase tracking-wider">Aumento de Marketing</p><p class="text-xl font-bold text-gray-900">+300%</p></div></div></div>
+                <div class="reveal"><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DCCBAE]/30 bg-[#DCCBAE]/10 mb-6"><span class="w-2 h-2 rounded-full bg-[#DCCBAE] animate-pulse"></span><span class="text-[#DCCBAE] font-orbitron text-[10px] tracking-[0.2em] font-bold uppercase">Exclusivo Corredoras de Propiedades</span></div><h2 class="font-orbitron text-4xl md:text-5xl font-bold text-white mb-6 leading-tight tracking-tighter">VENDE PROPIEDADES <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DCCBAE] to-[#8CA3B0]">HASTA 3X MÁS RÁPIDO</span></h2><p class="text-gray-400 text-sm md:text-base leading-relaxed mb-8 font-light">El cliente moderno ya no se conforma con fotos editadas. Quieren caminar por la casa antes de visitarla. Diseñamos recorridos FPV "One-Shot" (sin cortes) que entran por la puerta principal, navegan cada habitación y salen por la terraza.</p><ul class="space-y-6 mb-10"><li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-1"><i data-lucide="eye" class="w-5 h-5 text-[#8CA3B0]"></i></div><div><h3 class="text-white font-orbitron text-sm font-bold tracking-wide mb-1">Filtra Curiosos</h3><p class="text-xs text-gray-500 leading-relaxed">El cliente que agenda una visita presencial ya está un 80% convencido tras vivir el recorrido inmersivo.</p></div></li><li class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-1"><svg class="w-5 h-5 text-[#ff0000]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.86-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M9.996,15.005l0-6.01l5.483,3.005L9.996,15.005z"/></svg></div><div><h3 class="text-white font-orbitron text-sm font-bold tracking-wide mb-1">Ecosistema YouTube</h3><p class="text-xs text-gray-500 leading-relaxed">Entregamos material en formato 16:9 cinematográfico listo para potenciar el canal de YouTube de tu agencia.</p></div></li></ul><a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20el%20servicio%20para%20Corredoras%20de%20Propiedades" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#1F2937] rounded-xl font-orbitron text-xs font-bold uppercase tracking-widest hover:bg-[#DCCBAE] transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(220,203,174,0.3)]">Hablemos de Inmuebles <i data-lucide="arrow-right" class="w-4 h-4"></i></a></div>
+                <div class="reveal group relative" style="transition-delay: 200ms;"><div class="absolute -inset-1 bg-gradient-to-tr from-[#DCCBAE] to-[#8CA3B0] rounded-[2rem] blur opacity-20 group-hover:opacity-40 transition duration-700"></div><div id="yt-facade-container" class="relative bg-black rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl aspect-video w-full"><button type="button" aria-label="Reproducir video en colaboración con Terragestion.cl en YouTube" onclick="this.outerHTML='<iframe class=&quot;absolute inset-0 w-full h-full z-10 border-0&quot; src=&quot;https://www.youtube-nocookie.com/embed/jWwg7QaQqoI?autoplay=1&rel=0&modestbranding=1&quot; title=&quot;Video en colaboración con Terragestion.cl&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; allowfullscreen></iframe>'" class="group/yt relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"><img src="https://i.ytimg.com/vi/jWwg7QaQqoI/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="Video en colaboración con Terragestion.cl - Producción Dron FPV" class="w-full h-full object-cover opacity-80 group-hover/yt:opacity-95 group-hover/yt:scale-105 transition-all duration-500"><span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></span><span class="relative z-10 w-16 h-12 rounded-2xl bg-[#FF0000] group-hover/yt:bg-[#cc0000] group-hover/yt:scale-110 transition-all shadow-2xl flex items-center justify-center"><svg class="w-7 h-7 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white text-xs font-orbitron font-bold tracking-wider z-10"><span class="truncate">Video en colaboración con Terragestion.cl</span><span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-[10px] shrink-0">Ver Video 4K</span></span></button></div><div class="absolute -right-6 -bottom-6 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 hidden md:flex items-center gap-4 animate-[floating_5s_ease-in-out_infinite] z-20"><div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center"><i data-lucide="mouse-pointer-click" class="w-6 h-6 text-red-600"></i></div><div><p class="text-xs text-gray-500 font-orbitron font-bold uppercase tracking-wider">Aumento de Marketing</p><p class="text-xl font-bold text-gray-900">+300%</p></div></div></div>
             </div>
         </div>
     </section>
@@ -1190,7 +1195,7 @@
                                     <i data-lucide="map" class="w-6 h-6"></i>
                                 </div>
                                 <div>
-                                    <h4 class="text-white font-orbitron text-xs font-bold uppercase tracking-wider mb-1.5 group-hover:text-[#DCCBAE] transition-colors">Fusión Aerofotogramétrica</h4>
+                                    <h3 class="text-white font-orbitron text-xs font-bold uppercase tracking-wider mb-1.5 group-hover:text-[#DCCBAE] transition-colors">Fusión Aerofotogramétrica</h3>
                                     <p class="text-[11px] text-gray-500 leading-relaxed">Subdivisiones de ingeniería montadas directamente sobre el relieve y vegetación real del sur de Chile.</p>
                                 </div>
                             </div>
@@ -1202,7 +1207,7 @@
                                     <i data-lucide="layers" class="w-6 h-6"></i>
                                 </div>
                                 <div>
-                                    <h4 class="text-white font-orbitron text-xs font-bold uppercase tracking-wider mb-1.5 group-hover:text-[#8CA3B0] transition-colors">Control de Stock Dinámico</h4>
+                                    <h3 class="text-white font-orbitron text-xs font-bold uppercase tracking-wider mb-1.5 group-hover:text-[#8CA3B0] transition-colors">Control de Stock Dinámico</h3>
                                     <p class="text-[11px] text-gray-500 leading-relaxed">Interfaz interactiva para filtrar el estado de lotes (Disponibles, Reservados, Vendidos) gatillando escasez comercial.</p>
                                 </div>
                             </div>
@@ -1215,7 +1220,7 @@
                     <div class="mb-6 z-20 w-full flex justify-center">
                         <a href="masterplan360.html" class="group relative px-6 md:px-8 py-3 bg-[#0a0a0a] transition-all duration-500 rounded-full flex items-center justify-center gap-3 text-white shadow-[0_0_20px_rgba(0,255,255,0.4)] border border-cyan-400 hover:shadow-[0_0_40px_rgba(0,255,255,0.8)] hover:bg-cyan-500/10 hover:-translate-y-1 overflow-hidden">
                             <div class="absolute inset-0 rounded-full border border-cyan-400/50 animate-ping opacity-10"></div>
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent translate-x-[-100%] group-hover:animate-[shimmer-flow_2s_infinite]"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                             <i data-lucide="zap" class="w-4 h-4 text-cyan-400 relative z-10 group-hover:scale-125 transition-transform animate-pulse"></i>
                             <span class="font-orbitron font-bold text-[10px] md:text-[11px] tracking-[0.2em] uppercase relative z-10 whitespace-nowrap text-cyan-50 drop-shadow-[0_0_5px_rgba(0,255,255,0.8)]">Descubrir Plataforma MasterPlan 360°</span>
                         </a>
@@ -1229,19 +1234,19 @@
                                 <div class="text-[9px] text-gray-400 font-medium tracking-widest font-orbitron truncate mx-2 hidden sm:block">AUSTRAL DRONE ENGINE v2.0</div>
                                 <div class="flex items-center gap-1.5 shrink-0 ml-auto">
                                     <!-- Exit Native Fullscreen Button (Aparece automáticamente al estar en pantalla completa) -->
-                                    <button onclick="exitNativeFullscreen()" class="fullscreen-exit-btn hidden items-center gap-1.5 text-[9px] text-red-300 hover:text-white bg-red-600/80 hover:bg-red-600 px-3 py-1 rounded-full border border-red-400 font-orbitron font-bold transition-all shadow-[0_0_15px_rgba(239,68,68,0.6)]">
+                                    <button type="button" onclick="exitNativeFullscreen()" class="fullscreen-exit-btn hidden items-center gap-1.5 text-[9px] text-red-300 hover:text-white bg-red-600/80 hover:bg-red-600 px-3 py-1 rounded-full border border-red-400 font-orbitron font-bold transition-all shadow-[0_0_15px_rgba(239,68,68,0.6)]">
                                         <i data-lucide="x" class="w-3.5 h-3.5 text-white"></i>
                                         <span class="tracking-wider uppercase">VOLVER A LA PÁGINA</span>
                                     </button>
                                     <!-- Native Pannellum Fullscreen Button -->
-                                    <button onclick="launchNativeFullscreen('masterplanContainerIndex')" title="Pantalla Completa Nativa Pannellum (Especial iPhone/Mobile)" class="flex items-center gap-1 text-[9px] text-amber-400 hover:text-amber-300 bg-amber-950/60 hover:bg-amber-900/80 px-2.5 py-1 rounded-full border border-amber-500/40 font-orbitron font-bold transition-all shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+                                    <button type="button" onclick="launchNativeFullscreen('masterplanContainerIndex')" title="Pantalla Completa Nativa Pannellum (Especial iPhone/Mobile)" class="flex items-center gap-1 text-[9px] text-amber-400 hover:text-amber-300 bg-amber-950/60 hover:bg-amber-900/80 px-2.5 py-1 rounded-full border border-amber-500/40 font-orbitron font-bold transition-all shadow-[0_0_10px_rgba(245,158,11,0.2)]">
                                         <i data-lucide="maximize" class="w-3 h-3 text-amber-400"></i>
                                         <span class="tracking-wider">FULLSCREEN 360°</span>
                                     </button>
                                 </div>
                             </div>
                             <div class="relative flex-1 w-full bg-black group/embed">
-                                <iframe id="masterplanIframeIndex" src="https://austral-360-premium.vercel.app/" class="absolute inset-0 w-full h-full border-0" allowfullscreen allow="fullscreen" title="Masterplan 360° Inmobiliario - Tour Virtual y Loteos en la Región de Los Lagos" aria-label="Motor Interactivo Tour 360 Inmobiliario"></iframe>
+                                <iframe id="masterplanIframeIndex" data-src="https://austral-360-premium.vercel.app/" loading="lazy" class="absolute inset-0 w-full h-full border-0" allow="fullscreen" title="Masterplan 360° Inmobiliario - Tour Virtual y Loteos en la Región de Los Lagos" aria-label="Motor Interactivo Tour 360 Inmobiliario"></iframe>
                             </div>
                         </div>
                     </div>
@@ -1265,7 +1270,7 @@
                             <i data-lucide="smartphone" class="w-6 h-6"></i>
                         </div>
                         <div>
-                            <h4 class="font-orbitron text-base text-gray-900 font-bold uppercase">Pack Parcelas Express<br>& Videos para Sitios</h4>
+                            <h3 class="font-orbitron text-base text-gray-900 font-bold uppercase">Pack Parcelas Express<br>& Videos para Sitios</h3>
                         </div>
                     </div>
                     <p class="text-xs text-gray-600 font-medium mb-6 border-b border-gray-100 pb-4">
@@ -1312,7 +1317,7 @@
                             <i data-lucide="award" class="text-[#1F2937] w-6 h-6"></i>
                         </div>
                         <div>
-                            <h4 class="font-orbitron text-base text-gray-900 font-bold uppercase">Cinematic Premium<br>& Loteos Extensos</h4>
+                            <h3 class="font-orbitron text-base text-gray-900 font-bold uppercase">Cinematic Premium<br>& Loteos Extensos</h3>
                         </div>
                     </div>
                     <p class="text-xs text-gray-600 font-medium mb-6 border-b border-[#1F2937]/10 pb-4">
@@ -1345,7 +1350,7 @@
                         Cotizar Producción Premium
                     </a>
                 </div>
-                <div class="price-card p-10 border border-gray-200 rounded-3xl relative reveal flex flex-col bg-[#FAFAF9] shadow-md"><div class="absolute top-0 left-1/2 -translate-x-1/2 bg-[#DCCBAE] text-white text-[9px] px-5 py-1.5 rounded-b-xl font-bold font-orbitron uppercase tracking-[0.2em] shadow-sm">ALIANZAS CORPORATIVAS</div><div class="mb-6 mt-4 flex items-center gap-4"><div class="bg-[#DCCBAE]/20 p-3.5 rounded-2xl"><i data-lucide="layers" class="text-[#CBB99C] w-6 h-6"></i></div><div><h4 class="font-orbitron text-base text-gray-900 font-bold uppercase">Suscripciones<br>& Packs Mensuales</h4></div></div><p class="text-xs text-gray-600 font-medium mb-6 border-b border-gray-100 pb-4">Continuidad de contenido estratégico para Corredoras e Inmobiliarias con catálogo activo.</p><div class="space-y-3 mb-8 flex-grow text-sm"><div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm flex flex-col"><div class="flex justify-between items-center mb-1"><span class="text-gray-900 font-bold text-xs uppercase">Pack Corredoras Mensual</span><span class="text-[#CBB99C] font-bold font-orbitron text-sm">Desde $250.000</span></div><span class="text-[9px] text-gray-400">Contenido múltiple, reels, edición básica y RRSS.</span></div><div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm flex flex-col"><div class="flex justify-between items-center mb-1"><span class="text-gray-900 font-bold text-xs uppercase">Pack Inmobiliaria Elite</span><span class="text-[#CBB99C] font-bold font-orbitron text-sm">$450k - $800k</span></div><span class="text-[9px] text-gray-400">Cinematic, FPV inmersivo, prioridad en agenda y entrega express.</span></div></div><a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20Pack%20Mensual%20para%20Corredoras/Inmobiliarias" target="_blank" class="w-full text-center py-4 rounded-xl bg-[#DCCBAE] text-white font-bold text-[11px] font-orbitron uppercase tracking-widest shadow-md hover:bg-[#CBB99C] transition-all">Solicitar Alianza Mensual</a></div>
+                <div class="price-card p-10 border border-gray-200 rounded-3xl relative reveal flex flex-col bg-[#FAFAF9] shadow-md"><div class="absolute top-0 left-1/2 -translate-x-1/2 bg-[#DCCBAE] text-gray-900 text-[9px] px-5 py-1.5 rounded-b-xl font-bold font-orbitron uppercase tracking-[0.2em] shadow-sm">ALIANZAS CORPORATIVAS</div><div class="mb-6 mt-4 flex items-center gap-4"><div class="bg-[#DCCBAE]/20 p-3.5 rounded-2xl"><i data-lucide="layers" class="text-[#CBB99C] w-6 h-6"></i></div><div><h3 class="font-orbitron text-base text-gray-900 font-bold uppercase">Suscripciones<br>& Packs Mensuales</h3></div></div><p class="text-xs text-gray-600 font-medium mb-6 border-b border-gray-100 pb-4">Continuidad de contenido estratégico para Corredoras e Inmobiliarias con catálogo activo.</p><div class="space-y-3 mb-8 flex-grow text-sm"><div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm flex flex-col"><div class="flex justify-between items-center mb-1"><span class="text-gray-900 font-bold text-xs uppercase">Pack Corredoras Mensual</span><span class="text-[#CBB99C] font-bold font-orbitron text-sm">Desde $250.000</span></div><span class="text-[9px] text-gray-400">Contenido múltiple, reels, edición básica y RRSS.</span></div><div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm flex flex-col"><div class="flex justify-between items-center mb-1"><span class="text-gray-900 font-bold text-xs uppercase">Pack Inmobiliaria Elite</span><span class="text-[#CBB99C] font-bold font-orbitron text-sm">$450k - $800k</span></div><span class="text-[9px] text-gray-400">Cinematic, FPV inmersivo, prioridad en agenda y entrega express.</span></div></div><a href="https://wa.me/56987491964?text=Hola,%20me%20interesa%20un%20Pack%20Mensual%20para%20Corredoras/Inmobiliarias" target="_blank" rel="noopener noreferrer" class="w-full text-center py-4 rounded-xl bg-[#DCCBAE] text-gray-900 font-bold text-[11px] font-orbitron uppercase tracking-widest shadow-md hover:bg-[#CBB99C] transition-all">Solicitar Alianza Mensual</a></div>
             </div>
 
             <!-- TRAMOS POR SUPERFICIE -->
@@ -1430,8 +1435,8 @@
                     <div class="text-center mb-10"><span class="inline-block px-4 py-1.5 rounded-full bg-gray-100 text-gray-600 font-orbitron text-[9px] tracking-[0.3em] font-bold mb-4 uppercase border border-gray-200">Cotizador en Tiempo Real</span><h3 class="font-orbitron text-xl md:text-2xl font-bold text-gray-900 tracking-tight">Estima el Presupuesto de tu Proyecto</h3><p class="text-xs text-gray-500 mt-2 max-w-xl mx-auto leading-relaxed">Selecciona los parámetros comerciales y logísticos de la propiedad para obtener un rango de inversión recomendado al instante.</p></div>
                     <div class="grid md:grid-cols-2 gap-8 mb-10">
                         <div class="space-y-6">
-                            <div><label class="block font-bold text-gray-800 text-xs font-orbitron uppercase mb-2 flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 text-[#8CA3B0]"></i> 1. Tipo de Proyecto o Parcela:</label><select id="propValueSelect" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm font-medium focus:outline-none focus:border-[#8CA3B0]"><option value="sitio" selected>Sitio hasta 5.000 m² (0,5 ha) — Pack 2 Videos ($129.999)</option><option value="parcela2ha">Parcela de 0,5 a 2 ha — Pack 2 Videos + 5 fotos ($129.999)</option><option value="campo2a5">Campo de 2 a 5 ha — Pack 2 Videos + 5 fotos ($199.999)</option><option value="campo5a20">Campo de 5 a 20 ha — Pack 3 Videos + 10 fotos ($299.999)</option><option value="fundo20a50">Fundo de 20 a 50 ha — Pack 4 Videos + 15 fotos ($449.999)</option><option value="fundo50">Fundo sobre 50 ha — Proyecto a medida (desde $599.999)</option></select></div>
-                            <div><label class="block font-bold text-gray-800 text-xs font-orbitron uppercase mb-2 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#DCCBAE]"></i> 2. Ubicación del Proyecto (Logística):</label><select id="zoneSelect" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm font-medium focus:outline-none focus:border-[#8CA3B0]">
+                            <div><label for="propValueSelect" class="block font-bold text-gray-800 text-xs font-orbitron uppercase mb-2 flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 text-[#8CA3B0]"></i> 1. Tipo de Proyecto o Parcela:</label><select id="propValueSelect" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm font-medium focus:outline-none focus:border-[#8CA3B0]"><option value="sitio" selected>Sitio hasta 5.000 m² (0,5 ha) — Pack 2 Videos ($129.999)</option><option value="parcela2ha">Parcela de 0,5 a 2 ha — Pack 2 Videos + 5 fotos ($129.999)</option><option value="campo2a5">Campo de 2 a 5 ha — Pack 2 Videos + 5 fotos ($199.999)</option><option value="campo5a20">Campo de 5 a 20 ha — Pack 3 Videos + 10 fotos ($299.999)</option><option value="fundo20a50">Fundo de 20 a 50 ha — Pack 4 Videos + 15 fotos ($449.999)</option><option value="fundo50">Fundo sobre 50 ha — Proyecto a medida (desde $599.999)</option></select></div>
+                            <div><label for="zoneSelect" class="block font-bold text-gray-800 text-xs font-orbitron uppercase mb-2 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#DCCBAE]"></i> 2. Ubicación del Proyecto (Logística):</label><select id="zoneSelect" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm font-medium focus:outline-none focus:border-[#8CA3B0]">
                                 <optgroup label="Radio Puerto Montt & Alrededores">
                                     <option value="0" selected>Puerto Montt / Alerce (Logística incluida $0)</option>
                                     <option value="10000">Chamiza / Piedra Azul (+$10.000)</option>
@@ -1481,7 +1486,7 @@
                                     <option value="290000">Cunco / Lago Colico (+$290.000)</option>
                                 </optgroup>
                             </select></div>
-                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100"><div class="flex items-center gap-3"><i data-lucide="zap" class="text-amber-500 w-5 h-5"></i><div><p class="text-xs font-bold text-gray-800 font-orbitron uppercase">¿Edición Express 24 Horas?</p><p class="text-[10px] text-gray-400">Entrega prioritaria de urgencia (+$30.000)</p></div></div><label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="expressCheckbox" class="sr-only peer"><div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#8CA3B0]"></div></label></div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100"><div class="flex items-center gap-3"><i data-lucide="zap" class="text-amber-500 w-5 h-5"></i><div><p class="text-xs font-bold text-gray-800 font-orbitron uppercase">¿Edición Express 24 Horas?</p><p class="text-[10px] text-gray-400">Entrega prioritaria de urgencia (+$30.000)</p></div></div><label for="expressCheckbox" class="relative inline-flex items-center cursor-pointer"><span class="sr-only">Activar edición express 24 horas</span><input type="checkbox" id="expressCheckbox" aria-label="Activar edición express 24 horas" class="sr-only peer"><div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#8CA3B0]"></div></label></div>
                         </div>
                         <div class="bg-gradient-to-b from-[#1F2937] to-black rounded-2xl p-6 shadow-xl border border-gray-800 flex flex-col justify-between text-center md:text-left relative">
                             <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#8CA3B0] to-[#DCCBAE]"></div>
@@ -1495,7 +1500,7 @@
                     <div class="border-t border-gray-200 pt-12 relative">
                         <div class="text-center mb-12"><span class="inline-block px-4 py-1.5 rounded-full bg-gray-100 text-gray-600 font-orbitron text-[10px] tracking-[0.3em] font-bold mb-4 uppercase border border-gray-200">Herramienta de Diagnóstico</span><h3 class="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Proyecta tu Crecimiento</h3><p class="text-sm text-gray-500 mt-3 max-w-xl mx-auto leading-relaxed">Descubre cómo el "Efecto Memoria" del Neuromarketing con escenas de vuelo cinematográficas y FPV transforma visualizaciones estancadas en oportunidades reales.</p></div>
                         <div class="mb-12 max-w-2xl mx-auto bg-gray-50 p-8 rounded-2xl border border-gray-200">
-                            <div class="flex justify-between items-center mb-6"><label class="font-bold text-gray-800 text-sm font-orbitron uppercase">1. Selecciona tu Promedio de Vistas Actuales:</label><div class="bg-white border-2 border-[#8CA3B0] px-5 py-2 rounded-xl shadow-sm"><span id="currentTrafficDisplay" class="font-bold text-2xl text-[#1F2937] font-orbitron">5,000</span></div></div>
+                            <div class="flex justify-between items-center mb-6"><label for="trafficSlider" class="font-bold text-gray-800 text-sm font-orbitron uppercase">1. Selecciona tu Promedio de Vistas Actuales:</label><div class="bg-white border-2 border-[#8CA3B0] px-5 py-2 rounded-xl shadow-sm"><span id="currentTrafficDisplay" class="font-bold text-2xl text-[#1F2937] font-orbitron">5,000</span></div></div>
                             <div class="relative w-full h-12 flex items-center"><div class="absolute w-full h-3 bg-gray-200 rounded-full overflow-hidden"><div id="sliderFill" class="h-full bg-gradient-to-r from-[#8CA3B0] to-[#DCCBAE] w-0 transition-all duration-100 ease-out"></div></div><input type="range" id="trafficSlider" min="500" max="50000" step="500" value="5000" class="roi-slider absolute w-full h-full opacity-0 cursor-pointer z-20"><div id="sliderThumb" class="absolute w-8 h-8 bg-white border-4 border-[#1F2937] rounded-full shadow-lg z-10 transition-transform duration-100 ease-out pointer-events-none" style="left: 0%; transform: translateX(-50%);"></div></div>
                             <div class="flex justify-between text-[11px] text-gray-400 mt-2 font-orbitron font-medium"><span>Bajo (500)</span><span>Alto (50k+)</span></div>
                         </div>
@@ -1579,26 +1584,26 @@
     </section>
 
     <footer class="bg-white py-20 px-6 border-t border-gray-200 relative overflow-hidden">
-        <div class="absolute inset-0 z-0 pointer-events-none"><img src="https://www.fotografiarte.es/fotoblog/wp-content/uploads/2024/04/DJI-avata-2-fotografiarte-07.webp" class="w-full h-full object-cover opacity-[0.07] grayscale" alt="Drone DJI Avata 2 - Servicio de Grabación Drone FPV Puerto Montt"></div>
+        <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-gray-50/40 via-white to-gray-50/30"></div>
         
         <!-- NEW PARTNERS SECTION -->
         <div class="max-w-7xl mx-auto mb-20 relative z-10 border-b border-gray-100 pb-16">
             <div class="text-center mb-10">
-                <h3 class="font-orbitron text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-[0.3em] mb-4">Partners Estratégicos</h3>
+                <h2 class="font-orbitron text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-[0.3em] mb-4">Partners Estratégicos</h2>
                 <div class="h-[1px] w-12 bg-[#8CA3B0]/50 mx-auto"></div>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-6">
                 <!-- Partner Box 1 (Terragestion) -->
-                <a href="https://www.terragestion.cl/" target="_blank" rel="noopener" class="w-40 h-20 md:w-48 md:h-24 bg-[#111827] backdrop-blur-md border border-gray-700 shadow-[0_4px_15px_rgba(0,0,0,0.2)] rounded-2xl flex items-center justify-center p-5 md:p-6 transition-all duration-400 hover:shadow-[0_0_25px_rgba(255,147,38,0.25)] hover:border-orange-500/50 hover:-translate-y-1 hover:bg-[#1F2937] group" title="Terragestion - Gestión Inmobiliaria">
-                    <img src="logoterragestion.png" alt="Terragestion - Partner en Grabación Drone para Inmobiliarias y Venta de Terrenos" title="Alianzas Estratégicas Real Estate" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]">
+                <a href="https://www.terragestion.cl/" target="_blank" rel="noopener noreferrer" class="w-40 h-20 md:w-48 md:h-24 bg-[#111827] backdrop-blur-md border border-gray-700 shadow-[0_4px_15px_rgba(0,0,0,0.2)] rounded-2xl flex items-center justify-center p-5 md:p-6 transition-all duration-400 hover:shadow-[0_0_25px_rgba(255,147,38,0.25)] hover:border-orange-500/50 hover:-translate-y-1 hover:bg-[#1F2937] group" title="Terragestion - Gestión Inmobiliaria">
+                    <img src="assets/logoterragestion.webp" width="209" height="120" loading="lazy" decoding="async" alt="Terragestion - Partner en Grabación Drone para Inmobiliarias y Venta de Terrenos" title="Alianzas Estratégicas Real Estate" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]">
                 </a>
                 <!-- Partner Box 2 (Alerce) -->
-                <a href="https://www.alercepatagon.cl/" target="_blank" rel="noopener" class="w-40 h-20 md:w-48 md:h-24 bg-[#111827] backdrop-blur-md border border-gray-700 shadow-[0_4px_15px_rgba(0,0,0,0.2)] rounded-2xl flex items-center justify-center p-3.5 md:p-4 transition-all duration-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] hover:border-emerald-500/50 hover:-translate-y-1 hover:bg-[#1F2937] group" title="Alerce Patagón Propiedades">
-                    <img src="logoalerce.png" alt="Partner Estratégico Alerce Patagón Propiedades" title="Alianzas Estratégicas" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]">
+                <a href="https://www.alercepatagon.cl/" target="_blank" rel="noopener noreferrer" class="w-40 h-20 md:w-48 md:h-24 bg-[#111827] backdrop-blur-md border border-gray-700 shadow-[0_4px_15px_rgba(0,0,0,0.2)] rounded-2xl flex items-center justify-center p-3.5 md:p-4 transition-all duration-400 hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] hover:border-emerald-500/50 hover:-translate-y-1 hover:bg-[#1F2937] group" title="Alerce Patagón Propiedades">
+                    <img src="assets/logoalerce.webp" width="421" height="120" loading="lazy" decoding="async" alt="Partner Estratégico Alerce Patagón Propiedades" title="Alianzas Estratégicas" class="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_5px_rgba(0,0,0,0.5)]">
                 </a>
                 <!-- Partner Box 3 (AeroLex) -->
-                <a href="https://aerolex.cl/" target="_blank" rel="noopener" class="w-40 h-20 md:w-48 md:h-24 bg-[#0B132B] backdrop-blur-md border border-slate-700/60 shadow-[0_4px_15px_rgba(0,0,0,0.15)] rounded-2xl flex flex-col items-center justify-center p-3 transition-all duration-400 hover:shadow-[0_0_25px_rgba(59,130,246,0.35)] hover:border-blue-400/50 hover:-translate-y-1 hover:bg-[#111C3E] group" title="AeroLex - Asesoría Jurídica y Peritajes Judiciales en Puerto Montt">
-                    <img src="https://aerolex.cl/logo.png" alt="AeroLex Abogados Puerto Montt - Partner Legal y Peritajes" class="max-w-full max-h-8 object-contain transition-transform duration-300 group-hover:scale-105 brightness-0 invert">
+                <a href="https://aerolex.cl/" target="_blank" rel="noopener noreferrer" class="w-40 h-20 md:w-48 md:h-24 bg-[#0B132B] backdrop-blur-md border border-slate-700/60 shadow-[0_4px_15px_rgba(0,0,0,0.15)] rounded-2xl flex flex-col items-center justify-center p-3 transition-all duration-400 hover:shadow-[0_0_25px_rgba(59,130,246,0.35)] hover:border-blue-400/50 hover:-translate-y-1 hover:bg-[#111C3E] group" title="AeroLex - Asesoría Jurídica y Peritajes Judiciales en Puerto Montt">
+                    <img src="assets/aerolex-logo.webp" width="279" height="96" loading="lazy" decoding="async" alt="AeroLex Abogados Puerto Montt - Partner Legal y Peritajes" class="max-w-full max-h-8 w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105 brightness-0 invert">
                     <span class="text-[8px] font-orbitron tracking-[0.15em] text-blue-200/90 uppercase mt-1.5 group-hover:text-blue-100 font-medium">LegalTech & Peritajes</span>
                 </a>
                 <!-- Añade más Partners aquí usando la misma estructura del enlace superior -->
@@ -1608,22 +1613,34 @@
 
         <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 text-center md:text-left relative z-10">
             <div><span class="font-orbitron text-xl font-bold text-gray-900">AUSTRAL<span class="text-[#8CA3B0] font-light">DRONE.CL</span></span><p class="mt-6 text-gray-500 text-sm leading-relaxed">Producción audiovisual aérea y landing pages inmobiliarias en Puerto Montt, Puerto Varas y Región de Los Lagos.</p></div>
-            <div class="flex flex-col items-center md:items-start space-y-6"><h5 class="font-orbitron text-gray-900 text-[11px] tracking-[0.2em] uppercase font-bold">Contacto Directo</h5><a href="https://instagram.com/austral.drone" target="_blank" class="flex items-center space-x-3 group"><img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/main/insta.png" alt="Instagram" class="w-5 h-5 object-contain opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">@AUSTRAL.DRONE</span></a><a href="https://wa.me/56987491964" target="_blank" class="flex items-center space-x-3 group"><img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/main/pngegg.png" alt="WhatsApp" class="w-5 h-5 object-contain opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">+56 9 8749 1964</span></a><a href="mailto:info@australdrone.cl" class="flex items-center space-x-3 group"><i data-lucide="mail" class="w-5 h-5 text-gray-400 group-hover:text-gray-900 group-hover:scale-110 transition-all duration-300"></i><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">INFO@AUSTRALDRONE.CL</span></a></div>
-            <div class="flex flex-col space-y-5"><h5 class="font-orbitron text-gray-900 text-[11px] tracking-[0.2em] uppercase font-bold">Operaciones</h5><div class="inline-block border border-[#25D366]/30 px-5 py-2 rounded-full bg-[#25D366]/5 w-fit mx-auto md:mx-0"><p class="text-[#20B958] font-orbitron text-[10px] tracking-[0.2em] uppercase font-bold flex items-center justify-center"><span class="radar-ping"></span> AGENDA DISPONIBLE</p></div><p class="text-gray-500 text-[11px] uppercase tracking-widest">Puerto Montt - Región de Los Lagos</p></div>
+            <div class="flex flex-col items-center md:items-start space-y-6"><h2 class="font-orbitron text-gray-900 text-[11px] tracking-[0.2em] uppercase font-bold">Contacto Directo</h2><a href="https://instagram.com/austral.drone" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 group"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 text-gray-500 group-hover:text-gray-900 group-hover:scale-110 transition-all duration-300"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">@AUSTRAL.DRONE</span></a><a href="https://wa.me/56987491964" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 group"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 text-gray-500 group-hover:text-[#059669] group-hover:scale-110 transition-all duration-300"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">+56 9 8749 1964</span></a><a href="mailto:info@australdrone.cl" class="flex items-center space-x-3 group"><i data-lucide="mail" class="w-5 h-5 text-gray-400 group-hover:text-gray-900 group-hover:scale-110 transition-all duration-300"></i><span class="text-xs font-medium text-gray-500 group-hover:text-gray-900 transition-colors tracking-widest font-orbitron uppercase">INFO@AUSTRALDRONE.CL</span></a></div>
+            <div class="flex flex-col space-y-5"><h2 class="font-orbitron text-gray-900 text-[11px] tracking-[0.2em] uppercase font-bold">Operaciones</h2><div class="inline-block border border-[#25D366]/30 px-5 py-2 rounded-full bg-[#25D366]/5 w-fit mx-auto md:mx-0"><p class="text-[#20B958] font-orbitron text-[10px] tracking-[0.2em] uppercase font-bold flex items-center justify-center"><span class="radar-ping"></span> AGENDA DISPONIBLE</p></div><p class="text-gray-500 text-[11px] uppercase tracking-widest">Puerto Montt - Región de Los Lagos</p></div>
         </div>
         <div class="mt-20 pt-8 border-t border-gray-100/50 text-center text-[10px] text-gray-400 font-orbitron tracking-[0.2em] uppercase relative z-10 flex flex-col md:flex-row items-center justify-center gap-2 md:gap-4">
             <span>&copy; 2026 Austral Drone. Publicidad y Marketing FPV Drone en el sur de Chile. Designed by Deus Vult &copy;</span>
             <span class="hidden md:inline text-gray-300">•</span>
-            <span>Área Legal & Peritajes Judiciales en alianza con <a href="https://aerolex.cl/" target="_blank" rel="noopener" class="text-gray-700 hover:text-black font-bold underline underline-offset-4 decoration-[#8CA3B0] transition-colors">AeroLex — Estudio Jurídico</a></span>
+            <span>Área Legal & Peritajes Judiciales en alianza con <a href="https://aerolex.cl/" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:text-black font-bold underline underline-offset-4 decoration-[#8CA3B0] transition-colors">AeroLex — Estudio Jurídico</a></span>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
-
-        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
-            max: 12, speed: 400, perspective: 1000,
-        });
+        function safeInitIconsAndTilt() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            if (window.VanillaTilt && !window._tiltInitialized) {
+                window._tiltInitialized = true;
+                window.VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                    max: 12, speed: 400, perspective: 1000,
+                });
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', safeInitIconsAndTilt);
+        } else {
+            safeInitIconsAndTilt();
+        }
+        window.addEventListener('load', safeInitIconsAndTilt);
 
         document.querySelectorAll('.faq-question').forEach(button => {
             button.addEventListener('click', () => {
@@ -1854,7 +1871,7 @@
 
         <!-- Contenedor Central del Video Vertical Inmersivo -->
         <div class="relative w-full max-w-[340px] sm:max-w-sm aspect-[9/16] my-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black flex items-center justify-center max-h-[calc(100dvh-150px)] cursor-pointer" onclick="toggleReelPlayPause(); event.stopPropagation()">
-            <video id="reel-fullscreen-video" loop playsinline webkit-playsinline x5-playsinline preload="auto" class="w-full h-full object-cover">
+            <video id="reel-fullscreen-video" loop playsinline webkit-playsinline x5-playsinline preload="none" class="w-full h-full object-cover">
             </video>
 
             <!-- Indicador Central de Pausa/Play -->
@@ -1944,7 +1961,10 @@
                     phoneCard2.style.pointerEvents = 'auto';
                     phoneCard2.style.cursor = 'pointer';
                 }
-                if (video1) video1.play().catch(() => {});
+                if (video1) {
+                    if (window.hydrateLazyVideo) window.hydrateLazyVideo(video1);
+                    video1.play().catch(() => {});
+                }
                 if (video2) video2.pause();
 
                 if (btnPhone1 && btnPhone2) {
@@ -1966,7 +1986,10 @@
                     phoneCard1.style.pointerEvents = 'auto';
                     phoneCard1.style.cursor = 'pointer';
                 }
-                if (video2) video2.play().catch(() => {});
+                if (video2) {
+                    if (window.hydrateLazyVideo) window.hydrateLazyVideo(video2);
+                    video2.play().catch(() => {});
+                }
                 if (video1) video1.pause();
 
                 if (btnPhone1 && btnPhone2) {
@@ -2187,51 +2210,102 @@
         });
 
         // ==========================================
-        // CONTROLADOR INTELIGENTE DE VIDEO LOOP DE FONDO
-        // Evita congelamiento en móviles, Safari y bajo consumo
+        // HIDRATACIÓN DIFERIDA DE VIDEOS / IFRAMES + WATCHDOG HERO
+        // Optimiza carga inicial manteniendo reproducción fluida
         // ==========================================
+        window.hydrateLazyVideo = function (vid) {
+            if (!vid || vid.dataset.hydrated === '1') return;
+            vid.dataset.hydrated = '1';
+            vid.querySelectorAll('source[data-src]').forEach(srcEl => {
+                srcEl.src = srcEl.dataset.src;
+                srcEl.removeAttribute('data-src');
+            });
+            vid.muted = true;
+            vid.defaultMuted = true;
+            vid.playsInline = true;
+            vid.load();
+        };
+
+        (function initLazyMediaObservers() {
+            const lazyVideos = document.querySelectorAll('video[data-lazy-video]');
+            const lazyIframe = document.getElementById('masterplanIframeIndex');
+
+            if ('IntersectionObserver' in window) {
+                const videoObs = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        const vid = entry.target;
+                        window.hydrateLazyVideo(vid);
+                        if (vid.id !== 'reel-video-2' || (typeof currentReelIndex !== 'undefined' && currentReelIndex === 1)) {
+                            vid.play().catch(() => {});
+                        }
+                        obs.unobserve(vid);
+                    });
+                }, { rootMargin: '250px 0px' });
+                lazyVideos.forEach(v => videoObs.observe(v));
+
+                if (lazyIframe && lazyIframe.dataset.src) {
+                    const iframeObs = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            if (!lazyIframe.getAttribute('src') && lazyIframe.dataset.src) {
+                                lazyIframe.setAttribute('src', lazyIframe.dataset.src);
+                            }
+                            obs.disconnect();
+                        });
+                    }, { rootMargin: '300px 0px' });
+                    iframeObs.observe(lazyIframe);
+                }
+            } else {
+                lazyVideos.forEach(v => window.hydrateLazyVideo(v));
+                if (lazyIframe && !lazyIframe.getAttribute('src') && lazyIframe.dataset.src) {
+                    lazyIframe.setAttribute('src', lazyIframe.dataset.src);
+                }
+            }
+        })();
+
         (function initHeroVideoWatchdog() {
             const heroVideo = document.getElementById('hero-bg-video');
             if (!heroVideo) return;
 
-            heroVideo.muted = true;
-            heroVideo.defaultMuted = true;
-            heroVideo.playsInline = true;
-
+            let heroStarted = false;
             const tryPlay = () => {
                 if (heroVideo.paused) {
                     const prom = heroVideo.play();
-                    if (prom && typeof prom.catch === 'function') {
-                        prom.catch(() => {});
-                    }
+                    if (prom && typeof prom.catch === 'function') prom.catch(() => {});
                 }
             };
 
-            // Loop infalible por evento
+            const activateHeroVideo = () => {
+                if (heroStarted) return;
+                heroStarted = true;
+                window.hydrateLazyVideo(heroVideo);
+                heroVideo.addEventListener('canplay', () => {
+                    heroVideo.classList.remove('opacity-0');
+                    heroVideo.classList.add('opacity-30');
+                }, { once: true });
+                tryPlay();
+            };
+
             heroVideo.addEventListener('ended', () => {
                 heroVideo.currentTime = 0;
                 tryPlay();
             });
-
-            // Recuperación de pausa o espera inesperada
-            heroVideo.addEventListener('waiting', () => setTimeout(tryPlay, 200));
+            heroVideo.addEventListener('waiting', () => { if (heroStarted) setTimeout(tryPlay, 200); });
             heroVideo.addEventListener('stalled', () => {
+                if (!heroStarted) return;
                 if (heroVideo.currentTime >= (heroVideo.duration || 9.5) - 0.3) {
                     heroVideo.currentTime = 0;
                 }
                 setTimeout(tryPlay, 300);
             });
 
-            // Watchdog cada 500ms: si se queda pegado cerca del final o pausado sin razón
             let prevTime = -1;
             let stuckTicks = 0;
-
             setInterval(() => {
-                if (document.hidden) return;
-
+                if (!heroStarted || document.hidden) return;
                 const cur = heroVideo.currentTime;
                 const dur = heroVideo.duration;
-
                 if (heroVideo.paused) {
                     tryPlay();
                 } else if (dur && cur >= dur - 0.25) {
@@ -2249,16 +2323,17 @@
                 }
             }, 500);
 
-            // Reanudar en la primera interacción si la política de ahorro de batería lo frenó
-            ['touchstart', 'click', 'scroll'].forEach(evt => {
-                window.addEventListener(evt, tryPlay, { once: true, passive: true });
+            ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'scroll', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, activateHeroVideo, { once: true, passive: true });
             });
-
-            tryPlay();
+            window.addEventListener('load', () => {
+                setTimeout(activateHeroVideo, 5500);
+            });
         })();
 
-        // Watchdog general para cualquier otro video de fondo con loop (portafolio)
-        document.querySelectorAll('video[autoplay][loop]').forEach(v => {
+        // Watchdog general para videos de portafolio hidratados
+        document.querySelectorAll('video[loop]').forEach(v => {
+            if (v.id === 'hero-bg-video') return;
             v.muted = true;
             v.defaultMuted = true;
             v.playsInline = true;
@@ -2267,11 +2342,33 @@
                 v.play().catch(() => {});
             });
         });
+
+        // Carga diferida de Vibe Copilot para mantener FCP/TBT instantáneos
+        (function deferVibeCopilot() {
+            let loaded = false;
+            const loadCopilot = () => {
+                if (loaded) return;
+                loaded = true;
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.css';
+                document.head.appendChild(css);
+
+                const js = document.createElement('script');
+                js.src = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.js';
+                js.dataset.chatbotId = 'austral-drone';
+                js.defer = true;
+                document.body.appendChild(js);
+            };
+            ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'scroll', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, loadCopilot, { once: true, passive: true });
+            });
+            window.addEventListener('load', () => {
+                setTimeout(loadCopilot, 6000);
+            });
+        })();
     </script>
 
-    <!-- CHATBOTAD — Vibe Copilot Engine (Piel macOS Sonoma Glassmorphism — Gigi Ultra-Humana) -->
-<link rel="stylesheet" href="https://chatbot-ad-mocha.vercel.app/vibe-copilot.css">
-<script src="https://chatbot-ad-mocha.vercel.app/vibe-copilot.js" data-chatbot-id="austral-drone"></script>
-<script src="ad-tracker.js" defer></script>
+    <script src="ad-tracker.js" defer></script>
 </body>
 </html>

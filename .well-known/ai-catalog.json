@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:australdrone.cl:agencia:agent-card",
+      "displayName": "AustralDrone.cl — Dron 4K, MasterPlan 360° y Venta Sin Corredora",
+      "type": "application/agent-card+json",
+      "description": "Agencia chilena de grabación aérea 4K/FPV, MasterPlan 360° interactivos para loteos y venta directa sin corredora en Puerto Montt, Los Lagos y todo Chile.",
+      "representativeQueries": [
+        "cuánto cuesta grabar con drone una parcela en Puerto Montt o Los Lagos",
+        "cómo vender una propiedad o parcela sin corredora en Chile",
+        "cotizar MasterPlan 360 interactivo para loteo inmobiliario"
+      ],
+      "updatedAt": "2026-12-11T21:00:00Z",
+      "url": "https://australdrone.cl/.well-known/ard.json"
+    }
+  ]
+}

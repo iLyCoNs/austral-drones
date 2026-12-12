@@ -16,6 +16,9 @@
     <meta name="keywords" content="vender sin corredora, vender propiedad sin corredora chile, como vender casa sin corredora chile, vender parcela sin comision chile, ahorrar comision corredora propiedades chile, landing page inmobiliaria chile, crear pagina web para vender mi propiedad chile, vender terreno directo dueño chile, vender sin corredora puerto montt, vender sin corredora los lagos, quien hace paginas web para vender propiedades en puerto montt, landing page inmobiliaria puerto varas chiloe santiago valparaiso concepcion, pack dueno pro austral drone">
     <meta name="author" content="Austral Drone SpA · AI Solutions">
     <link rel="canonical" href="https://australdrone.cl/ai-solutions.html">
+    <link rel="alternate" hreflang="es-CL" href="https://australdrone.cl/ai-solutions.html">
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Documentación AustralDrone para Agentes IA">
+    <link rel="ard" type="application/json" href="/.well-known/ard.json">
 
     <!-- Open Graph & Twitter Card (Visualización en Redes Sociales y WhatsApp) -->
     <meta property="og:type" content="website">
@@ -24,11 +27,11 @@
     <meta property="og:url" content="https://australdrone.cl/ai-solutions.html">
     <meta property="og:title" content="Vender Sin Corredora en Chile y Los Lagos | Landing Page + Dron 4K - Austral Drone">
     <meta property="og:description" content="Vende tu casa, parcela o terreno sin pagar 2%–4% de comisión en todo Chile o Región de Los Lagos. Creamos tu landing page exclusiva ($160.000 CLP con dominio .cl por 1 año, o Pack Dueño Pro $320.000 con Dron 4K y fotos HDR).">
-    <meta property="og:image" content="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logomarca.png">
+    <meta property="og:image" content="https://australdrone.cl/logomarca.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vender Propiedad Sin Corredora en Chile y Los Lagos | Austral Drone">
     <meta name="twitter:description" content="Ahorra el 2% al 4% de corretaje en Chile y Los Lagos con tu propia Landing Page ($160.000 CLP con dominio .cl) + Dron 4K opcional y leads directo a tu WhatsApp.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logomarca.png">
+    <meta name="twitter:image" content="https://australdrone.cl/logomarca.png">
 
     <!-- Schema.org JSON-LD (LocalBusiness + ProfessionalService + OfferCatalog + FAQPage) -->
     <script type="application/ld+json">
@@ -46,7 +49,7 @@
           "Diseño Web Propiedades Los Lagos",
           "Vender Sin Corredora Puerto Montt"
         ],
-        "image": "https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logomarca.png",
+        "image": "https://australdrone.cl/logomarca.png",
         "description": "Plataforma en Chile y sede operativa en Puerto Montt (Región de Los Lagos) especializada en creación de páginas web / landing pages para vender casas, parcelas y terrenos directo sin corredora (0% comisión), desde $160.000 CLP con dominio .cl 1 año en todo Chile, más Pack Dueño Pro $320.000 con grabación dron 4K, deslindes y fotos HDR.",
         "url": "https://australdrone.cl/ai-solutions.html",
         "telephone": "+56 9 8749 1964",
@@ -235,10 +238,14 @@
     ]
     </script>
     
-    <link rel="icon" type="image/png" sizes="512x512" href="https://github.com/iLyCoNs/austral-drones/releases/download/videos/favicon_jr0aka.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/tw-ai.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+    <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js" defer></script>
     
     <style>
         :root {
@@ -311,8 +318,8 @@
 
     <!-- FONDOS ANIMADOS IA (Light Mode para Hero) -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-35 grayscale scale-105 pointer-events-none">
-            <source src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Video_Project_3_m9cvcm.mp4" type="video/mp4">
+        <video id="ai-hero-video" loop muted playsinline preload="none" aria-hidden="true" class="w-full h-full object-cover opacity-0 transition-opacity duration-1000 grayscale scale-105 pointer-events-none">
+            <source data-src="https://github.com/iLyCoNs/austral-drones/releases/download/videos/Video_Project_3_m9cvcm.mp4" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-gradient-to-b from-white/50 via-white/85 to-white"></div>
     </div>
@@ -322,7 +329,7 @@
         <nav class="bg-white/95 backdrop-blur-xl border border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.08)] rounded-full px-2.5 py-1.5 flex items-center justify-between md:justify-center gap-2 md:gap-5 mx-auto w-full">
             
             <a href="index.html" class="flex items-center gap-2 sm:gap-3 bg-white px-3 sm:px-4 py-1.5 rounded-full shadow-[inset_0_1px_3px_rgba(255,255,255,1),_0_4px_10px_rgba(0,0,0,0.05)] border border-gray-100 transition-opacity hover:opacity-90 shrink-0">
-                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
+                <img src="assets/logobanner.webp" width="85" height="48" fetchpriority="high" decoding="async" alt="Austral Drone Logo" class="h-5 sm:h-6 w-auto object-contain">
                 <span class="font-orbitron text-[10px] sm:text-xs font-bold tracking-tight text-gray-900 pl-2 sm:pl-3 border-l border-gray-300">
                     MARKETING<span class="text-[#059669] font-semibold"> IA</span>
                 </span>
@@ -869,17 +876,17 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                     <div class="cyber-glass p-6 rounded-2xl border-l-4 border-l-[#8CA3B0]">
                         <span class="font-orbitron text-[10px] text-[#8CA3B0] font-bold tracking-widest uppercase block mb-1">Presupuesto Inicial</span>
-                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">$50.000 - $100.000 /mes</h4>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">$50.000 - $100.000 /mes</h3>
                         <p class="text-xs text-gray-400 font-light leading-relaxed">Alcance estimado de 15.000 a 30.000 personas en Instagram y Facebook. Ideal para generar los primeros 10 a 25 prospectos interesados en tu WhatsApp.</p>
                     </div>
                     <div class="cyber-glass p-6 rounded-2xl border-l-4 border-l-[#059669] bg-[#059669]/5">
                         <span class="font-orbitron text-[10px] text-[#25D366] font-bold tracking-widest uppercase block mb-1">Presupuesto Recomendado</span>
-                        <h4 class="font-orbitron font-bold text-lg text-[#25D366] mb-2">$150.000 - $250.000 /mes</h4>
+                        <h3 class="font-orbitron font-bold text-lg text-[#25D366] mb-2">$150.000 - $250.000 /mes</h3>
                         <p class="text-xs text-gray-300 font-light leading-relaxed">Alcance masivo de 40.000 a 80.000 personas segmentadas en Santiago y grandes ciudades. Campaña de aceleración para agendar visitas semanales en terreno.</p>
                     </div>
                     <div class="cyber-glass p-6 rounded-2xl border-l-4 border-l-[#DCCBAE]">
                         <span class="font-orbitron text-[10px] text-[#DCCBAE] font-bold tracking-widest uppercase block mb-1">Loteos y Proyectos</span>
-                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">A Medida (Evaluación)</h4>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">A Medida (Evaluación)</h3>
                         <p class="text-xs text-gray-400 font-light leading-relaxed">Para proyectos de más de 3 parcelas. Diseñamos un embudo multietapa con video cinemático, MasterPlan 360°, retargeting y evaluación de costo por venta.</p>
                     </div>
                 </div>
@@ -1302,7 +1309,7 @@
                 <div class="cyber-glass p-8 md:p-12 rounded-3xl neon-sand-glow relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-64 h-64 bg-[#DCCBAE]/5 blur-[80px] rounded-full pointer-events-none"></div>
                     
-                    <form action="https://formsubmit.co/info@australdrone.cl" method="POST" class="relative z-10 space-y-6">
+                    <form action="https://formsubmit.co/info@australdrone.cl" method="POST" toolname="cotizar_estrategia_sin_corredora" tooldescription="Envia solicitud de cotizacion para Landing Page inmobiliaria, Pack Dueno Pro o Meta Ads con AustralDrone" class="relative z-10 space-y-6">
                         <!-- Configuraciones FormSubmit -->
                         <input type="hidden" name="_subject" value="Nuevo Lead Marketing Parcelas - AI Solutions">
                         <input type="hidden" name="_captcha" value="false">
@@ -1311,23 +1318,23 @@
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="space-y-2">
-                                <label class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Tu Nombre</label>
-                                <input type="text" name="name" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="Ej. Carlos Muñoz">
+                                <label for="ai-name" class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Tu Nombre</label>
+                                <input id="ai-name" type="text" name="name" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="Ej. Carlos Muñoz">
                             </div>
                             <div class="space-y-2">
-                                <label class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Teléfono / WhatsApp</label>
-                                <input type="tel" name="phone" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="+56 9 1234 5678">
+                                <label for="ai-phone" class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Teléfono / WhatsApp</label>
+                                <input id="ai-phone" type="tel" name="phone" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="+56 9 1234 5678">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="space-y-2">
-                                <label class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Ubicación de la Parcela / Terreno</label>
-                                <input type="text" name="location" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="Ej. Santiago, El Tabo, Puerto Varas, Puerto Montt, Chiloé...">
+                                <label for="ai-location" class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Ubicación de la Parcela / Terreno</label>
+                                <input id="ai-location" type="text" name="location" required class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner" placeholder="Ej. Santiago, El Tabo, Puerto Varas, Puerto Montt, Chiloé...">
                             </div>
                             <div class="space-y-2">
-                                <label class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Servicio de Interés</label>
-                                <select name="service" class="w-full bg-[#111827] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner">
+                                <label for="ai-service" class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Servicio de Interés</label>
+                                <select id="ai-service" name="service" class="w-full bg-[#111827] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm shadow-inner">
                                     <option value="Pack Dueño Pro ($320.000) - Web + Dron 4K + Fotos" selected>⭐ Pack Dueño Pro ($320.000 CLP) - Web + Dron 4K + Fotos</option>
                                     <option value="Base Digital ($160.000) - Landing + Dominio .cl">Base Digital ($160.000 CLP) - 1 Propiedad + Dominio .cl</option>
                                     <option value="Ecosistema Multipropiedad (desde $300.000 + NIC.cl $9.990/año)">Ecosistema Multipropiedad (desde $300.000 + Dominio NIC.cl $9.990/año)</option>
@@ -1339,8 +1346,8 @@
                         </div>
 
                         <div class="space-y-2">
-                            <label class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Detalles de la Parcela o Consulta</label>
-                            <textarea name="message" rows="3" class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm resize-none shadow-inner" placeholder="Cuéntanos sobre tu terreno (hectáreas, rol propio, si ya tienes videos o necesitas filmación)..."></textarea>
+                            <label for="ai-message" class="font-orbitron text-[10px] uppercase tracking-widest text-[#DCCBAE]">Detalles de la Parcela o Consulta</label>
+                            <textarea id="ai-message" name="message" rows="3" class="w-full bg-[#111827]/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#DCCBAE] transition-colors font-light text-sm resize-none shadow-inner" placeholder="Cuéntanos sobre tu terreno (hectáreas, rol propio, si ya tienes videos o necesitas filmación)..."></textarea>
                         </div>
 
                         <div class="pt-2 flex justify-center">
@@ -1358,7 +1365,7 @@
     <footer class="relative z-20 bg-white py-12 px-6 border-t border-gray-200">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                <img src="https://raw.githubusercontent.com/iLyCoNs/austral-drones/refs/heads/main/logobanner.png" alt="Austral Drone Logo" class="h-6 w-auto grayscale opacity-70">
+                <img src="assets/logobanner.webp" width="85" height="48" loading="lazy" decoding="async" alt="Austral Drone Logo" class="h-6 w-auto grayscale opacity-70">
                 <div class="sm:border-l sm:border-gray-300 sm:pl-4">
                     <span class="text-gray-700 text-xs font-orbitron tracking-widest block">AUSTRALDRONE SPA · AI SOLUTIONS &copy; 2026</span>
                     <span class="text-gray-500 text-[11px] block">Puerto Montt · Región de Los Lagos · Cobertura Todo Chile</span>
@@ -1377,7 +1384,36 @@
     </footer>
 
     <script>
-        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        function safeInitLucide() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', safeInitLucide);
+        } else {
+            safeInitLucide();
+        }
+        window.addEventListener('load', safeInitLucide);
+
+        (function initAiHeroVideo() {
+            const vid = document.getElementById('ai-hero-video');
+            if (!vid) return;
+            let started = false;
+            const activate = () => {
+                if (started) return;
+                started = true;
+                vid.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+                vid.muted = true;
+                vid.playsInline = true;
+                vid.load();
+                vid.addEventListener('canplay', () => {
+                    vid.classList.remove('opacity-0');
+                    vid.classList.add('opacity-35');
+                }, { once: true });
+                vid.play().catch(() => {});
+            };
+            ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'scroll', 'keydown'].forEach(evt => window.addEventListener(evt, activate, { once: true, passive: true }));
+            window.addEventListener('load', () => setTimeout(activate, 5500));
+        })();
 
         // Calculadora Interactiva de Ahorro Sin Corredora
         const calcButtons = document.querySelectorAll('#calcPresets .calc-btn');
@@ -1439,8 +1475,26 @@
     </script>
 
     <!-- CHATBOTAD — Vibe Copilot Engine (Piel macOS Sonoma Glassmorphism) -->
-    <link rel="stylesheet" href="https://chatbot-ad-mocha.vercel.app/vibe-copilot.css">
-    <script src="https://chatbot-ad-mocha.vercel.app/vibe-copilot.js" data-chatbot-id="austral-drone"></script>
+    <script>
+        (function deferVibeCopilot() {
+            let loaded = false;
+            const loadCopilot = () => {
+                if (loaded) return;
+                loaded = true;
+                const css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.css';
+                document.head.appendChild(css);
+                const js = document.createElement('script');
+                js.src = 'https://chatbot-ad-mocha.vercel.app/vibe-copilot.js';
+                js.dataset.chatbotId = 'austral-drone';
+                js.defer = true;
+                document.body.appendChild(js);
+            };
+            ['pointerdown', 'touchstart', 'mousemove', 'wheel', 'scroll', 'keydown'].forEach(evt => window.addEventListener(evt, loadCopilot, { once: true, passive: true }));
+            window.addEventListener('load', () => setTimeout(loadCopilot, 6000));
+        })();
+    </script>
     <script src="ad-tracker.js" defer></script>
 </body>
 </html>
