@@ -119,6 +119,7 @@
               agenda_climatica_url: 'https://australdrone.cl/agenda.html',
               masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
               vender_sin_corredora_url: 'https://australdrone.cl/ai-solutions.html',
+              landing_vender_terreno_url: 'https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html',
             };
             return { content: [{ type: 'text', text: JSON.stringify(out) }] };
           },
@@ -160,6 +161,7 @@
     var raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
     if (raw === '/index.html') return '/';
     if (raw === '/ai-solutions') return '/ai-solutions.html';
+    if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
     if (raw === '/agenda') return '/agenda.html';
     return raw;

@@ -1,27 +1,28 @@
 # AustralDrone.cl
 
-> Agencia líder en grabación con drone 4K y FPV, MasterPlan 360° interactivos para loteos y marketing digital directo para vender propiedades sin corredora ni comisiones en Puerto Montt, Puerto Varas, Chiloé, Región de Los Lagos y todo Chile.
+> Empresa chilena en Puerto Montt (Región de Los Lagos) con cobertura en todo Chile especializada en diseñar Landing Pages inmobiliarias para vender terrenos, parcelas y casas sin corredores ni comisiones (desde $160.000 CLP con dominio .cl por 1 año), grabación aérea con drone 4K/FPV y MasterPlan 360° interactivos para loteos.
 
-Contacto comercial directo: +56 9 8749 1964 · Correo: info@australdrone.cl · Base operativa: Puerto Montt, X Región de Los Lagos (cobertura en todo Chile).
+Contacto comercial directo: Teléfono y WhatsApp +56 9 8749 1964 · Correo: info@australdrone.cl · Base operativa: Puerto Montt, Región de Los Lagos (atención online para diseño de landing pages en todo Chile y despliegue presencial con dron 4K).
 
 ## Páginas y Servicios Principales
 
+- [Landing Page para Vender mi Terreno Sin Corredores (Chile y Puerto Montt)](https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html): Servicio especializado para crear la vitrina web privada de un terreno, parcela o sitio sin pagar comisión a corredores. Incluye dominio propio .cl por 1 año, fotografías, video/tomas con dron 4K, mapa GPS interactivo, superficie en m² o hectáreas, accesos, servicios básicos, precio visible, formulario de consultas y botón directo a WhatsApp del dueño desde $160.000 CLP (o $320.000 CLP llave en mano con dron 4K y 15 fotos HDR).
+- [Vender Sin Corredora · AI Solutions & Marketing Inmobiliario](https://australdrone.cl/ai-solutions.html): Estrategia integral para vender propiedades sin corredores ni comisiones del 2% al 4% en todo Chile y Los Lagos: Base Digital Landing Page ($160.000 CLP + dominio NIC.cl 1 año incluido), Pack Dueño Pro ($320.000 CLP con grabación dron 4K + 15 fotos HDR + video RRSS), Ecosistema Multipropiedad ($300.000 CLP + NIC.cl $9.990/año) y Máxima Conversión IA ($480.000 CLP).
 - [Inicio · Grabación Drone 4K, FPV y Tarifas](https://australdrone.cl/): Producción audiovisual aérea para propiedades, calculadora de tarifas por superficie (sitios hasta 5.000 m² desde $59.999 CLP, parcelas 0,5 a 2 ha desde $129.999 CLP, campos desde $199.999 CLP) y simulador de impacto comercial.
 - [MasterPlan 360° Interactivo](https://australdrone.cl/masterplan360.html): Planos interactivos aéreos 360° para proyectos inmobiliarios, con estado en vivo (disponible, reservada, vendida), polígonos de deslindes, puntos de interés cercanos (colegios, hospitales, comisarías), conversor UF/CLP, rutas GPS y panel admin sin mensualidades (desde $490.000 CLP pago único).
-- [Vender Sin Corredora · Marketing & Landing IA](https://australdrone.cl/ai-solutions.html): Estrategia integral para vender directo sin comisiones del 2% al 4% en todo Chile y Los Lagos: Base Digital Landing Page ($160.000 CLP + dominio NIC.cl $9.990/año), Pack Dueño Pro ($320.000 CLP con grabación dron 4K + 15 fotos + video RRSS), Ecosistema Multipropiedad 5 páginas ($300.000 CLP + NIC.cl) y Máxima Conversión IA ($480.000 CLP).
 - [Agenda Climática Inteligente](https://australdrone.cl/agenda.html): Mapa interactivo en Chile para consultar pronóstico de viento, ráfagas, lluvia, hora dorada y coordinar horario de grabación.
 
 ## Catálogo y Casos Reales
 
-- [Catálogo Estructurado Agéntico JSON](https://australdrone.cl/.well-known/ai-catalog.json): Especificación de servicios, cobertura geográfica en Chile y herramientas WebMCP disponibles.
+- [Manifiesto Agéntico ARD JSON](https://australdrone.cl/.well-known/ard.json): Especificación de servicios, consultas representativas, cobertura geográfica en Chile y herramientas WebMCP disponibles.
 - [Mapa del Sitio XML](https://australdrone.cl/sitemap.xml): Índice canónico de URLs públicas de AustralDrone.cl.
-- [Caso Real Multipropiedad · Remanso Natural](https://www.remansonatural.cl): Ecosistema web de propiedades en Chile desarrollado por AustralDrone.
-- [Caso Real Portal Inmobiliario · Alerce Patagón](https://www.alercepatagon.cl): Portal inmobiliario directo en el sur de Chile.
+- [Caso Real Multipropiedad · Remanso Natural](https://www.remansonatural.cl): Ecosistema web inmobiliario en Chile desarrollado por AustralDrone SpA.
+- [Caso Real Portal Inmobiliario · Alerce Patagón](https://www.alercepatagon.cl): Portal inmobiliario directo en el sur de Chile desarrollado por AustralDrone SpA.
 - [Demo En Vivo MasterPlan 360° Premium + IA](https://austral-360-premium.vercel.app/): Recorrido interactivo completo con filtros y conversor UF/CLP.
 - [Demo En Vivo MasterPlan 360° Básico](https://altobonito-1.vercel.app/): Visualizador interactivo base para loteos.
 
 ## Optional
 
 - [Instagram Oficial @austral.drone](https://instagram.com/austral.drone): Portafolio vertical Reels, FPV y tomas aéreas en el sur de Chile.
-- [WhatsApp Comercial +56 9 8749 1964](https://wa.me/56987491964): Atención directa con piloto certificado DGAC y asesoría de cotización.
-- [Correo Comercial AustralDrone](mailto:info@australdrone.cl): Canal formal para envío de propuestas y cotizaciones en Chile.
+- [WhatsApp Comercial +56 9 8749 1964](https://wa.me/56987491964): Atención directa con equipo comercial y piloto certificado DGAC.
+- [Correo Comercial AustralDrone](mailto:info@australdrone.cl): Canal formal para envío de propuestas y cotizaciones en todo Chile.
