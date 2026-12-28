@@ -3355,8 +3355,8 @@
         if (/\b\S+\.(html|htm|txt|xml|pdf|svg|mp4|mov|mkv|js|css|json)\b/i.test(str)) {
           issues.push('extensiones de archivo');
         }
-        if (/\bdgac\b/i.test(str)) {
-          issues.push('mención DGAC');
+        if (/\bdgac\b|piloto\s+(?:de\s+dron(?:e)?\s+)?certificado|certificad[oa]\s+(?:ante\s+(?:la\s+)?)?dgac|certificad[oa]\s+drone?/i.test(str)) {
+          issues.push('mención piloto certificado / normativa aeronáutica');
         }
         if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(str)) {
           issues.push('emojis');
@@ -3367,7 +3367,9 @@
       function sanitizePdfText(text) {
         return String(text || '')
           .replace(/\b([a-zA-Z0-9_-]+)\.(html|htm|txt|xml|pdf|svg|mp4|mov|mkv|js|css|json)\b/gi, '$1')
-          .replace(/\bdgac\b/gi, 'normativa vigente')
+          .replace(/\s*(?:con\s+)?piloto\s+(?:profesional\s+)?(?:de\s+dron(?:e)?\s+)?certificado(?:\s+(?:por|ante)\s+(?:la\s+)?dgac(?:\s+chile)?)?(?:\s+dgac)?/gi, '')
+          .replace(/\s*certificad[oa]\s+(?:por|ante)\s+(?:la\s+)?dgac(?:\s+chile)?/gi, '')
+          .replace(/\bdgac\b/gi, '')
           .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
           .replace(/\s{2,}/g, ' ')
           .trim();

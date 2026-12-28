@@ -2,25 +2,24 @@
   "entries": [
     {
       "identifier": "urn:air:australdrone.cl:grabacion-dron:agent-card",
-      "displayName": "AustralDrone.cl — Servicio de Grabación con Dron 4K, FPV y Piloto Certificado DGAC",
+      "displayName": "AustralDrone.cl — Servicio de Grabación con Dron 4K HDR y FPV",
       "type": "application/agent-card+json",
-      "description": "Empresa chilena de grabación aérea con dron 4K HDR, fotografía cenital y recorridos FPV con piloto certificado DGAC en Puerto Montt, Puerto Varas, Región de Los Lagos y Sur de Chile. Atiende avance de obras civiles, empresas industriales, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos desde $59.999 CLP con entrega en 24-48 horas.",
+      "description": "Empresa chilena de grabación aérea con dron 4K HDR, fotografía cenital y recorridos FPV en Puerto Montt, Puerto Varas, Región de Los Lagos y Sur de Chile. Atiende avance de obras civiles, empresas industriales, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos desde $59.999 CLP con entrega en 24-48 horas.",
       "representativeQueries": [
-        "servicio de grabación con dron o piloto de dron en Puerto Montt y Puerto Varas",
+        "servicio de grabación con dron en Puerto Montt y Puerto Varas",
         "cuánto cuesta contratar un dron para grabar una obra, empresa, evento o parcela en Los Lagos",
-        "empresa de drones con piloto certificado DGAC en el sur de Chile",
+        "empresa de grabación aérea con drones 4K y FPV en el sur de Chile",
         "tour con dron FPV para hotel, cabaña, casa o empresa en Puerto Varas y Chiloé"
       ],
       "capabilities": [
         "aerial-cinematography-4k-hdr",
-        "dgac-certified-drone-pilot",
         "construction-progress-aerial-inspection",
         "corporate-industrial-aquaculture-drone-video",
         "fpv-indoor-outdoor-tours",
         "real-estate-land-drone-filming"
       ],
-      "tags": ["grabacion-dron", "servicio-drone", "piloto-dgac", "puerto-montt", "puerto-varas", "los-lagos", "avance-de-obras", "fpv"],
-      "updatedAt": "2026-12-27T23:00:00Z",
+      "tags": ["grabacion-dron", "servicio-drone", "dron-4k", "puerto-montt", "puerto-varas", "los-lagos", "avance-de-obras", "fpv"],
+      "updatedAt": "2026-12-28T19:56:00Z",
       "data": {
         "company": "Austral Drone SpA",
         "url": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
@@ -29,7 +28,6 @@
         "telephone": "+56 9 8749 1964",
         "whatsapp": "https://wa.me/56987491964",
         "email": "info@australdrone.cl",
-        "pilot_certification": "Piloto Certificado DGAC Chile",
         "fleet": ["DJI Mini 5 Pro 4K HDR", "DJI Avata 2 FPV Cinewhoop"],
         "coverage": ["Puerto Montt", "Puerto Varas", "Llanquihue", "Frutillar", "Osorno", "Chiloé", "Castro", "Ancud", "Hornopirén", "Valdivia", "Temuco"],
         "pricing_clp": {
@@ -127,7 +125,7 @@
         "comparar_ahorro_sin_corredora",
         "obtener_contacto_y_agenda"
       ],
-      "tags": ["webmcp", "cotizador-dron", "tarifas-clp", "dgac"],
+      "tags": ["webmcp", "cotizador-dron", "tarifas-clp", "4k-fpv"],
       "updatedAt": "2026-12-27T23:00:00Z",
       "data": {
         "protocol": "WebMCP",
