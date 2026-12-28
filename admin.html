@@ -2355,6 +2355,7 @@
       </div>
       <div class="topbar-right">
         <div id="quotes-topbar-right" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button id="btn-toggle-iva" type="button" class="btn-sm" style="font-weight:700; border-color:#059669; color:#047857; background:#ECFDF5;" title="Alternar con 1 clic entre Con IVA (19%) y Sin IVA">✓ Con IVA 19%</button>
           <button id="btn-open-history" type="button" class="btn-sm">Historial (<span id="history-count">0</span>)</button>
           <button id="btn-save-quote" type="button" class="btn-sm">Guardar Cotización</button>
           <button id="btn-copy-wa" type="button" class="btn-sm">Copiar WhatsApp</button>
@@ -2643,10 +2644,11 @@
 
           <div class="grid-2" style="margin-bottom: 10px;">
             <div>
-              <label class="mini-label">Régimen Tributario Documento</label>
+              <label class="mini-label">Régimen Tributario / IVA</label>
               <select id="q-tax-mode" class="select-ctrl mini-input">
                 <option value="afecta">Factura Afecta SII (+IVA 19%)</option>
-                <option value="neto_sin_iva">Valores Netos (Sin línea IVA)</option>
+                <option value="sin_iva">Sin IVA (Valor Directo Cerrado)</option>
+                <option value="neto_sin_iva">Valores Netos (+IVA aparte)</option>
                 <option value="exento">Documento Exento (0% IVA)</option>
               </select>
             </div>
@@ -2701,7 +2703,7 @@
               <div id="kpi-neto" class="kpi-val">$ 0</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-lbl">Total IVA Inc.</div>
+              <div id="kpi-total-lbl" class="kpi-lbl">Total IVA Inc.</div>
               <div id="kpi-total" class="kpi-val">$ 0</div>
             </div>
             <div class="kpi-box">
@@ -2724,6 +2726,7 @@
             <span id="pdf-fit-badge" class="status-chip" style="font-size:11px;">Página 1 / 1 OK</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btn-preview-toggle-iva" type="button" class="btn-sm" style="font-weight:700; padding:4px 10px; font-size:11px; border-color:#059669; color:#047857; background:#ECFDF5;" title="Agregar o quitar 19% de IVA al documento">Quitar IVA (19%)</button>
             <span style="font-size:11px; color:var(--text-muted);">Zoom:</span>
             <select id="preview-zoom" class="select-ctrl mini-input" style="width:auto; padding:4px 8px;">
               <option value="auto" selected>Ajustar</option>
@@ -3558,6 +3561,70 @@
         const ws = STATE.workspace;
         const badge = document.getElementById('storage-badge');
         badge.textContent = ws.storageMode === 'supabase' ? 'Nube Activa' : 'Sesión Activa';
+
+        if (Array.isArray(ws.presets) && !ws.presets.some((p) => p.id === 'chonchi-4-parcelas')) {
+          ws.presets.push({
+            id: 'chonchi-4-parcelas',
+            name: '4 Parcelas Chiloé — Chonchi: Petanes Bajo (3) + Lago Natri (1) + Logística',
+            quote: {
+              number: 'COT-AD-2026-CH004',
+              project: 'Grabación Dron 4K (4 Parcelas · 2 Sectores Chonchi)',
+              contact: 'Equipo Comercial AustralDrone',
+              taxMode: 'afecta',
+              showAcceptBar: true,
+              showBankNote: false,
+              compactMode: 'auto',
+              client: {
+                name: 'Propietario / Proyecto 4 Parcelas Chonchi (Por definir)',
+                address: 'Petanes Bajo (-42.617227, -73.850847) & Lago Natri (-42.831151, -73.788327)',
+                cityRegion: 'Chonchi, Isla Grande de Chiloé, Región de Los Lagos',
+                country: 'Chile',
+                rut: '',
+              },
+              items: [
+                {
+                  code: 'DRON-5K',
+                  title: 'Producción Aérea Dron 4K — 3 Parcelas Sector Petanes Bajo (Chonchi)',
+                  desc: 'Rodaje aéreo 4K HDR en Sector Petanes Bajo, Ruta W-650, Chonchi (GPS -42.617227, -73.850847; tramos hasta 5.000 m² c/u). Incluye 3 videos verticales 4K editados individuales (1 por parcela) con trazado referencial de deslindes, rótulos de superficie/rol/atributos, música licenciada y contacto directo, más 3 fotografías aéreas panorámicas HDR por parcela.',
+                  qty: 3,
+                  unit: 'Serv.',
+                  unitPrice: 59999,
+                  discountPct: 0,
+                  floorEnabled: false,
+                  floorTotal: 0,
+                  tax: 'IVA 19% Vta',
+                  internalCost: 15000,
+                },
+                {
+                  code: 'DRON-5K',
+                  title: 'Producción Aérea Dron 4K — 1 Parcela Sector Lago Natri / Molulco (Chonchi)',
+                  desc: 'Rodaje aéreo 4K HDR en Sector Lago Natri / Molulco, eje Ruta 5 Sur ~23 km al sur de Chonchi (GPS -42.831151, -73.788327; tramo hasta 5.000 m²). Incluye 1 video vertical 4K editado con trazado referencial, rótulos de superficie/rol/conectividad, música licenciada y contacto directo, más 3 fotografías aéreas panorámicas HDR.',
+                  qty: 1,
+                  unit: 'Serv.',
+                  unitPrice: 59999,
+                  discountPct: 0,
+                  floorEnabled: false,
+                  floorTotal: 0,
+                  tax: 'IVA 19% Vta',
+                  internalCost: 15000,
+                },
+                {
+                  code: 'LOGISTICA',
+                  title: 'Logística Operacional y Traslado a Terreno — Chonchi, Chiloé (Todo Incluido)',
+                  desc: '',
+                  qty: 1,
+                  unit: 'Serv.',
+                  unitPrice: 130000,
+                  discountPct: 0,
+                  floorEnabled: false,
+                  floorTotal: 0,
+                  tax: 'IVA 19% Vta',
+                  internalCost: 115000,
+                },
+              ],
+            },
+          });
+        }
 
         // Presets
         const presetSel = document.getElementById('preset-select');
@@ -6264,6 +6331,25 @@ alter table public.australdrone_analytics_events enable row level security;`;
         // KPIs internos
         document.getElementById('kpi-neto').textContent = formatCLP(totals.subtotal);
         document.getElementById('kpi-total').textContent = formatCLP(totals.total);
+        const kpiTotLbl = document.getElementById('kpi-total-lbl');
+        if (kpiTotLbl) kpiTotLbl.textContent = q.taxMode === 'afecta' ? 'Total IVA Inc.' : 'Total Sin IVA';
+        document.getElementById('q-tax-mode').value = q.taxMode || 'afecta';
+
+        const isIvaOn = q.taxMode === 'afecta';
+        const btnTopIva = document.getElementById('btn-toggle-iva');
+        if (btnTopIva) {
+          btnTopIva.textContent = isIvaOn ? '✓ Con IVA 19%' : '○ Sin IVA';
+          btnTopIva.style.borderColor = isIvaOn ? '#059669' : '#D97706';
+          btnTopIva.style.color = isIvaOn ? '#047857' : '#B45309';
+          btnTopIva.style.background = isIvaOn ? '#ECFDF5' : '#FFFBEB';
+        }
+        const btnPrevIva = document.getElementById('btn-preview-toggle-iva');
+        if (btnPrevIva) {
+          btnPrevIva.textContent = isIvaOn ? 'Quitar IVA (19%)' : '+ Agregar IVA (19%)';
+          btnPrevIva.style.borderColor = isIvaOn ? '#D97706' : '#059669';
+          btnPrevIva.style.color = isIvaOn ? '#B45309' : '#047857';
+          btnPrevIva.style.background = isIvaOn ? '#FFFBEB' : '#ECFDF5';
+        }
         document.getElementById('kpi-cost').textContent = formatCLP(totals.estCost);
         const marginEl = document.getElementById('kpi-margin');
         marginEl.textContent = `${formatCLP(totals.margin)} (${Math.round(totals.marginPct)}%)`;
@@ -6298,7 +6384,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
           for (const item of q.items) {
             const tr = document.createElement('tr');
             const imp = computeLineImport(item);
-            const taxLabel = q.taxMode === 'exento' ? 'Exento' : q.taxMode === 'neto_sin_iva' ? 'Neto' : (item.tax || 'IVA 19% Vta');
+            const taxLabel = q.taxMode === 'exento' ? 'Exento' : q.taxMode === 'sin_iva' ? 'Sin IVA' : q.taxMode === 'neto_sin_iva' ? 'Neto' : (item.tax || 'IVA 19% Vta');
 
             tr.innerHTML = `
               <td>
@@ -6317,7 +6403,15 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
         // Totales ERP
         const totTable = document.getElementById('p-totals-table');
-        if (q.taxMode === 'exento') {
+        if (q.taxMode === 'sin_iva') {
+          totTable.innerHTML = `
+            <tr class="row-total">
+              <td class="erp-totals-label">Total</td>
+              <td class="erp-totals-val">${formatCLP(totals.subtotal)}</td>
+            </tr>
+          `;
+          document.getElementById('p-footer-tax-label').textContent = 'Cotización Directa:';
+        } else if (q.taxMode === 'exento') {
           totTable.innerHTML = `
             <tr class="row-total">
               <td class="erp-totals-label">Total Exento</td>
@@ -6364,7 +6458,10 @@ alter table public.australdrone_analytics_events enable row level security;`;
 
         // Condiciones y cajas inferiores
         document.getElementById('p-pay-title').textContent = q.terms.paymentTitle;
-        document.getElementById('p-pay-text').textContent = q.terms.paymentText;
+        document.getElementById('p-pay-text').textContent =
+          q.taxMode === 'sin_iva'
+            ? String(q.terms.paymentText || '').replace(/\s+contra\s+factura\s+sii\b/gi, '')
+            : q.terms.paymentText;
         document.getElementById('p-war-title').textContent = q.terms.warrantyTitle;
         document.getElementById('p-war-text').textContent = q.terms.warrantyText;
 
@@ -6554,6 +6651,21 @@ alter table public.australdrone_analytics_events enable row level security;`;
         bindInput('t-warranty', (v) => (STATE.quote.terms.warrantyText = v));
         bindInput('q-bank-note', (v) => (STATE.quote.bankNote = v));
         bindInput('q-extra-cost', (v) => (STATE.quote.extraCost = Number(v) || 0));
+
+        const toggleIvaMode = () => {
+          STATE.quote.taxMode = STATE.quote.taxMode === 'afecta' ? 'sin_iva' : 'afecta';
+          document.getElementById('q-tax-mode').value = STATE.quote.taxMode;
+          renderAllOutputs();
+          showToast(
+            STATE.quote.taxMode === 'afecta'
+              ? 'IVA 19% agregado a la cotización.'
+              : 'IVA quitado: mostrando valor directo sin IVA.'
+          );
+        };
+        const btnToggleIva = document.getElementById('btn-toggle-iva');
+        if (btnToggleIva) btnToggleIva.addEventListener('click', toggleIvaMode);
+        const btnPrevToggleIva = document.getElementById('btn-preview-toggle-iva');
+        if (btnPrevToggleIva) btnPrevToggleIva.addEventListener('click', toggleIvaMode);
 
         document.getElementById('q-tax-mode').addEventListener('change', (e) => {
           STATE.quote.taxMode = e.target.value;
