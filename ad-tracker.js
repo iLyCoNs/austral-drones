@@ -21,6 +21,7 @@
                 enum: [
                   'sitio_5000m2',
                   'parcela_05_2ha',
+                  'avance_obras_empresa_evento',
                   'campo_2_5ha',
                   'campo_5_20ha',
                   'campo_20_50ha',
@@ -45,8 +46,9 @@
           },
           execute: function (args) {
             var basePrices = {
-              sitio_5000m2: { nombre: 'Sitio o Terreno hasta 5.000 m2', clp: 59999 },
-              parcela_05_2ha: { nombre: 'Pack Parcela 4K (0,5 a 2 ha)', clp: 129999 },
+              sitio_5000m2: { nombre: '1 Video Dron 4K Express (Toma Puntual o Sitio hasta 5.000 m2)', clp: 59999 },
+              parcela_05_2ha: { nombre: 'Pack Parcela / Propiedad 4K (0,5 a 2 ha · 2 Videos + 5 Fotos)', clp: 129999 },
+              avance_obras_empresa_evento: { nombre: 'Media Jornada Dron B2B: Avance de Obras, Empresa, Industria o Evento', clp: 199999 },
               campo_2_5ha: { nombre: 'Campo o Loteo (2 a 5 ha)', clp: 199999 },
               campo_5_20ha: { nombre: 'Campo / Agricola (5 a 20 ha)', clp: 299999 },
               campo_20_50ha: { nombre: 'Campo Extenso (20 a 50 ha)', clp: 449999 },
@@ -116,6 +118,7 @@
               telefono_whatsapp: '+56 9 8749 1964',
               whatsapp_url: 'https://wa.me/56987491964',
               email: 'info@australdrone.cl',
+              servicio_grabacion_dron_url: 'https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html',
               agenda_climatica_url: 'https://australdrone.cl/agenda.html',
               masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
               vender_sin_corredora_url: 'https://australdrone.cl/ai-solutions.html',
@@ -160,6 +163,7 @@
   function normPath(p) {
     var raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
     if (raw === '/index.html') return '/';
+    if (raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
     if (raw === '/ai-solutions') return '/ai-solutions.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';

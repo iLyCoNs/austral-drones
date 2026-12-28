@@ -1,6 +1,8 @@
 {
   "cleanUrls": false,
   "redirects": [
+    { "source": "/servicio-grabacion-dron", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-grabacion-dron-puerto-montt", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
     { "source": "/ai-solutions", "destination": "/ai-solutions.html", "permanent": true },
     { "source": "/masterplan360", "destination": "/masterplan360.html", "permanent": true },
     { "source": "/agenda", "destination": "/agenda.html", "permanent": true },
