@@ -423,10 +423,14 @@
     if (/multipropiedad|300\.000/.test(combined)) return 'WhatsApp · Ecosistema Multipropiedad ($300k+)';
     if (/ahorro de/.test(combined)) return 'WhatsApp · Calculadora de Ahorro';
     if (/masterplan|360/.test(combined)) return 'WhatsApp · Cotizar MasterPlan 360°';
-    if (/caba[ñn]a|hospedaje/.test(combined)) return 'WhatsApp · Dron/FPV Cabañas';
+    if (/avance.*obra|inspecci[oó]n/.test(combined)) return 'WhatsApp · Dron Avance de Obras';
+    if (/corporativo|industrial|empresa/.test(combined)) return 'WhatsApp · Dron Empresas / Industria';
+    if (/evento|comercial|spot/.test(combined)) return 'WhatsApp · Dron Eventos / Publicidad';
+    if (/caba[ñn]a|hospedaje|tour.*fpv/.test(combined)) return 'WhatsApp · Dron/FPV Cabañas & Hoteles';
     if (/corredora|alianza mensual/.test(combined)) return 'WhatsApp · Corredoras / Inmobiliarias';
     if (/terragestion/.test(combined)) return 'WhatsApp · Caso Inmobiliaria';
     if (/video 4k|pantalla completa/.test(combined)) return 'WhatsApp · Video Reel 4K';
+    if (/cotizar.*dron|grabaci[oó]n.*dron/.test(combined)) return 'WhatsApp · Cotizar Grabación Dron';
     if (/parcelas|terreno|pack.*videos/.test(combined)) return 'WhatsApp · Pack Parcelas & Terrenos';
     if (txt && txt.length >= 3) return 'WhatsApp · ' + txt.slice(0, 60);
     return 'WhatsApp · Contacto Directo';
@@ -451,6 +455,19 @@
         emitTrackedEvent('tool_use', { ctaLabel: 'Demo Externo · MasterPlan Premium + IA', ctaTarget: href }, true);
         return;
       }
+    }
+
+    var quoteBtn = e.target && e.target.closest ? e.target.closest('#sendQuoteBtn') : null;
+    if (quoteBtn) {
+      var svcSel = document.getElementById('propValueSelect');
+      var zoneSel = document.getElementById('zoneSelect');
+      var svcTxt = svcSel && svcSel.options && svcSel.selectedIndex >= 0 ? (svcSel.options[svcSel.selectedIndex].text || '').split('—')[0].trim().slice(0, 42) : 'Dron';
+      var zoneTxt = zoneSel && zoneSel.options && zoneSel.selectedIndex >= 0 ? (zoneSel.options[zoneSel.selectedIndex].text || '').split('(')[0].trim().slice(0, 28) : '';
+      emitTrackedEvent('whatsapp_click', {
+        ctaLabel: 'WhatsApp · Cotizador (' + svcTxt + (zoneTxt ? ' · ' + zoneTxt : '') + ')',
+        ctaTarget: 'https://wa.me/56987491964',
+      }, true);
+      return;
     }
 
     var calcBtn = e.target && e.target.closest ? e.target.closest('#calcPresets button') : null;

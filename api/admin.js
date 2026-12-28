@@ -1163,6 +1163,8 @@ function getChileTimeParts(isoStr) {
 function normalizePagePath(p) {
   const raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
   if (raw === '/index.html') return '/';
+  if (raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
+  if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
   if (raw === '/ai-solutions') return '/ai-solutions.html';
   if (raw === '/masterplan360') return '/masterplan360.html';
   if (raw === '/agenda') return '/agenda.html';
