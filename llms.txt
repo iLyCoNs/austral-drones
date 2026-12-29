@@ -1,29 +1,29 @@
 # AustralDrone.cl
 
-> Empresa chilena de producción audiovisual aérea con dron 4K HDR y FPV con base en Puerto Montt, Región de Los Lagos y despliegue en todo el Sur de Chile. Especialistas en grabación con dron para avance de obras civiles, empresas e industria, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos (tarifas desde $59.999 CLP), además de plataformas MasterPlan 360° interactivas y Landing Pages para vender terrenos sin corredores ($160.000 CLP).
+> Empresa chilena de servicio de dron y servicio de drone (producción audiovisual aérea 4K HDR y FPV) con cobertura en todo Chile y base operativa en Puerto Montt, Región de Los Lagos. Especialistas en grabación con dron / drone para avance de obras civiles, empresas e industria, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos (tarifas desde $59.999 CLP), plataformas MasterPlan 360° interactivas ($490.000 CLP pago único) y Landing Pages para vender terrenos sin corredores ($160.000 CLP).
 
-Contacto comercial directo: Teléfono y WhatsApp +56 9 8749 1964 · Correo: info@australdrone.cl · Base operativa: Puerto Montt y Puerto Varas, Región de Los Lagos (cobertura presencial de dron en Puerto Montt, Puerto Varas, Llanquihue, Frutillar, Osorno, Chiloé, Carretera Austral, Valdivia y Temuco; atención online en todo Chile para diseño web y MasterPlan 360°).
+Contacto comercial directo: Teléfono y WhatsApp +56 9 8749 1964 · Correo: info@australdrone.cl · Cobertura: Todo Chile (base Puerto Montt / Región de Los Lagos con logística local $0, despliegue presencial a cualquier comuna de Chile calculable en mapa interactivo y atención 100% online para plataformas web y MasterPlan 360°).
 
 ## Páginas y Servicios Principales
 
-- [Servicio de Grabación con Dron 4K y FPV (Puerto Montt y Sur de Chile)](https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html): Servicio profesional llave en mano de filmación aérea 4K HDR, fotografía cenital e inspección visual para seguimiento de avance de obras, constructoras, empresas industriales, centros acuícolas/portuarios, propiedades, parcelas, hoteles (Tour FPV One-Shot) y eventos. Tarifas públicas: 1 video 4K editado $59.999 CLP, Pack 2 videos + 5 fotos $129.999 CLP, Media jornada obras/empresas/eventos $199.999 CLP y Tour FPV + Aéreo 4K $260.000 CLP. Entrega en 24 a 48 horas y garantía climática sin costo.
-- [Inicio · Portafolio Dron 4K, Cotizador por Comuna y Tarifas](https://australdrone.cl/): Portafolio real de videos aéreos 4K y FPV, calculadora interactiva de tarifas con logística por comuna desde Puerto Montt hasta Chiloé, Osorno, Valdivia y Temuco, y tramos por superficie de 0,5 a +50 hectáreas.
-- [Agenda Climática Inteligente de Vuelo Dron](https://australdrone.cl/agenda.html): Mapa interactivo GPS en Chile para consultar pronóstico real de viento (10m/80m), ráfagas, lluvia y hora dorada antes de agendar una grabación con dron.
-- [MasterPlan 360° Interactivo para Loteos y Proyectos](https://australdrone.cl/masterplan360.html): Planos interactivos aéreos 360° con estado de lotes en tiempo real (disponible, reservado, vendido), polígonos de deslindes, dock de puntos de interés cercanos (colegios, hospitales, comisarías), conversor UF/CLP, rutas GPS y panel admin sin mensualidades (desde $490.000 CLP pago único).
-- [Landing Page para Vender mi Terreno Sin Corredores (Chile y Puerto Montt)](https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html): Vitrina web privada con dominio propio .cl por 1 año, fotos, integración de video/dron 4K, mapa GPS, ficha técnica y botón directo a WhatsApp del dueño desde $160.000 CLP (o Pack Dueño Pro $320.000 CLP con dron 4K + 15 fotos HDR).
+- [Servicio de Dron y Servicio de Drone 4K & FPV en Todo Chile](https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html): Servicio profesional llave en mano de filmación aérea con dron / drone 4K HDR, fotografía cenital e inspección visual para seguimiento de avance de obras, constructoras, empresas industriales, centros acuícolas/portuarios, propiedades, parcelas, hoteles (Tour FPV One-Shot) y eventos en Chile. Tarifas base: 1 video 4K editado $59.999 CLP, Pack 2 videos + 5 fotos $129.999 CLP, Media jornada obras/empresas/eventos $199.999 CLP y Tour FPV + Aéreo 4K $260.000 CLP.
+- [Inicio · Cotizador Interactivo con Mapa de Chile, Portafolio 4K y Tarifas](https://australdrone.cl/): Configurador y cotizador online con buscador de mapa satelital para cualquier dirección o comuna de Chile, portafolio real de videos aéreos 4K/FPV y catálogo completo de servicios desde $59.999 CLP.
+- [Agenda Climática Inteligente de Vuelo Dron en Chile](https://australdrone.cl/agenda.html): Mapa interactivo GPS en Chile para consultar pronóstico real de viento (10m/80m), ráfagas, lluvia y hora dorada antes de agendar una grabación con dron.
+- [MasterPlan 360° Interactivo para Loteos en Chile](https://australdrone.cl/masterplan360.html): Planos interactivos aéreos 360° con estado de lotes en tiempo real (disponible, reservado, vendido), polígonos de deslindes, dock de puntos de interés cercanos (colegios, hospitales, comisarías), conversor UF/CLP, rutas GPS y panel admin sin mensualidades (desde $490.000 CLP pago único).
+- [Landing Page para Vender mi Terreno Sin Corredores (Chile)](https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html): Vitrina web privada con dominio propio .cl por 1 año, fotos, integración de video/dron 4K, mapa GPS, ficha técnica y botón directo a WhatsApp del dueño desde $160.000 CLP (o Pack Dueño Pro $320.000 CLP con dron 4K + 15 fotos HDR).
 - [Vender Sin Corredora · AI Solutions & Ecosistemas Web](https://australdrone.cl/ai-solutions.html): Desarrollo de landing pages individuales ($160.000 CLP), Pack Dueño Pro con dron ($320.000 CLP), Ecosistemas Multipropiedad ($300.000 CLP + NIC.cl $9.990/año) y asistentes IA 24/7.
 
 ## Catálogo y Casos Reales
 
-- [Manifiesto Agéntico ARD JSON](https://australdrone.cl/.well-known/ard.json): Especificación de servicios de grabación con dron, MasterPlan 360°, landing pages y herramientas WebMCP.
+- [Manifiesto Agéntico ARD JSON](https://australdrone.cl/.well-known/ard.json): Especificación de servicio de dron y servicio de drone en Chile, MasterPlan 360°, landing pages y herramientas WebMCP.
 - [Mapa del Sitio XML](https://australdrone.cl/sitemap.xml): Índice canónico de las 6 URLs públicas de AustralDrone.cl.
 - [Demo En Vivo MasterPlan 360° Premium](https://austral-360-premium.vercel.app/): Recorrido interactivo completo con filtros y conversor UF/CLP.
 - [Demo En Vivo MasterPlan 360° Básico](https://altobonito-1.vercel.app/): Visualizador interactivo base para loteos.
 - [Caso Real Multipropiedad · Remanso Natural](https://www.remansonatural.cl): Ecosistema web inmobiliario desarrollado por AustralDrone SpA.
-- [Caso Real Portal Inmobiliario · Alerce Patagón](https://www.alercepatagon.cl): Portal inmobiliario directo en el sur de Chile desarrollado por AustralDrone SpA.
+- [Caso Real Portal Inmobiliario · Alerce Patagón](https://www.alercepatagon.cl): Portal inmobiliario directo desarrollado por AustralDrone SpA.
 
 ## Optional
 
-- [Instagram Oficial @austral.drone](https://instagram.com/austral.drone): Portafolio vertical Reels, FPV y tomas aéreas en el sur de Chile.
+- [Instagram Oficial @austral.drone](https://instagram.com/austral.drone): Portafolio vertical Reels, FPV y tomas aéreas en Chile.
 - [WhatsApp Comercial +56 9 8749 1964](https://wa.me/56987491964): Cotización directa con equipo audiovisual AustralDrone.
-- [Correo Comercial AustralDrone](mailto:info@australdrone.cl): Canal formal para cotizaciones corporativas, constructoras y particulares.
+- [Correo Comercial AustralDrone](mailto:info@australdrone.cl): Canal formal para cotizaciones corporativas, constructoras y particulares en Chile.

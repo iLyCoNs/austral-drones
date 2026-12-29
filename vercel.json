@@ -1,6 +1,12 @@
 {
   "cleanUrls": false,
   "redirects": [
+    { "source": "/servicio-dron", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-drone", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-de-dron", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-de-drone", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-dron-chile", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
+    { "source": "/servicio-drone-chile", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
     { "source": "/servicio-grabacion-dron", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
     { "source": "/servicio-grabacion-dron-puerto-montt", "destination": "/servicio-grabacion-dron-puerto-montt.html", "permanent": true },
     { "source": "/ai-solutions", "destination": "/ai-solutions.html", "permanent": true },

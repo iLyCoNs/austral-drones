@@ -2,38 +2,41 @@
   "entries": [
     {
       "identifier": "urn:air:australdrone.cl:grabacion-dron:agent-card",
-      "displayName": "AustralDrone.cl — Servicio de Grabación con Dron 4K HDR y FPV",
+      "displayName": "AustralDrone.cl — Servicio de Dron y Servicio de Drone 4K HDR & FPV en Chile",
       "type": "application/agent-card+json",
-      "description": "Empresa chilena de grabación aérea con dron 4K HDR, fotografía cenital y recorridos FPV en Puerto Montt, Puerto Varas, Región de Los Lagos y Sur de Chile. Atiende avance de obras civiles, empresas industriales, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos desde $59.999 CLP con entrega en 24-48 horas.",
+      "description": "Empresa chilena que ofrece servicio de dron y servicio de drone 4K HDR, fotografía aérea cenital y recorridos FPV en todo Chile (base Puerto Montt, Región de Los Lagos). Atiende avance de obras civiles, empresas industriales, acuicultura, propiedades, parcelas, cabañas/hoteles y eventos desde $59.999 CLP con cotizador en mapa de Chile y entrega en 24-48 horas.",
       "representativeQueries": [
-        "servicio de grabación con dron en Puerto Montt y Puerto Varas",
-        "cuánto cuesta contratar un dron para grabar una obra, empresa, evento o parcela en Los Lagos",
-        "empresa de grabación aérea con drones 4K y FPV en el sur de Chile",
-        "tour con dron FPV para hotel, cabaña, casa o empresa en Puerto Varas y Chiloé"
+        "servicio de dron o servicio de drone en Chile para empresas, obras o parcelas",
+        "servicio dron y servicio drone precios en Chile",
+        "cuánto cuesta contratar grabación con dron o drone 4K en Puerto Montt, Santiago o regiones",
+        "tour con dron FPV para hotel, cabaña, casa o empresa en Chile"
       ],
       "capabilities": [
+        "servicio-de-dron-chile",
+        "servicio-de-drone-chile",
         "aerial-cinematography-4k-hdr",
         "construction-progress-aerial-inspection",
         "corporate-industrial-aquaculture-drone-video",
-        "fpv-indoor-outdoor-tours",
-        "real-estate-land-drone-filming"
+        "fpv-indoor-outdoor-tours"
       ],
-      "tags": ["grabacion-dron", "servicio-drone", "dron-4k", "puerto-montt", "puerto-varas", "los-lagos", "avance-de-obras", "fpv"],
-      "updatedAt": "2026-12-28T19:56:00Z",
+      "tags": ["servicio-dron", "servicio-drone", "servicio-de-dron", "servicio-de-drone", "chile", "los-lagos", "puerto-montt", "fpv"],
+      "updatedAt": "2026-12-28T23:55:00Z",
       "data": {
         "company": "Austral Drone SpA",
         "url": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
+        "calculator_map_url": "https://australdrone.cl/#cotizador-dron",
         "home_url": "https://australdrone.cl/",
         "agenda_climatica_url": "https://australdrone.cl/agenda.html",
         "telephone": "+56 9 8749 1964",
         "whatsapp": "https://wa.me/56987491964",
         "email": "info@australdrone.cl",
         "fleet": ["DJI Mini 5 Pro 4K HDR", "DJI Avata 2 FPV Cinewhoop"],
-        "coverage": ["Puerto Montt", "Puerto Varas", "Llanquihue", "Frutillar", "Osorno", "Chiloé", "Castro", "Ancud", "Hornopirén", "Valdivia", "Temuco"],
+        "coverage": ["Todo Chile", "Santiago", "Valparaíso", "Concepción", "Temuco", "Valdivia", "Osorno", "Puerto Varas", "Puerto Montt", "Chiloé", "La Serena", "Coyhaique"],
         "pricing_clp": {
           "video_express_4k_1_pieza": 59999,
           "pack_2_videos_4k_mas_5_fotos_hdr": 129999,
           "media_jornada_avance_obras_empresa_evento": 199999,
+          "filmacion_cinematografica_deslindes": 220000,
           "tour_inmersivo_fpv_mas_aereo_4k": 260000,
           "campo_o_planta_5_a_20_ha": 299999,
           "fundo_20_a_50_ha": 449999
@@ -42,24 +45,24 @@
     },
     {
       "identifier": "urn:air:australdrone.cl:agencia:agent-card",
-      "displayName": "AustralDrone.cl — Producción Aérea Dron 4K, MasterPlan 360° y Ecosistemas Web",
+      "displayName": "AustralDrone.cl — Servicio Dron / Drone en Chile, MasterPlan 360° y Landing Pages",
       "type": "application/agent-card+json",
-      "description": "Hub audiovisual y tecnológico en Puerto Montt (Región de Los Lagos) con cobertura en Chile: servicios de grabación con dron 4K/FPV (desde $59.999 CLP), visores interactivos MasterPlan 360° para loteos ($490.000 CLP pago único) y landing pages para vender propiedades sin corredores ($160.000 CLP).",
+      "description": "Hub audiovisual y tecnológico con cobertura en todo Chile y sede en Puerto Montt (Los Lagos): servicio de dron y servicio de drone 4K/FPV (desde $59.999 CLP), visores interactivos MasterPlan 360° para loteos ($490.000 CLP pago único) y landing pages para vender propiedades sin corredores ($160.000 CLP).",
       "representativeQueries": [
-        "cotizar grabación con dron 4K en Puerto Montt, Puerto Varas o Chiloé",
+        "cotizar servicio de dron o servicio de drone en cualquier comuna de Chile",
         "cotizar MasterPlan 360 interactivo para loteo o proyecto inmobiliario en Chile",
         "existe alguna empresa que me haga una landing page para vender mi terreno sin corredores",
         "simular clima y viento para vuelo de dron en Chile"
       ],
       "capabilities": [
         "aerial-cinematography-4k",
+        "chile-interactive-map-quote-calculator",
         "fpv-property-and-corporate-tours",
         "masterplan-360-interactive",
-        "weather-flight-planner",
         "landing-pages-vender-terrenos-sin-corredores"
       ],
-      "tags": ["drone", "puerto-montt", "los-lagos", "chile", "masterplan-360", "landing-page-terreno", "sin-corredores"],
-      "updatedAt": "2026-12-27T23:00:00Z",
+      "tags": ["servicio-dron", "servicio-drone", "chile", "masterplan-360", "landing-page-terreno", "sin-corredores"],
+      "updatedAt": "2026-12-28T23:55:00Z",
       "data": {
         "name": "AustralDrone SpA",
         "url": "https://australdrone.cl/",
@@ -70,7 +73,7 @@
         "sitemap": "https://australdrone.cl/sitemap.xml",
         "pages": {
           "home": "https://australdrone.cl/",
-          "servicio_grabacion_dron": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
+          "servicio_grabacion_dron_chile": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
           "agenda_climatica": "https://australdrone.cl/agenda.html",
           "masterplan_360": "https://australdrone.cl/masterplan360.html",
           "landing_vender_terreno": "https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html",
@@ -96,7 +99,7 @@
         "video-dron-4k-opcional"
       ],
       "tags": ["landing-page", "vender-terreno", "sin-corredores", "puerto-montt", "chile"],
-      "updatedAt": "2026-12-27T23:00:00Z",
+      "updatedAt": "2026-12-28T23:55:00Z",
       "data": {
         "company": "Austral Drone SpA",
         "url": "https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html",
@@ -113,20 +116,20 @@
     },
     {
       "identifier": "urn:air:australdrone.cl:cotizador:webmcp-tools",
-      "displayName": "Herramientas WebMCP AustralDrone (Cotizador Dron & Ahorro)",
+      "displayName": "Herramientas WebMCP AustralDrone (Cotizador Mapa Todo Chile & Ahorro)",
       "type": "application/mcp-server-card+json",
-      "description": "Herramientas interactivas expuestas en cliente vía WebMCP para estimar tarifas de grabación con dron en CLP por rubro/superficie/comuna, calcular ahorro de comisión y obtener contacto directo.",
+      "description": "Herramientas interactivas expuestas en cliente vía WebMCP para calcular tarifas aproximadas en CLP de servicio de dron, servicio de drone, MasterPlan 360° y desarrollo web en cualquier comuna de Chile.",
       "representativeQueries": [
-        "calcular presupuesto de grabación con drone para obra, empresa o parcela en Chile",
-        "consultar tarifas oficiales de grabación aérea 4K y FPV en Puerto Montt"
+        "calcular tarifa aproximada de servicio de dron o servicio de drone en cualquier ciudad de Chile",
+        "consultar precios de MasterPlan 360, grabación aérea 4K/FPV y landing pages en Chile"
       ],
       "capabilities": [
         "cotizar_servicio_drone",
         "comparar_ahorro_sin_corredora",
         "obtener_contacto_y_agenda"
       ],
-      "tags": ["webmcp", "cotizador-dron", "tarifas-clp", "4k-fpv"],
-      "updatedAt": "2026-12-27T23:00:00Z",
+      "tags": ["webmcp", "cotizador-chile", "servicio-dron", "servicio-drone", "tarifas-clp"],
+      "updatedAt": "2026-12-28T23:55:00Z",
       "data": {
         "protocol": "WebMCP",
         "tools": [
@@ -137,11 +140,20 @@
               "parcela_05_2ha": 129999,
               "avance_obras_empresa_evento": 199999,
               "campo_2_5ha": 199999,
+              "filmacion_cinematic_deslindes": 220000,
               "cabana_hotel_fpv": 260000,
               "campo_5_20ha": 299999,
-              "campo_20_50ha": 449999,
-              "campo_mas_50ha": 599999,
-              "masterplan_360_pago_unico": 490000
+              "fundo_20_a_50_ha": 449999,
+              "fundo_mas_50ha": 599999,
+              "landing_sin_corredora": 160000,
+              "ecosistema_multipropiedad": 309990,
+              "pack_dueno_pro": 320000,
+              "pack_maxima_conversion_ia": 480000,
+              "masterplan_360_lite": 180000,
+              "masterplan_360_basico": 490000,
+              "masterplan_360_basico_extenso": 690000,
+              "masterplan_360_premium_ia": 790000,
+              "masterplan_360_premium_extenso": 1190000
             }
           }
         ]

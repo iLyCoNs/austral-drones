@@ -163,7 +163,7 @@
   function normPath(p) {
     var raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
     if (raw === '/index.html') return '/';
-    if (raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
+    if (/^\/servicio-(?:de-)?dron(?:e)?(?:-chile|-puerto-montt)?$/i.test(raw) || raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
     if (raw === '/ai-solutions') return '/ai-solutions.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
@@ -459,6 +459,14 @@
 
     var quoteBtn = e.target && e.target.closest ? e.target.closest('#sendQuoteBtn') : null;
     if (quoteBtn) {
+      var customSummary = quoteBtn.getAttribute('data-quote-summary');
+      if (customSummary) {
+        emitTrackedEvent('whatsapp_click', {
+          ctaLabel: ('WhatsApp · Cotizador (' + customSummary + ')').slice(0, 120),
+          ctaTarget: 'https://wa.me/56987491964',
+        }, true);
+        return;
+      }
       var svcSel = document.getElementById('propValueSelect');
       var zoneSel = document.getElementById('zoneSelect');
       var svcTxt = svcSel && svcSel.options && svcSel.selectedIndex >= 0 ? (svcSel.options[svcSel.selectedIndex].text || '').split('—')[0].trim().slice(0, 42) : 'Dron';
