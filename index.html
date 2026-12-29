@@ -408,6 +408,23 @@
         
         .animate-shimmer-gold { background: linear-gradient(120deg, #B8860B 0%, #8CA3B0 50%, #DCCBAE 100%); -webkit-background-clip: text; background-clip: text; }
 
+        @keyframes qPricePop {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.06); filter: brightness(1.22); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+        .q-price-flash { animation: qPricePop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        @keyframes qPinPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.78); }
+            70% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .q-map-pin-pulse { animation: qPinPulse 2.1s infinite; }
+
+        .leaflet-popup-content-wrapper { border-radius: 14px !important; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28) !important; border: 1px solid rgba(16, 185, 129, 0.35) !important; }
+        .leaflet-popup-content { margin: 10px 13px !important; font-family: 'Inter', sans-serif !important; }
+
         .faq-item { border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
         .faq-question { width: 100%; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; text-align: left; transition: color 0.3s ease; color: var(--text-dark); }
         .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); color: #4B5563; font-size: 0.95rem; line-height: 1.7; }
@@ -1615,61 +1632,191 @@
             </div>
 
             <!-- ======================================================================= -->
-            <!-- CONFIGURADOR & COTIZADOR INTERACTIVO CON MAPA DE TODO CHILE             -->
+            <!-- CONFIGURADOR & COTIZADOR INTERACTIVO CONECTADO AL MAPA DE TODO CHILE    -->
             <!-- ======================================================================= -->
             <div id="cotizador-dron" class="w-full max-w-6xl mx-auto reveal relative z-10 mt-10 scroll-mt-28">
-                <div class="absolute inset-0 bg-gradient-to-tr from-[#8CA3B0]/20 via-emerald-500/5 to-[#DCCBAE]/20 rounded-[2rem] blur-[45px] -z-10"></div>
-                <div class="bg-white border border-gray-200 shadow-[0_25px_70px_rgba(15,23,42,0.09)] rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-[#DCCBAE]/20 to-transparent rounded-bl-full -z-10 pointer-events-none"></div>
-                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-gradient-to-tr from-[#8CA3B0]/20 to-transparent rounded-tr-full -z-10 pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#8CA3B0]/20 via-emerald-500/8 to-[#DCCBAE]/20 rounded-[2rem] blur-[45px] -z-10"></div>
+                <div class="bg-white border border-gray-200 shadow-[0_25px_70px_rgba(15,23,42,0.1)] rounded-[2rem] p-5 sm:p-8 lg:p-10 relative">
+                    <div class="absolute inset-0 rounded-[2rem] overflow-hidden pointer-events-none -z-10">
+                        <div class="absolute top-0 right-0 w-56 h-56 bg-gradient-to-bl from-[#DCCBAE]/20 to-transparent rounded-bl-full"></div>
+                        <div class="absolute bottom-0 left-0 w-44 h-44 bg-gradient-to-tr from-[#8CA3B0]/20 to-transparent rounded-tr-full"></div>
+                    </div>
 
-                    <!-- Encabezado del Configurador -->
-                    <div class="text-center mb-8 max-w-3xl mx-auto">
+                    <!-- Encabezado & Barra de 3 Pasos Interactivos -->
+                    <div class="text-center mb-7 max-w-3xl mx-auto">
                         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-900 font-orbitron text-[9.5px] tracking-[0.22em] font-bold mb-3 uppercase border border-emerald-200">
                             <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                            Configurador &amp; Mapa Todo Chile
+                            Cotizador Interactivo Conectado al Mapa de Chile
                         </span>
                         <h3 class="font-orbitron text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-                            Calcula tu Tarifa Online en Cualquier Punto de Chile
+                            ¿Dónde Quieres Que Hagamos Nuestros Servicios?
                         </h3>
                         <p class="text-xs sm:text-sm text-gray-600 mt-2.5 leading-relaxed">
-                            Elige entre todos nuestros servicios oficiales (<strong>Dron / Drone 4K &amp; FPV, MasterPlan 360°, Web Sin Corredora o Planes Empresas</strong>), personaliza complementos y ubica tu proyecto en el mapa interactivo de Chile para obtener un valor aproximado al instante.
+                            <strong>Paso 1:</strong> Elige tu comuna, dirección o toca el mapa de Chile. <strong>Paso 2:</strong> Elige el servicio que necesitas y verás el <strong>valor aproximado actualizado al instante</strong> en cada tarjeta y en el panel en vivo.
                         </p>
-                    </div>
 
-                    <!-- Selector de 4 Categorías -->
-                    <div class="mb-7">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <span class="font-orbitron font-bold text-[11px] uppercase tracking-wider text-gray-800 flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full bg-gray-900 text-white text-[10px] inline-flex items-center justify-center">1</span>
-                                Categoría y Servicio Principal
-                            </span>
-                            <span class="text-[11px] text-gray-500 hidden sm:inline">Montos reales de nuestro catálogo vigente</span>
-                        </div>
-                        <div id="q-cat-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-gray-100 rounded-2xl border border-gray-200/80" role="tablist" aria-label="Categorías de servicios">
-                            <button type="button" data-cat="dron" role="tab" aria-selected="true" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all bg-gray-900 text-white shadow-sm flex items-center justify-center gap-1.5">
-                                <i data-lucide="video" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                                <span>Dron 4K &amp; FPV</span>
-                            </button>
-                            <button type="button" data-cat="masterplan" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
-                                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
-                                <span>MasterPlan 360°</span>
-                            </button>
-                            <button type="button" data-cat="web" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
-                                <i data-lucide="globe" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
-                                <span>Web Sin Corredora</span>
-                            </button>
-                            <button type="button" data-cat="b2b" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
-                                <i data-lucide="briefcase" class="w-3.5 h-3.5 text-sky-700 shrink-0"></i>
-                                <span>Empresas &amp; Reels</span>
-                            </button>
+                        <!-- Stepper Visual Conectado en Vivo -->
+                        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 text-left">
+                            <a href="#q-step1-map" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emerald-400 transition-colors">
+                                <span class="w-6 h-6 rounded-full bg-[#047857] text-white font-orbitron font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+                                <div class="min-w-0">
+                                    <span class="block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-emerald-900">Ubicación Elegida</span>
+                                    <strong id="q-step1-badge" class="block text-xs text-gray-900 truncate">Puerto Montt (Base Local)</strong>
+                                </div>
+                            </a>
+                            <a href="#q-step2-services" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 transition-colors">
+                                <span class="w-6 h-6 rounded-full bg-gray-900 text-white font-orbitron font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
+                                <div class="min-w-0">
+                                    <span class="block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-gray-500">Servicio Activo</span>
+                                    <strong id="q-step2-badge" class="block text-xs text-gray-900 truncate">Pack 2 Videos 4K + 5 Fotos</strong>
+                                </div>
+                            </a>
+                            <a href="#q-summary-panel" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-gray-900 border border-emerald-400/50 hover:border-emerald-300 transition-colors shadow-sm">
+                                <span class="w-6 h-6 rounded-full bg-emerald-400 text-gray-950 font-orbitron font-black text-[11px] flex items-center justify-center shrink-0">3</span>
+                                <div class="min-w-0">
+                                    <span class="block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-emerald-300">Valor Aproximado</span>
+                                    <strong id="q-step3-badge" class="block text-sm font-orbitron font-extrabold text-white truncate">~$129.999</strong>
+                                </div>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="grid lg:grid-cols-12 gap-8 items-start mb-10">
-                        <!-- COLUMNA IZQUIERDA (7 cols): SERVICIOS + MAPA CHILE + COMPLEMENTOS -->
+                    <!-- =============================================================== -->
+                    <!-- PASO 1 PRIMERO (ANCHO COMPLETO): ELIGE TU LUGAR EN EL MAPA      -->
+                    <!-- =============================================================== -->
+                    <div id="q-step1-map" class="mb-8 rounded-3xl bg-gradient-to-b from-slate-50 to-gray-50/90 border-2 border-emerald-200/80 p-4 sm:p-6 shadow-sm scroll-mt-28">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-xl bg-[#047857] text-white font-orbitron font-extrabold text-xs inline-flex items-center justify-center shadow-sm shrink-0">1</span>
+                                <div>
+                                    <label for="q-loc-search" class="font-orbitron font-extrabold text-xs sm:text-sm uppercase tracking-wider text-gray-900 block">
+                                        ¿Dónde necesitas nuestros servicios? (Mapa de Todo Chile)
+                                    </label>
+                                    <span class="text-[11px] text-gray-600 block">Escribe una comuna, dirección, sector rural, link de Google Maps o haz clic directo sobre el mapa</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="q-btn-sat" class="px-2.5 py-1.5 rounded-lg text-[10px] font-orbitron font-bold bg-gray-900 text-white transition-colors">Satélite</button>
+                                <button type="button" id="q-btn-osm" class="px-2.5 py-1.5 rounded-lg text-[10px] font-orbitron font-bold bg-white text-gray-700 border border-gray-200 hover:bg-gray-100 transition-colors">Mapa</button>
+                                <button type="button" id="q-btn-gps" class="px-2.5 py-1.5 rounded-lg text-[10px] font-orbitron font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center gap-1 shadow-sm">
+                                    <i data-lucide="locate-fixed" class="w-3 h-3"></i> Usar mi GPS
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Buscador Universal de Direcciones / Comunas / Links Maps de Chile -->
+                        <div class="relative mb-3">
+                            <div class="flex gap-2">
+                                <div class="relative flex-1">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-[#047857] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input type="text" id="q-loc-search" autocomplete="off" placeholder="Ej: Puerto Varas, Chonchi, El Tabo, Santiago, Valdivia o pega enlace de Google Maps..." class="w-full bg-white border-2 border-gray-200 focus:border-[#047857] rounded-xl pl-10 pr-3 py-3 text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none shadow-sm transition-colors">
+                                </div>
+                                <button type="button" id="q-btn-search" class="px-5 py-3 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-orbitron font-bold text-[11px] uppercase tracking-wider shrink-0 transition-colors shadow-sm">
+                                    Ubicar
+                                </button>
+                            </div>
+                            <div id="q-search-results" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-2xl divide-y divide-gray-100 max-h-64 overflow-y-auto z-50"></div>
+                        </div>
+
+                        <!-- Accesos rápidos de comunas y regiones de Chile -->
+                        <div class="flex items-center gap-2 flex-wrap mb-3.5">
+                            <span class="text-[10px] font-orbitron font-bold uppercase tracking-wider text-gray-500">Accesos rápidos:</span>
+                            <div id="q-quick-cities" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <!-- Mapa Satelital Interactivo con HUD en Vivo Conectado a los Servicios -->
+                        <div class="relative w-full h-[280px] sm:h-[330px] rounded-2xl overflow-hidden border-2 border-gray-200 bg-slate-900 shadow-inner">
+                            <div id="quote-chile-map" class="w-full h-full z-10"></div>
+
+                            <!-- HUD Flotante Conectado en Vivo sobre el Mapa -->
+                            <div id="q-map-live-hud" class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md z-[400] bg-gray-950/90 backdrop-blur-md border border-emerald-400/50 rounded-2xl px-3.5 py-2.5 text-white shadow-2xl flex items-center justify-between gap-3 pointer-events-auto">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-emerald-300">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                                        <span id="q-hud-loc" class="truncate">Puerto Montt (Base Local)</span>
+                                    </div>
+                                    <div id="q-hud-svc" class="text-[11px] text-gray-200 truncate mt-0.5">Pack 2 Videos 4K + 5 Fotos · $0 traslado</div>
+                                </div>
+                                <div class="text-right shrink-0 pl-2 border-l border-white/15">
+                                    <span class="block text-[8.5px] font-orbitron uppercase tracking-wider text-gray-400">Aprox.</span>
+                                    <strong id="q-map-hud-price" class="font-orbitron font-extrabold text-sm sm:text-base text-emerald-300 block leading-tight">~$129.999</strong>
+                                </div>
+                            </div>
+
+                            <div id="q-map-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white z-20 pointer-events-none transition-opacity duration-300">
+                                <span class="font-orbitron font-bold text-xs tracking-wider uppercase text-emerald-300">Cargando Mapa Satelital de Todo Chile...</span>
+                                <span class="text-[11px] text-gray-300 mt-1">Toca o arrastra el pin sobre tu terreno, obra, empresa o ciudad</span>
+                            </div>
+                        </div>
+
+                        <!-- Barra de Confirmación del Punto Elegido + Botón Directo a Servicios -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-3.5 text-xs items-stretch">
+                            <div class="bg-white px-3.5 py-2.5 rounded-xl border border-gray-200 flex flex-col justify-center">
+                                <span class="text-[9.5px] text-gray-500 uppercase font-orbitron font-bold block">Ubicación Seleccionada</span>
+                                <strong id="q-pin-label" class="text-gray-900 truncate block mt-0.5">Puerto Montt (Base Local)</strong>
+                            </div>
+                            <div class="bg-white px-3.5 py-2.5 rounded-xl border border-gray-200 flex flex-col justify-center">
+                                <span class="text-[9.5px] text-gray-500 uppercase font-orbitron font-bold block">Ruta desde Base PMC</span>
+                                <strong id="q-pin-km" class="text-gray-900 block mt-0.5">Radio Local (~6 km)</strong>
+                            </div>
+                            <div class="bg-white px-3.5 py-2.5 rounded-xl border border-gray-200 flex flex-col justify-center">
+                                <span class="text-[9.5px] text-gray-500 uppercase font-orbitron font-bold block">Logística en Terreno</span>
+                                <strong id="q-pin-fee" class="text-[#047857] font-orbitron block mt-0.5">Incluida ($0)</strong>
+                            </div>
+                            <button type="button" id="q-goto-services" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white font-orbitron font-bold text-[10.5px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm">
+                                <span>Elegir Servicio Abajo</span>
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- =============================================================== -->
+                    <!-- PASO 2 & 3 (IZQUIERDA) + RESULTADO LUMINOSO EN VIVO (DERECHA)   -->
+                    <!-- =============================================================== -->
+                    <div id="q-step2-services" class="grid lg:grid-cols-12 gap-8 items-start mb-8 scroll-mt-28">
+                        <!-- COLUMNA IZQUIERDA (7 cols): CATEGORÍAS, TARJETAS CON PRECIO EN VIVO Y COMPLEMENTOS -->
                         <div class="lg:col-span-7 space-y-6">
-                            <!-- Grid dinámico de tarjetas del servicio activo -->
+                            <!-- Título Dinámico Conectado al Pin Elegido -->
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                    <div class="flex items-center gap-2.5 flex-wrap">
+                                        <span class="w-7 h-7 rounded-xl bg-gray-900 text-white font-orbitron font-extrabold text-xs inline-flex items-center justify-center shrink-0">2</span>
+                                        <h4 class="font-orbitron font-extrabold text-xs sm:text-sm uppercase tracking-wider text-gray-900 flex items-center flex-wrap gap-1.5">
+                                            <span>Elige tu servicio para</span>
+                                            <span id="q-step2-loc-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-[11px] normal-case tracking-normal">Puerto Montt</span>
+                                        </h4>
+                                    </div>
+                                    <span class="text-[11px] text-gray-500">Cada tarjeta ya calcula el aproximado en tu punto</span>
+                                </div>
+
+                                <!-- Selector de 4 Categorías -->
+                                <div id="q-cat-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-gray-100 rounded-2xl border border-gray-200/80" role="tablist" aria-label="Categorías de servicios">
+                                    <button type="button" data-cat="dron" role="tab" aria-selected="true" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all bg-gray-900 text-white shadow-sm flex items-center justify-center gap-1.5">
+                                        <i data-lucide="video" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                                        <span>Dron 4K &amp; FPV</span>
+                                    </button>
+                                    <button type="button" data-cat="masterplan" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                                        <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                                        <span>MasterPlan 360°</span>
+                                    </button>
+                                    <button type="button" data-cat="web" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                                        <i data-lucide="globe" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
+                                        <span>Web Sin Corredora</span>
+                                    </button>
+                                    <button type="button" data-cat="b2b" role="tab" aria-selected="false" class="q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                                        <i data-lucide="briefcase" class="w-3.5 h-3.5 text-sky-700 shrink-0"></i>
+                                        <span>Empresas &amp; Reels</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Banner automático cuando el servicio elegido es 100% Online -->
+                            <div id="q-online-banner" class="hidden px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center gap-2.5">
+                                <i data-lucide="wifi" class="w-4 h-4 text-[#047857] shrink-0"></i>
+                                <span><strong>Servicio 100% Online para Todo Chile:</strong> En <strong id="q-online-loc">tu ubicación</strong> no suma costos de traslado (<strong>$0 logística</strong>).</span>
+                            </div>
+
+                            <!-- Grid dinámico de tarjetas CON PRECIO EN VIVO CONECTADO AL MAPA -->
                             <div id="q-services-grid" class="grid sm:grid-cols-2 gap-3"></div>
 
                             <!-- Barra contextual: Cantidad de unidades / Modalidad captura 360 -->
@@ -1677,12 +1824,12 @@
                                 <div id="q-qty-wrap" class="flex items-center justify-between w-full gap-3">
                                     <div>
                                         <span class="font-orbitron font-bold text-[10.5px] uppercase text-gray-900 block" id="q-qty-title">Cantidad de Parcelas / Unidades</span>
-                                        <span class="text-[11px] text-gray-500" id="q-qty-sub">En una misma jornada y sector</span>
+                                        <span class="text-[11px] text-gray-500" id="q-qty-sub">En una misma jornada y sector (una sola logística)</span>
                                     </div>
                                     <div class="inline-flex items-center bg-white border border-gray-300 rounded-xl overflow-hidden shadow-sm">
-                                        <button type="button" id="q-qty-minus" aria-label="Disminuir cantidad" class="w-8 h-8 flex items-center justify-center text-gray-700 hover:bg-gray-100 font-bold text-sm">−</button>
+                                        <button type="button" id="q-qty-minus" aria-label="Disminuir cantidad" class="w-9 h-9 flex items-center justify-center text-gray-700 hover:bg-gray-100 font-bold text-base">−</button>
                                         <span id="q-qty-val" class="w-9 text-center font-orbitron font-bold text-xs text-gray-900">1</span>
-                                        <button type="button" id="q-qty-plus" aria-label="Aumentar cantidad" class="w-8 h-8 flex items-center justify-center text-gray-700 hover:bg-gray-100 font-bold text-sm">+</button>
+                                        <button type="button" id="q-qty-plus" aria-label="Aumentar cantidad" class="w-9 h-9 flex items-center justify-center text-gray-700 hover:bg-gray-100 font-bold text-base">+</button>
                                     </div>
                                 </div>
 
@@ -1699,76 +1846,12 @@
                                 </div>
                             </div>
 
-                            <!-- PASO 2: BUSCADOR Y MAPA INTERACTIVO TODO CHILE -->
-                            <div class="bg-gray-50/90 border border-gray-200 rounded-3xl p-4 sm:p-5 space-y-3.5">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label for="q-loc-search" class="font-orbitron font-bold text-[11px] uppercase tracking-wider text-gray-800 flex items-center gap-2">
-                                        <span class="w-5 h-5 rounded-full bg-gray-900 text-white text-[10px] inline-flex items-center justify-center">2</span>
-                                        Ubicación del Proyecto en Chile (Mapa y Logística)
-                                    </label>
-                                    <div class="flex items-center gap-1.5">
-                                        <button type="button" id="q-btn-sat" class="px-2.5 py-1 rounded-lg text-[10px] font-orbitron font-bold bg-gray-900 text-white transition-colors">Satélite</button>
-                                        <button type="button" id="q-btn-osm" class="px-2.5 py-1 rounded-lg text-[10px] font-orbitron font-bold bg-white text-gray-700 border border-gray-200 hover:bg-gray-100 transition-colors">Mapa</button>
-                                        <button type="button" id="q-btn-gps" class="px-2.5 py-1 rounded-lg text-[10px] font-orbitron font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1">
-                                            <i data-lucide="locate-fixed" class="w-3 h-3"></i> Mi GPS
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Banner automático cuando el servicio es 100% Online -->
-                                <div id="q-online-banner" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center gap-2.5">
-                                    <i data-lucide="wifi" class="w-4 h-4 text-[#047857] shrink-0"></i>
-                                    <span><strong>Servicio 100% Online para Todo Chile:</strong> No suma gastos de traslado ($0). Puedes marcar igual la ubicación del predio para adjuntarla a tu solicitud.</span>
-                                </div>
-
-                                <!-- Buscador Chile (ArcGIS + Photon + Open-Meteo + GPS / Google Maps Link) -->
-                                <div class="relative">
-                                    <div class="flex gap-2">
-                                        <div class="relative flex-1">
-                                            <input type="text" id="q-loc-search" autocomplete="off" placeholder="Busca comuna, dirección en Chile (ej. El Tabo, Chonchi, Santiago) o pega link Maps..." class="w-full bg-white border border-gray-300 rounded-xl pl-3.5 pr-3 py-2.5 text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#047857]">
-                                        </div>
-                                        <button type="button" id="q-btn-search" class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-orbitron font-bold text-[10.5px] uppercase tracking-wider shrink-0 transition-colors">
-                                            Buscar
-                                        </button>
-                                    </div>
-                                    <div id="q-search-results" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-2xl divide-y divide-gray-100 max-h-60 overflow-y-auto z-40"></div>
-                                </div>
-
-                                <!-- Accesos rápidos por zona de Chile -->
-                                <div id="q-quick-cities" class="flex flex-wrap gap-1.5"></div>
-
-                                <!-- Contenedor Mapa Satelital / Calles (altura fija 250px = 0 CLS) -->
-                                <div class="relative w-full h-[250px] rounded-2xl overflow-hidden border border-gray-300 bg-slate-900">
-                                    <div id="quote-chile-map" class="w-full h-full z-10"></div>
-                                    <div id="q-map-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white z-20 pointer-events-none transition-opacity duration-300">
-                                        <span class="font-orbitron font-bold text-xs tracking-wider uppercase text-emerald-300">Mapa Interactivo Satelital de Chile</span>
-                                        <span class="text-[11px] text-gray-300 mt-1">Toca o arrastra el pin sobre tu terreno, obra o empresa</span>
-                                    </div>
-                                </div>
-
-                                <!-- Barra estado del Pin -->
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
-                                    <div class="bg-white px-3 py-2 rounded-xl border border-gray-200">
-                                        <span class="text-[10px] text-gray-500 uppercase font-orbitron block">Ubicación Pin</span>
-                                        <strong id="q-pin-label" class="text-gray-900 truncate block">Puerto Montt (Base Local)</strong>
-                                    </div>
-                                    <div class="bg-white px-3 py-2 rounded-xl border border-gray-200">
-                                        <span class="text-[10px] text-gray-500 uppercase font-orbitron block">Ruta desde Base PMC</span>
-                                        <strong id="q-pin-km" class="text-gray-900 block">Radio Urbano (~6 km)</strong>
-                                    </div>
-                                    <div class="bg-white px-3 py-2 rounded-xl border border-gray-200">
-                                        <span class="text-[10px] text-gray-500 uppercase font-orbitron block">Logística Aprox.</span>
-                                        <strong id="q-pin-fee" class="text-[#047857] font-orbitron block">Incluida ($0)</strong>
-                                    </div>
-                                </div>
-                            </div>
-
                             <!-- PASO 3: COMPLEMENTOS OPCIONALES -->
                             <div>
                                 <div class="flex items-center justify-between mb-2.5">
                                     <span class="font-orbitron font-bold text-[11px] uppercase tracking-wider text-gray-800 flex items-center gap-2">
-                                        <span class="w-5 h-5 rounded-full bg-gray-900 text-white text-[10px] inline-flex items-center justify-center">3</span>
-                                        Complementos Opcionales (Combinables)
+                                        <span class="w-6 h-6 rounded-lg bg-gray-900 text-white text-[10px] inline-flex items-center justify-center">3</span>
+                                        Complementos Opcionales (Suman al instante)
                                     </span>
                                     <span class="text-[11px] text-gray-500">Opcionales</span>
                                 </div>
@@ -1776,33 +1859,39 @@
                             </div>
                         </div>
 
-                        <!-- COLUMNA DERECHA (5 cols): RESUMEN EJECUTIVO EN VIVO + NOTA VARIABLE -->
-                        <div class="lg:col-span-5 lg:sticky lg:top-28">
-                            <div class="bg-gradient-to-b from-[#111827] via-[#151C2C] to-[#0B0F19] rounded-3xl p-6 sm:p-7 shadow-2xl border border-gray-800 text-white relative overflow-hidden">
-                                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-400 via-[#DCCBAE] to-[#8CA3B0]"></div>
+                        <!-- COLUMNA DERECHA (5 cols): PANEL EJECUTIVO DE RESULTADO INMEDIATO MUY NOTORIO -->
+                        <div id="q-summary-panel" class="lg:col-span-5 lg:sticky lg:top-24 scroll-mt-28">
+                            <div class="bg-gradient-to-b from-[#09131A] via-[#0E1E28] to-[#081016] rounded-3xl p-6 sm:p-7 shadow-[0_24px_65px_rgba(4,120,87,0.28)] border-2 border-emerald-400/60 text-white relative overflow-hidden">
+                                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-400 via-teal-300 to-[#DCCBAE]"></div>
+                                <div class="absolute -top-16 -right-16 w-44 h-44 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
-                                <!-- Cabecera Resumen + Toggle Neto / Con IVA -->
-                                <div class="flex items-center justify-between gap-2 mb-4">
-                                    <span class="text-[10px] text-emerald-300 uppercase tracking-[0.2em] font-orbitron font-bold">Resumen Aproximado</span>
-                                    <div class="inline-flex rounded-full bg-white/10 p-0.5 border border-white/10 text-[10px] font-orbitron font-bold">
+                                <!-- Cabecera Resultado En Vivo + Toggle Neto / Con IVA -->
+                                <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] text-emerald-300 uppercase tracking-[0.18em] font-orbitron font-bold">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        Resultado en Vivo
+                                    </span>
+                                    <div class="inline-flex rounded-full bg-white/10 p-0.5 border border-white/15 text-[10px] font-orbitron font-bold">
                                         <button type="button" id="q-tax-neto" class="px-2.5 py-1 rounded-full bg-white text-gray-900 transition-all">Neto</button>
                                         <button type="button" id="q-tax-iva" class="px-2.5 py-1 rounded-full text-gray-300 hover:text-white transition-all">+IVA 19%</button>
                                     </div>
                                 </div>
 
-                                <!-- Caja Precio Principal -->
-                                <div class="text-center py-5 px-4 bg-white/[0.05] border border-white/10 rounded-2xl">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 font-orbitron font-bold text-[9px] uppercase tracking-widest mb-2">
-                                        Valor Aproximado Referencial
+                                <!-- CAJA HERO DEL VALOR APROXIMADO (ALTO CONTRASTE + DESTELLO ANIMADO) -->
+                                <div id="q-hero-price-box" class="relative z-10 text-center py-5 px-4 bg-gradient-to-br from-emerald-500/20 via-emerald-400/10 to-teal-500/15 border-2 border-emerald-400/55 rounded-2xl shadow-[0_0_38px_rgba(16,185,129,0.22)]">
+                                    <span id="q-hero-loc-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-orbitron font-bold text-[9.5px] uppercase tracking-wider mb-2 max-w-full">
+                                        <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                                        <span id="q-hero-loc-text" class="truncate">Aproximado en Puerto Montt</span>
                                     </span>
-                                    <p id="estimatedBudgetRange" class="text-3xl sm:text-4xl font-extrabold text-white font-orbitron tracking-tight">$129.999</p>
-                                    <p id="q-tax-caption" class="text-[10.5px] text-gray-300 mt-1 font-medium">Valor neto referencial en CLP (sujeto a confirmación)</p>
+                                    <p id="estimatedBudgetRange" aria-live="polite" class="text-4xl sm:text-[42px] font-black text-emerald-300 font-orbitron tracking-tight leading-none my-1 drop-shadow-[0_0_20px_rgba(52,211,153,0.45)]">~$129.999</p>
+                                    <p id="q-hero-svc-name" class="text-xs font-semibold text-white mt-2 truncate">Pack 2 Videos 4K + 5 Fotos</p>
+                                    <p id="q-tax-caption" class="text-[10.5px] text-emerald-100/80 mt-0.5 font-medium">Valor neto aproximado en CLP (sujeto a confirmación)</p>
                                 </div>
 
-                                <!-- Desglose Línea por Línea -->
-                                <div class="mt-5 pt-4 border-t border-white/10 text-xs space-y-2.5">
+                                <!-- Desglose Transparente Línea por Línea -->
+                                <div class="mt-5 pt-4 border-t border-white/10 text-xs space-y-2.5 relative z-10">
                                     <div class="flex justify-between items-start gap-3">
-                                        <span id="qSummaryServiceName" class="text-gray-300 leading-snug">Pack 2 Videos 4K + 5 Fotos (0,5 a 2 ha):</span>
+                                        <span id="qSummaryServiceName" class="text-gray-300 leading-snug">Pack 2 Videos 4K + 5 Fotos:</span>
                                         <span id="baseLabel" class="font-orbitron font-bold text-white shrink-0">$129.999</span>
                                     </div>
                                     <div id="qSummaryAddonsRow" class="hidden justify-between items-start gap-3">
@@ -1810,8 +1899,8 @@
                                         <span id="expressLabel" class="font-orbitron font-bold text-emerald-300 shrink-0">$0</span>
                                     </div>
                                     <div class="flex justify-between items-start gap-3">
-                                        <span id="qSummaryLocName" class="text-gray-300 leading-snug">Logística est. (Puerto Montt):</span>
-                                        <span id="travelLabel" class="font-orbitron font-bold text-[#DCCBAE] shrink-0">$0</span>
+                                        <span id="qSummaryLocName" class="text-gray-300 leading-snug">Logística aprox. (Puerto Montt):</span>
+                                        <span id="travelLabel" class="font-orbitron font-bold text-[#DCCBAE] shrink-0">$0 (Incluida)</span>
                                     </div>
                                     <div id="qSummaryIvaRow" class="hidden justify-between items-center gap-3 pt-2 border-t border-white/10 text-gray-300">
                                         <span>IVA Factura SII (19%):</span>
@@ -1820,13 +1909,13 @@
                                 </div>
 
                                 <!-- Qué incluye el servicio elegido -->
-                                <div class="mt-4 p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-gray-300 leading-relaxed">
-                                    <strong class="text-white font-orbitron text-[10px] uppercase tracking-wider block mb-0.5">Incluye:</strong>
+                                <div class="mt-4 p-3 rounded-xl bg-white/[0.05] border border-white/10 text-[11px] text-gray-200 leading-relaxed relative z-10">
+                                    <strong class="text-emerald-300 font-orbitron text-[10px] uppercase tracking-wider block mb-0.5">Incluye en este servicio:</strong>
                                     <span id="qSummaryDeliverables">2 videos verticales 4K editados con rótulos comerciales y música licenciada + 5 fotografías aéreas panorámicas HDR.</span>
                                 </div>
 
                                 <!-- Aviso explícito de valor aproximado sujeto a confirmación / variable -->
-                                <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-100/95 leading-relaxed flex items-start gap-2.5">
+                                <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-[11px] text-amber-100/95 leading-relaxed flex items-start gap-2.5 relative z-10">
                                     <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
                                     <div>
                                         <strong class="text-amber-200 font-semibold">Presupuesto aproximado sujeto a confirmación:</strong>
@@ -1835,16 +1924,44 @@
                                 </div>
 
                                 <!-- Botones de Acción -->
-                                <button type="button" id="sendQuoteBtn" data-quote-summary="Pack 2 Videos 4K · Puerto Montt" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-[#047857] hover:bg-[#065f46] border border-emerald-400/40 text-white font-bold text-xs font-orbitron uppercase tracking-wider shadow-[0_10px_25px_rgba(4,120,87,0.4)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <button type="button" id="sendQuoteBtn" data-quote-summary="Pack 2 Videos 4K · Puerto Montt" class="relative z-10 mt-5 w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-xs font-orbitron uppercase tracking-wider shadow-[0_12px_30px_rgba(16,185,129,0.45)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                                     <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
                                     <span>Confirmar Cotización por WhatsApp</span>
                                 </button>
 
-                                <a id="quoteAgendaLink" href="agenda.html" class="mt-2.5 w-full text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 font-bold text-[10.5px] font-orbitron uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                                <a id="quoteAgendaLink" href="agenda.html" class="relative z-10 mt-2.5 w-full text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 font-bold text-[10.5px] font-orbitron uppercase tracking-wider transition-all flex items-center justify-center gap-2">
                                     <i data-lucide="cloud-sun" class="w-3.5 h-3.5 text-sky-300"></i>
                                     <span>Ver Clima de Vuelo en este Mismo Pin</span>
                                 </a>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- BARRA FLOTANTE STICKY DE RESULTADO INMEDIATO (SIEMPRE VISIBLE AL INTERACTUAR EN MÓVIL Y DESKTOP) -->
+                    <div id="q-sticky-result-bar" class="sticky bottom-3 z-30 mb-8 rounded-2xl bg-gray-950/95 backdrop-blur-xl border-2 border-emerald-400/75 shadow-[0_14px_40px_rgba(4,120,87,0.4)] px-4 py-3 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 text-[10px] font-orbitron font-bold uppercase tracking-wider text-emerald-300">
+                                    <span id="q-sticky-loc" class="truncate">Puerto Montt (Base Local)</span>
+                                    <span class="text-white/40">•</span>
+                                    <span id="q-sticky-mode" class="text-amber-200 shrink-0">$0 traslado</span>
+                                </div>
+                                <div id="q-sticky-svc" class="text-xs sm:text-sm font-semibold text-white truncate">Pack 2 Videos 4K + 5 Fotos</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto">
+                            <div class="text-right">
+                                <span id="q-sticky-tax-tag" class="block text-[9px] font-orbitron uppercase tracking-wider text-gray-300">Aprox. Neto</span>
+                                <strong id="q-sticky-price" class="font-orbitron font-black text-lg sm:text-2xl text-emerald-300 leading-none block">~$129.999</strong>
+                            </div>
+                            <button type="button" id="q-sticky-scroll-btn" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-orbitron font-bold text-[10px] uppercase tracking-wider border border-white/15 transition-colors">
+                                Desglose
+                            </button>
+                            <button type="button" id="q-sticky-wa-btn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-orbitron font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-md">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>Cotizar</span>
+                            </button>
                         </div>
                     </div>
 
@@ -2219,13 +2336,68 @@
                 return Boolean(svc.onsite);
             }
 
+            let lastShownTotal = 129999;
+            let rollRafId = null;
+
+            function flashElement(el) {
+                if (!el) return;
+                el.classList.remove('q-price-flash');
+                void el.offsetWidth;
+                el.classList.add('q-price-flash');
+            }
+
+            function animateBudgetText(el, fromVal, toVal, prefix, suffix) {
+                if (!el) return;
+                if (rollRafId) cancelAnimationFrame(rollRafId);
+                if (fromVal === toVal) {
+                    el.textContent = `${prefix}${formatCLP(toVal)}${suffix}`;
+                    return;
+                }
+                const start = performance.now();
+                const dur = 340;
+                const step = (now) => {
+                    const t = Math.min(1, (now - start) / dur);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const cur = Math.round(fromVal + (toVal - fromVal) * eased);
+                    el.textContent = `${prefix}${formatCLP(cur)}${suffix}`;
+                    if (t < 1) {
+                        rollRafId = requestAnimationFrame(step);
+                    } else {
+                        el.textContent = `${prefix}${formatCLP(toVal)}${suffix}`;
+                        rollRafId = null;
+                    }
+                };
+                rollRafId = requestAnimationFrame(step);
+            }
+
             function renderCategoryTabs() {
                 document.querySelectorAll('#q-cat-tabs .q-cat-btn').forEach(btn => {
                     const active = btn.dataset.cat === QSTATE.cat;
                     btn.setAttribute('aria-selected', active ? 'true' : 'false');
                     btn.className = active
-                        ? 'q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all bg-gray-900 text-white shadow-sm flex items-center justify-center gap-1.5'
-                        : 'q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/80 flex items-center justify-center gap-1.5';
+                        ? 'q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all bg-gray-900 text-white shadow-sm flex items-center justify-center gap-1.5'
+                        : 'q-cat-btn px-3 py-2.5 rounded-xl font-orbitron font-bold text-[10px] sm:text-[10.5px] uppercase tracking-wider transition-all text-gray-700 hover:bg-white/80 flex items-center justify-center gap-1.5';
+                });
+            }
+
+            function renderQuickCities() {
+                const quickWrap = document.getElementById('q-quick-cities');
+                if (!quickWrap) return;
+                quickWrap.innerHTML = '';
+                CHILE_ZONES.filter(z => z.quick).forEach(z => {
+                    const isCurrent = Math.abs(QSTATE.lat - z.lat) < 0.04 && Math.abs(QSTATE.lon - z.lon) < 0.04;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = isCurrent
+                        ? 'px-3 py-1.5 rounded-full text-[10.5px] font-bold bg-[#047857] text-white border border-[#047857] shadow-sm transition-all'
+                        : 'px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white hover:bg-emerald-50 hover:text-emerald-900 hover:border-emerald-300 text-gray-700 border border-gray-200 transition-all';
+                    b.textContent = z.fee === 0 ? `${z.name} ($0)` : z.name;
+                    b.addEventListener('click', () => {
+                        const inputEl = document.getElementById('q-loc-search');
+                        if (inputEl) inputEl.value = z.label;
+                        applyPinLocation(z.lat, z.lon, z.label, true, 12);
+                    });
+                    quickWrap.appendChild(b);
                 });
             }
 
@@ -2233,21 +2405,42 @@
                 const grid = document.getElementById('q-services-grid');
                 if (!grid) return;
                 const items = SERVICES_CATALOG.filter(s => s.cat === QSTATE.cat);
+                const shortLoc = QSTATE.locLabel.split(',')[0].replace(/\s*\(Base Local\)/i, '').trim().slice(0, 22);
+                const taxMult = QSTATE.withIva ? 1.19 : 1;
+
                 grid.innerHTML = items.map(s => {
                     const active = s.id === QSTATE.serviceId;
-                    const priceStr = (s.isFrom ? 'Desde ' : '') + formatCLP(s.price) + (s.unitSuffix || '');
+                    const svcOnsite = s.onsite === 'mp' ? QSTATE.mpOnsite : Boolean(s.onsite);
+                    const travelForCard = svcOnsite ? QSTATE.logisticsFee : 0;
+                    const cardNeto = s.price + travelForCard;
+                    const cardDisplayVal = Math.round(cardNeto * taxMult);
+                    const prefix = s.isFrom ? 'Desde ' : (travelForCard > 0 ? '~' : '');
+                    const priceStr = prefix + formatCLP(cardDisplayVal) + (s.unitSuffix || '');
+
+                    let subLineHtml;
+                    if (!svcOnsite) {
+                        subLineHtml = `<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">🌐 Online · $0 traslado</span>`;
+                    } else if (travelForCard === 0) {
+                        subLineHtml = `<span class="text-[10px] font-medium text-emerald-700">📍 ${shortLoc} ($0 traslado)</span>`;
+                    } else {
+                        subLineHtml = `<span class="text-[10px] text-gray-600">Base ${formatCLP(s.price)} + Logíst. ~${formatCLP(travelForCard)}</span>`;
+                    }
+
                     return `
-                        <button type="button" data-svc="${s.id}" class="q-svc-card text-left p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-between ${active ? 'border-[#047857] bg-emerald-50/60 shadow-md' : 'border-gray-200 bg-white hover:border-gray-300'}">
+                        <button type="button" data-svc="${s.id}" class="q-svc-card text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between ${active ? 'border-[#047857] bg-emerald-50/80 shadow-[0_10px_25px_rgba(4,120,87,0.14)] ring-1 ring-emerald-500/20' : 'border-gray-200 bg-white hover:border-emerald-300 hover:shadow-sm'}">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
                                     <span class="text-[9.5px] font-orbitron font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${active ? 'bg-[#047857] text-white' : 'bg-gray-100 text-gray-700'}">${s.badge}</span>
-                                    <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${active ? 'border-[#047857] bg-[#047857] text-white' : 'border-gray-300'}">${active ? '✓' : ''}</span>
+                                    <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] font-bold shrink-0 ${active ? 'border-[#047857] bg-[#047857] text-white' : 'border-gray-300'}">${active ? '✓' : ''}</span>
                                 </div>
                                 <div class="font-orbitron font-bold text-xs sm:text-[13px] text-gray-900 leading-snug">${s.title}</div>
                             </div>
-                            <div class="mt-2.5 pt-2 border-t border-gray-100 flex items-baseline justify-between">
-                                <span class="text-[10px] text-gray-500">${s.onsite === false ? 'Online Todo Chile' : 'Servicio en Terreno'}</span>
-                                <span class="font-orbitron font-extrabold text-sm ${active ? 'text-[#047857]' : 'text-gray-900'}">${priceStr}</span>
+                            <div class="mt-3 pt-2.5 border-t ${active ? 'border-emerald-200/80' : 'border-gray-100'} flex items-end justify-between gap-2">
+                                <div class="min-w-0 leading-tight">
+                                    ${subLineHtml}
+                                    <span class="block text-[9.5px] text-gray-400 mt-0.5">${QSTATE.withIva ? 'Aprox. c/IVA en ' + shortLoc : 'Aprox. en ' + shortLoc}</span>
+                                </div>
+                                <span class="font-orbitron font-black text-sm sm:text-base shrink-0 ${active ? 'text-[#047857]' : 'text-gray-900'}">${priceStr}</span>
                             </div>
                         </button>
                     `;
@@ -2259,7 +2452,7 @@
                         const svc = getActiveService();
                         if (!svc.allowQty) QSTATE.qty = 1;
                         renderServicesGrid();
-                        updateConfiguratorUI();
+                        updateConfiguratorUI(true);
                     });
                 });
             }
@@ -2286,14 +2479,71 @@
                         if (QSTATE.addons.has(id)) QSTATE.addons.delete(id);
                         else QSTATE.addons.add(id);
                         renderAddonsGrid();
-                        updateConfiguratorUI();
+                        updateConfiguratorUI(true);
                     });
                 });
             }
 
-            function updateConfiguratorUI() {
+            function syncMapVisuals(svc, isOnsite, effectiveTravel, grandTotal, prefix) {
+                if (!qMap || !window.L) return;
+                const shortLoc = QSTATE.locLabel.split(',')[0].slice(0, 30);
+                const totalStr = `${prefix}${formatCLP(grandTotal)}${svc.unitSuffix || ''}`;
+                const logStr = !isOnsite
+                    ? 'Modalidad 100% Online ($0 traslado)'
+                    : (effectiveTravel === 0 ? 'Radio Base Puerto Montt ($0 traslado)' : `~${QSTATE.roadKm} km · Logística aprox. +${formatCLP(effectiveTravel)}`);
+
+                const popupHtml = `
+                    <div style="min-width:190px;max-width:240px;">
+                        <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#047857;margin-bottom:2px;">📍 ${shortLoc}</div>
+                        <div style="font-size:11.5px;font-weight:700;color:#111827;line-height:1.25;">${svc.title}</div>
+                        <div style="font-size:10px;color:#4b5563;margin:3px 0 6px;">${logStr}</div>
+                        <div style="display:flex;align-items:baseline;justify-content:space-between;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:4px 8px;">
+                            <span style="font-size:9.5px;font-weight:700;color:#065f46;text-transform:uppercase;">Aprox. ${QSTATE.withIva ? 'c/IVA' : 'Neto'}</span>
+                            <strong style="font-size:13px;font-weight:900;color:#047857;">${totalStr}</strong>
+                        </div>
+                    </div>
+                `;
+                if (qMarker) {
+                    if (qMarker.getPopup()) qMarker.setPopupContent(popupHtml);
+                    else qMarker.bindPopup(popupHtml, { autoPan: false, offset: [0, -10] });
+                }
+
+                // Route line from Base PMC -> Pin (or local $0 coverage ring)
+                if (qRouteLine) { qMap.removeLayer(qRouteLine); qRouteLine = null; }
+                if (qBaseMarker) { qMap.removeLayer(qBaseMarker); qBaseMarker = null; }
+                if (qLocalRing) { qMap.removeLayer(qLocalRing); qLocalRing = null; }
+
+                const distFromPmc = haversineKm(BASE_PMC.lat, BASE_PMC.lon, QSTATE.lat, QSTATE.lon);
+                if (distFromPmc <= 13) {
+                    qLocalRing = L.circle([BASE_PMC.lat, BASE_PMC.lon], {
+                        radius: 11500,
+                        color: '#10b981',
+                        weight: 2,
+                        dashArray: '6 6',
+                        fillColor: '#10b981',
+                        fillOpacity: 0.12
+                    }).addTo(qMap);
+                } else {
+                    qRouteLine = L.polyline([[BASE_PMC.lat, BASE_PMC.lon], [QSTATE.lat, QSTATE.lon]], {
+                        color: isOnsite ? '#10b981' : '#8b5cf6',
+                        weight: 3,
+                        opacity: 0.9,
+                        dashArray: '8 8'
+                    }).addTo(qMap);
+                    const baseIcon = L.divIcon({
+                        className: '',
+                        html: '<div style="width:14px;height:14px;border-radius:9999px;background:#111827;border:2.5px solid #10b981;box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>',
+                        iconSize: [14, 14],
+                        iconAnchor: [7, 7]
+                    });
+                    qBaseMarker = L.marker([BASE_PMC.lat, BASE_PMC.lon], { icon: baseIcon, interactive: false }).addTo(qMap);
+                }
+            }
+
+            function updateConfiguratorUI(animateFlash) {
                 const svc = getActiveService();
                 const isOnsite = requiresOnsiteVisit(svc);
+                const shortLoc = QSTATE.locLabel.split(',')[0].replace(/\s*\(Base Local\)/i, '').trim().slice(0, 30);
 
                 // Context bar visibility
                 const ctxBar = document.getElementById('q-context-bar');
@@ -2319,11 +2569,15 @@
                     ctxBar.classList.toggle('hidden', !svc.allowQty && svc.onsite !== 'mp');
                 }
 
-                // Online banner
+                // Online banner & Step 2 dynamic location pill
                 const onlineBanner = document.getElementById('q-online-banner');
                 if (onlineBanner) onlineBanner.classList.toggle('hidden', isOnsite);
+                const onlineLocEl = document.getElementById('q-online-loc');
+                if (onlineLocEl) onlineLocEl.textContent = QSTATE.locLabel;
+                const step2LocPill = document.getElementById('q-step2-loc-pill');
+                if (step2LocPill) step2LocPill.textContent = shortLoc;
 
-                // Pin bar
+                // Pin confirmation strip
                 document.getElementById('q-pin-label').textContent = QSTATE.locLabel;
                 document.getElementById('q-pin-km').textContent = QSTATE.roadKm <= 14 ? `Radio Local (~${QSTATE.roadKm} km)` : `~${QSTATE.roadKm} km en ruta`;
                 const effectiveTravel = isOnsite ? QSTATE.logisticsFee : 0;
@@ -2350,10 +2604,26 @@
                 const subtotalNeto = baseTotal + addonsTotal + effectiveTravel;
                 const ivaAmount = QSTATE.withIva ? Math.round(subtotalNeto * 0.19) : 0;
                 const grandTotal = subtotalNeto + ivaAmount;
-
-                // Update Summary DOM
                 const prefix = svc.isFrom ? 'Desde ' : '~';
-                document.getElementById('estimatedBudgetRange').textContent = `${prefix}${formatCLP(grandTotal)}${svc.unitSuffix || ''}`;
+                const totalFormatted = `${prefix}${formatCLP(grandTotal)}${svc.unitSuffix || ''}`;
+
+                // Update Executive Hero Summary DOM (with animated roll + glow flash)
+                const budgetEl = document.getElementById('estimatedBudgetRange');
+                if (animateFlash) {
+                    animateBudgetText(budgetEl, lastShownTotal, grandTotal, prefix, svc.unitSuffix || '');
+                    flashElement(document.getElementById('q-hero-price-box'));
+                    flashElement(document.getElementById('q-sticky-price'));
+                    flashElement(document.getElementById('q-map-hud-price'));
+                } else if (budgetEl) {
+                    budgetEl.textContent = totalFormatted;
+                }
+                lastShownTotal = grandTotal;
+
+                const heroLocText = document.getElementById('q-hero-loc-text');
+                if (heroLocText) heroLocText.textContent = `Aproximado en ${shortLoc}`;
+                const heroSvcName = document.getElementById('q-hero-svc-name');
+                if (heroSvcName) heroSvcName.textContent = `${svc.title}${QSTATE.qty > 1 ? ' (×' + QSTATE.qty + ')' : ''}`;
+
                 document.getElementById('q-tax-caption').textContent = QSTATE.withIva
                     ? 'Valor aproximado con IVA 19% incluido (sujeto a confirmación)'
                     : 'Valor neto aproximado en CLP (sujeto a confirmación)';
@@ -2372,7 +2642,6 @@
                     addonsRow.classList.remove('flex');
                 }
 
-                const shortLoc = QSTATE.locLabel.split(',')[0].slice(0, 32);
                 document.getElementById('qSummaryLocName').textContent = isOnsite
                     ? `Logística aprox. (${shortLoc}):`
                     : `Modalidad Online (${shortLoc}):`;
@@ -2390,6 +2659,35 @@
 
                 document.getElementById('qSummaryDeliverables').textContent = svc.desc;
 
+                // Update Top 3-Step Stepper Badges
+                const s1 = document.getElementById('q-step1-badge');
+                const s2 = document.getElementById('q-step2-badge');
+                const s3 = document.getElementById('q-step3-badge');
+                if (s1) s1.textContent = QSTATE.locLabel;
+                if (s2) s2.textContent = `${svc.title}${QSTATE.qty > 1 ? ' ×' + QSTATE.qty : ''}`;
+                if (s3) s3.textContent = totalFormatted;
+
+                // Update Live Map HUD Overlay
+                const hudLoc = document.getElementById('q-hud-loc');
+                const hudSvc = document.getElementById('q-hud-svc');
+                const hudPrice = document.getElementById('q-map-hud-price');
+                const modeLabel = !isOnsite ? '🌐 100% Online ($0)' : (effectiveTravel === 0 ? '$0 traslado' : `+${formatCLP(effectiveTravel)} logística`);
+                if (hudLoc) hudLoc.textContent = QSTATE.locLabel;
+                if (hudSvc) hudSvc.textContent = `${svc.title} · ${modeLabel}`;
+                if (hudPrice) hudPrice.textContent = totalFormatted;
+
+                // Update Sticky Floating Live Result Bar
+                const stLoc = document.getElementById('q-sticky-loc');
+                const stMode = document.getElementById('q-sticky-mode');
+                const stSvc = document.getElementById('q-sticky-svc');
+                const stTax = document.getElementById('q-sticky-tax-tag');
+                const stPrice = document.getElementById('q-sticky-price');
+                if (stLoc) stLoc.textContent = shortLoc;
+                if (stMode) stMode.textContent = modeLabel;
+                if (stSvc) stSvc.textContent = `${svc.title}${QSTATE.qty > 1 ? ' (×' + QSTATE.qty + ')' : ''}`;
+                if (stTax) stTax.textContent = QSTATE.withIva ? 'Aprox. c/IVA' : 'Aprox. Neto';
+                if (stPrice) stPrice.textContent = totalFormatted;
+
                 // Toggle buttons visual state
                 const btnNeto = document.getElementById('q-tax-neto');
                 const btnIva = document.getElementById('q-tax-iva');
@@ -2397,6 +2695,9 @@
                     btnNeto.className = !QSTATE.withIva ? 'px-2.5 py-1 rounded-full bg-white text-gray-900 transition-all' : 'px-2.5 py-1 rounded-full text-gray-300 hover:text-white transition-all';
                     btnIva.className = QSTATE.withIva ? 'px-2.5 py-1 rounded-full bg-emerald-400 text-gray-950 transition-all' : 'px-2.5 py-1 rounded-full text-gray-300 hover:text-white transition-all';
                 }
+
+                // Sync Map Route Line + Pin Popup
+                syncMapVisuals(svc, isOnsite, effectiveTravel, grandTotal, prefix);
 
                 // Sync Analytics attribute + Agenda Clima pin deep-link
                 const sendBtn = document.getElementById('sendQuoteBtn');
@@ -2409,26 +2710,17 @@
                 }
             }
 
-            // Quick Cities Pills (Todo Chile)
-            const quickWrap = document.getElementById('q-quick-cities');
-            if (quickWrap) {
-                CHILE_ZONES.filter(z => z.quick).forEach(z => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white hover:bg-emerald-50 hover:text-emerald-900 text-gray-700 border border-gray-200 transition-colors';
-                    b.textContent = z.name;
-                    b.addEventListener('click', () => applyPinLocation(z.lat, z.lon, z.label, true, 12));
-                    quickWrap.appendChild(b);
-                });
-            }
-
             // Lazy Leaflet Map Hydration (0 blocking on initial page load = 100/100 PageSpeed)
             let qMap = null;
             let qMarker = null;
+            let qBaseMarker = null;
+            let qRouteLine = null;
+            let qLocalRing = null;
             let qSatLayer = null;
             let qSatLabels = null;
             let qOsmLayer = null;
             let leafletLoading = false;
+            let revGeoAbort = null;
 
             function ensureLeafletAndInitMap(cb) {
                 if (qMap) { if (cb) cb(); return; }
@@ -2475,9 +2767,9 @@
 
                 const pinIcon = L.divIcon({
                     className: '',
-                    html: '<div style="width:26px;height:26px;border-radius:9999px;background:#047857;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:9999px;background:#fff;"></div></div>',
-                    iconSize: [26, 26],
-                    iconAnchor: [13, 13]
+                    html: '<div class="q-map-pin-pulse" style="width:28px;height:28px;border-radius:9999px;background:#047857;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;border-radius:9999px;background:#34d399;"></div></div>',
+                    iconSize: [28, 28],
+                    iconAnchor: [14, 14]
                 });
                 qMarker = L.marker([QSTATE.lat, QSTATE.lon], { draggable: true, icon: pinIcon }).addTo(qMap);
 
@@ -2489,7 +2781,27 @@
 
                 const ph = document.getElementById('q-map-placeholder');
                 if (ph) ph.style.opacity = '0';
+                updateConfiguratorUI(false);
                 setTimeout(() => { if (qMap) qMap.invalidateSize(); }, 200);
+            }
+
+            async function reverseGeocodeChilePoint(lat, lon) {
+                try {
+                    if (revGeoAbort) revGeoAbort.abort();
+                    revGeoAbort = new AbortController();
+                    const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?location=${lon},${lat}&langCode=es&f=json`;
+                    const r = await fetch(url, { signal: revGeoAbort.signal });
+                    const data = await r.json();
+                    const addr = data?.address;
+                    if (!addr) return;
+                    const parts = [addr.Neighborhood || addr.City || addr.Subregion, addr.Region].filter(Boolean);
+                    const resolved = [...new Set(parts)].join(', ');
+                    if (resolved && Math.abs(QSTATE.lat - lat) < 0.0005 && Math.abs(QSTATE.lon - lon) < 0.0005) {
+                        QSTATE.locLabel = resolved;
+                        renderServicesGrid();
+                        updateConfiguratorUI(false);
+                    }
+                } catch (_) {}
             }
 
             function applyPinLocation(lat, lon, customLabel, pan, zoom) {
@@ -2500,12 +2812,19 @@
                 QSTATE.logisticsFee = log.fee;
                 QSTATE.locLabel = customLabel || log.near || `Pin en Chile (${QSTATE.lat.toFixed(3)}, ${QSTATE.lon.toFixed(3)})`;
 
-                updateConfiguratorUI();
+                renderQuickCities();
+                renderServicesGrid();
+                updateConfiguratorUI(true);
 
                 ensureLeafletAndInitMap(() => {
                     if (qMarker) qMarker.setLatLng([QSTATE.lat, QSTATE.lon]);
                     if (pan && qMap) qMap.setView([QSTATE.lat, QSTATE.lon], zoom || 12);
+                    if (qMarker && qMarker.getPopup()) qMarker.openPopup();
                 });
+
+                if (!customLabel) {
+                    reverseGeocodeChilePoint(QSTATE.lat, QSTATE.lon);
+                }
             }
 
             // Observe #cotizador-dron to hydrate map smoothly before user reaches it
@@ -2713,7 +3032,14 @@
                 }
             });
 
-            // Category Tabs, Quantity, MP toggle, IVA toggle & WhatsApp CTA bindings
+            // Category Tabs, Quantity, MP toggle, IVA toggle, Scroll & WhatsApp CTA bindings
+            document.getElementById('q-goto-services')?.addEventListener('click', () => {
+                document.getElementById('q-step2-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            document.getElementById('q-sticky-scroll-btn')?.addEventListener('click', () => {
+                document.getElementById('q-summary-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
             document.querySelectorAll('#q-cat-tabs .q-cat-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     QSTATE.cat = btn.dataset.cat;
@@ -2722,30 +3048,33 @@
                     QSTATE.qty = 1;
                     renderCategoryTabs();
                     renderServicesGrid();
-                    updateConfiguratorUI();
+                    updateConfiguratorUI(true);
                 });
             });
 
             document.getElementById('q-qty-minus')?.addEventListener('click', () => {
-                if (QSTATE.qty > 1) { QSTATE.qty -= 1; updateConfiguratorUI(); }
+                if (QSTATE.qty > 1) { QSTATE.qty -= 1; updateConfiguratorUI(true); }
             });
             document.getElementById('q-qty-plus')?.addEventListener('click', () => {
-                if (QSTATE.qty < 12) { QSTATE.qty += 1; updateConfiguratorUI(); }
+                if (QSTATE.qty < 12) { QSTATE.qty += 1; updateConfiguratorUI(true); }
             });
             document.getElementById('q-mp-onsite')?.addEventListener('change', (e) => {
                 QSTATE.mpOnsite = e.target.checked;
-                updateConfiguratorUI();
+                renderServicesGrid();
+                updateConfiguratorUI(true);
             });
             document.getElementById('q-tax-neto')?.addEventListener('click', () => {
                 QSTATE.withIva = false;
-                updateConfiguratorUI();
+                renderServicesGrid();
+                updateConfiguratorUI(true);
             });
             document.getElementById('q-tax-iva')?.addEventListener('click', () => {
                 QSTATE.withIva = true;
-                updateConfiguratorUI();
+                renderServicesGrid();
+                updateConfiguratorUI(true);
             });
 
-            document.getElementById('sendQuoteBtn')?.addEventListener('click', () => {
+            function openQuoteWhatsApp() {
                 const svc = getActiveService();
                 const isOnsite = requiresOnsiteVisit(svc);
                 const addonList = ADDONS_CATALOG.filter(a => QSTATE.addons.has(a.id)).map(a => `${a.title} (+${formatCLP(a.price)})`);
@@ -2754,25 +3083,29 @@
                 const mapsUrl = `https://www.google.com/maps?q=${QSTATE.lat},${QSTATE.lon}`;
 
                 const msg = [
-                    `Hola Austral Drone! Calculé un presupuesto aproximado en el configurador web y quiero confirmar disponibilidad:`,
+                    `Hola Austral Drone! Calculé un presupuesto aproximado en el mapa cotizador y quiero confirmar disponibilidad:`,
                     ``,
+                    `• Ubicación elegida: ${QSTATE.locLabel} (${isOnsite ? 'Logística aprox. ' + travelText : 'Modalidad Online $0'})`,
+                    `• Pin Mapa: ${mapsUrl}`,
                     `• Servicio: ${svc.title}${QSTATE.qty > 1 ? ' (Cantidad: ' + QSTATE.qty + ')' : ''}`,
                     svc.onsite === 'mp' ? `• Captura aérea 360° en terreno: ${QSTATE.mpOnsite ? 'Sí, requerida' : 'No, envío material propio (100% online)'}` : null,
                     addonList.length ? `• Complementos: ${addonList.join(', ')}` : null,
-                    `• Ubicación: ${QSTATE.locLabel} (${isOnsite ? 'Logística aprox. ' + travelText : 'Modalidad Online $0'})`,
-                    `• Pin Mapa: ${mapsUrl}`,
                     `• Valor Aproximado (${QSTATE.withIva ? 'Con IVA 19%' : 'Neto'}): ${totalText} (sujeto a confirmación)`,
                     ``,
                     `¿Me podrían confirmar el valor final y fechas disponibles?`
                 ].filter(Boolean).join('\n');
 
                 window.open(`https://wa.me/56987491964?text=${encodeURIComponent(msg)}`, '_blank');
-            });
+            }
 
+            document.getElementById('sendQuoteBtn')?.addEventListener('click', openQuoteWhatsApp);
+            document.getElementById('q-sticky-wa-btn')?.addEventListener('click', openQuoteWhatsApp);
+
+            renderQuickCities();
             renderCategoryTabs();
             renderServicesGrid();
             renderAddonsGrid();
-            updateConfiguratorUI();
+            updateConfiguratorUI(false);
         })();
 
         // ROI
