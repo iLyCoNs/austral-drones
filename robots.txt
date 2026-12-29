@@ -1,15 +1,27 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Allow: /.well-known/ard.json
 Allow: /.well-known/ai-catalog.json
+Disallow: /admin.html
 Disallow: /admin-cotizador.html
+Disallow: /cotizacion-*.html
+Disallow: /propuesta-*.html
 Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin.html
+Disallow: /cotizacion-*.html
+Disallow: /propuesta-*.html
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin.html
+Disallow: /cotizacion-*.html
+Disallow: /propuesta-*.html
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /

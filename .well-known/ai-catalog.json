@@ -2,15 +2,17 @@
   "entries": [
     {
       "identifier": "urn:air:australdrone.cl:agencia:agent-card",
-      "displayName": "AustralDrone.cl — Dron 4K, MasterPlan 360° y Venta Sin Corredora",
+      "displayName": "AustralDrone.cl — Servicio de Dron 4K, Avance de Obras, MasterPlan 360° y Venta Sin Corredora",
       "type": "application/agent-card+json",
-      "description": "Agencia chilena de grabación aérea 4K/FPV, MasterPlan 360° interactivos para loteos y venta directa sin corredora en Puerto Montt, Los Lagos y todo Chile.",
+      "description": "Empresa chilena con base operativa en Puerto Montt (Región de Los Lagos) y cobertura en todo Chile: grabación con dron 4K HDR y FPV (desde $59.999 CLP), seguimiento corporativo de avance de obras e industria/acuicultura (desde $199.999 CLP con factura SII), planos interactivos MasterPlan 360° para loteos ($490.000 CLP pago único) y Landing Pages .cl para vender propiedades sin corredora ($160.000 CLP).",
       "representativeQueries": [
-        "cuánto cuesta grabar con drone una parcela en Puerto Montt o Los Lagos",
-        "cómo vender una propiedad o parcela sin corredora en Chile",
-        "cotizar MasterPlan 360 interactivo para loteo inmobiliario"
+        "servicio de dron o grabación con dron en Puerto Montt, Puerto Varas, Osorno, Chiloé y Chile",
+        "seguimiento de avance de obras con dron para constructoras, industria y acuicultura en Chile",
+        "masterplan 360 y planos interactivos para venta de loteos y parcelas en Chile",
+        "cómo vender sin corredor o vender sin corredora de propiedades en Chile",
+        "empresa que haga una landing page .cl para vender terreno o casa sin corredores"
       ],
-      "updatedAt": "2026-12-11T21:00:00Z",
+      "updatedAt": "2026-12-29T23:30:00Z",
       "url": "https://australdrone.cl/.well-known/ard.json"
     }
   ]
