@@ -76,6 +76,7 @@
           "servicio_grabacion_dron_chile": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
           "agenda_climatica": "https://australdrone.cl/agenda.html",
           "masterplan_360": "https://australdrone.cl/masterplan360.html",
+          "guia_como_vender_sin_corredor_chile": "https://australdrone.cl/como-vender-sin-corredor-chile.html",
           "landing_vender_terreno": "https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html",
           "vender_sin_corredora": "https://australdrone.cl/ai-solutions.html"
         }
@@ -87,9 +88,10 @@
       "type": "application/agent-card+json",
       "description": "Servicio de creación de vitrina web privada (landing page inmobiliaria) con dominio .cl por 1 año, fotos, integración de video/dron 4K, mapa GPS, ficha técnica y botón directo a WhatsApp para vender terrenos y parcelas sin comisión de corredores.",
       "representativeQueries": [
+        "como vender sin corredor o vender sin corredora de propiedades en Chile",
         "empresa que haga una landing page para vender mi terreno sin corredores en Puerto Montt o Chile",
-        "diseño de landing page inmobiliaria para vender parcela directo dueño en Chile",
-        "cuánto cuesta una página web para vender terreno sin corredora en Chile"
+        "diseño de landing page inmobiliaria para vender parcela o casa directo dueño en Chile",
+        "cuánto cuesta una página web para vender propiedad sin corredora en Chile"
       ],
       "capabilities": [
         "landing-page-terreno-sin-corredores",
@@ -103,6 +105,7 @@
       "data": {
         "company": "Austral Drone SpA",
         "url": "https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html",
+        "guia_paso_a_paso_url": "https://australdrone.cl/como-vender-sin-corredor-chile.html",
         "ai_solutions_url": "https://australdrone.cl/ai-solutions.html",
         "telephone": "+56 9 8749 1964",
         "whatsapp": "https://wa.me/56987491964",
