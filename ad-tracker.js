@@ -99,7 +99,7 @@
               comision_corredora_referencial_clp: comisionTipica,
               ahorro_neto_con_pack_dueno_pro_clp: Math.max(0, comisionTipica - packPro),
               ahorro_neto_con_landing_base_clp: Math.max(0, comisionTipica - landingBase),
-              url_planes: 'https://australdrone.cl/ai-solutions.html#planes',
+              url_planes: 'https://australdrone.cl/vender-sin-corredora.html#precios',
             };
             return { content: [{ type: 'text', text: JSON.stringify(out) }] };
           },
@@ -121,7 +121,8 @@
               servicio_grabacion_dron_url: 'https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html',
               agenda_climatica_url: 'https://australdrone.cl/agenda.html',
               masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
-              vender_sin_corredora_url: 'https://australdrone.cl/ai-solutions.html',
+              vender_sin_corredora_url: 'https://australdrone.cl/vender-sin-corredora.html',
+              guia_como_vender_sin_corredor_url: 'https://australdrone.cl/como-vender-sin-corredor-chile.html',
               landing_vender_terreno_url: 'https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html',
             };
             return { content: [{ type: 'text', text: JSON.stringify(out) }] };
@@ -164,7 +165,7 @@
     var raw = String(p || '/').split('?')[0].split('#')[0].trim() || '/';
     if (raw === '/index.html') return '/';
     if (/^\/servicio-(?:de-)?dron(?:e)?(?:-chile|-puerto-montt)?$/i.test(raw) || raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
-    if (raw === '/ai-solutions') return '/ai-solutions.html';
+    if (raw === '/vender-sin-corredora' || raw === '/ai-solutions' || raw === '/ai-solutions.html') return '/vender-sin-corredora.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
     if (raw === '/agenda') return '/agenda.html';

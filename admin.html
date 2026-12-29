@@ -2905,7 +2905,9 @@
               <option value="/">/ (Portada Principal)</option>
               <option value="/servicio-grabacion-dron-puerto-montt.html">/servicio-grabacion-dron-puerto-montt.html (Dron 4K)</option>
               <option value="/landing-page-vender-terreno-sin-corredores.html">/landing-page-vender-terreno-sin-corredores.html</option>
-              <option value="/ai-solutions.html">/ai-solutions.html (Sin Corredora)</option>
+              <option value="/vender-sin-corredora.html">/vender-sin-corredora.html (Sin Corredora)</option>
+              <option value="/como-vender-sin-corredor-chile.html">/como-vender-sin-corredor-chile.html (Guía 7 Pasos)</option>
+              <option value="/seguimiento-avance-obras-dron-chile.html">/seguimiento-avance-obras-dron-chile.html (Obras B2B)</option>
               <option value="/masterplan360.html">/masterplan360.html</option>
               <option value="/agenda.html">/agenda.html (Clima)</option>
             </select>
@@ -3064,7 +3066,7 @@
                 <select id="utm-page" class="an-dark-select" style="width:100%;">
                   <option value="https://australdrone.cl/seguimiento-avance-obras-dron-chile.html">Avance de Obras &amp; Industria B2B</option>
                   <option value="https://australdrone.cl/como-vender-sin-corredor-chile.html">Guía Cómo Vender Sin Corredor (Chile)</option>
-                  <option value="https://australdrone.cl/ai-solutions.html">AI Solutions (Vender Sin Corredora)</option>
+                  <option value="https://australdrone.cl/vender-sin-corredora.html">Vender Sin Corredora (Web .cl + SEO)</option>
                   <option value="https://australdrone.cl/landing-page-vender-terreno-sin-corredores.html">Landing Page Vender Terrenos ($160k)</option>
                   <option value="https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html">Servicio Grabación Dron 4K (Chile)</option>
                   <option value="https://australdrone.cl/masterplan360.html">MasterPlan 360° (Loteos)</option>
@@ -3131,7 +3133,9 @@
           <div class="an-tool-controls">
             <select id="an-comp-own-page" class="an-dark-select" title="Página propia a comparar">
               <option value="/">Nuestra Home (/)</option>
-              <option value="/ai-solutions.html">AI Solutions &amp; Webs</option>
+              <option value="/vender-sin-corredora.html">Vender Sin Corredora &amp; Webs</option>
+              <option value="/como-vender-sin-corredor-chile.html">Guía Cómo Vender Sin Corredor</option>
+              <option value="/seguimiento-avance-obras-dron-chile.html">Avance de Obras &amp; Industria B2B</option>
               <option value="/masterplan360.html">MasterPlan 360°</option>
               <option value="/agenda.html">Agenda Clima</option>
             </select>
@@ -3176,9 +3180,11 @@
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
               <select id="an-indexnow-scope" class="an-dark-select" style="flex:1; min-width:190px;">
-                <option value="all">Todas las páginas principales (4 URLs)</option>
+                <option value="all">Todas las páginas principales (8 URLs)</option>
                 <option value="/">Solo Home (https://australdrone.cl/)</option>
-                <option value="/ai-solutions.html">Solo AI Solutions (/ai-solutions.html)</option>
+                <option value="/vender-sin-corredora.html">Solo Vender Sin Corredora (/vender-sin-corredora.html)</option>
+                <option value="/como-vender-sin-corredor-chile.html">Solo Guía Sin Corredor (/como-vender-sin-corredor-chile.html)</option>
+                <option value="/seguimiento-avance-obras-dron-chile.html">Solo Obras B2B (/seguimiento-avance-obras-dron-chile.html)</option>
                 <option value="/masterplan360.html">Solo MasterPlan 360° (/masterplan360.html)</option>
                 <option value="/agenda.html">Solo Agenda Clima (/agenda.html)</option>
               </select>
@@ -5512,7 +5518,7 @@ alter table public.australdrone_analytics_events enable row level security;`;
       }
 
       function updateUtmPreview() {
-        const base = document.getElementById('utm-page')?.value || 'https://australdrone.cl/ai-solutions.html';
+        const base = document.getElementById('utm-page')?.value || 'https://australdrone.cl/vender-sin-corredora.html';
         const ch = (document.getElementById('utm-channel')?.value || 'instagram|reel|reel_parcelas').split('|');
         const campExtra = (document.getElementById('utm-custom-camp')?.value || '').trim().replace(/\s+/g, '_').toLowerCase();
         const termExtra = (document.getElementById('utm-custom-term')?.value || '').trim().replace(/\s+/g, '_').toLowerCase();
