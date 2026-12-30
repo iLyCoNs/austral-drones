@@ -120,6 +120,9 @@
               email: 'info@australdrone.cl',
               servicio_grabacion_dron_url: 'https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html',
               campos_osorno_rio_bueno_url: 'https://australdrone.cl/dron-osorno-rio-bueno-campos.html',
+              valdivia_los_rios_url: 'https://australdrone.cl/dron-valdivia-los-rios-parcelas-campos.html',
+              chiloe_parcelas_campos_url: 'https://australdrone.cl/dron-chiloe-parcelas-campos.html',
+              hornopiren_carretera_austral_url: 'https://australdrone.cl/dron-hornopiren-carretera-austral.html',
               agenda_climatica_url: 'https://australdrone.cl/agenda.html',
               masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
               vender_sin_corredora_url: 'https://australdrone.cl/vender-sin-corredora.html',
@@ -170,6 +173,9 @@
     if (raw === '/como-vender-sin-corredor-chile') return '/como-vender-sin-corredor-chile.html';
     if (raw === '/seguimiento-avance-obras-dron-chile') return '/seguimiento-avance-obras-dron-chile.html';
     if (raw === '/dron-osorno-rio-bueno-campos') return '/dron-osorno-rio-bueno-campos.html';
+    if (raw === '/dron-valdivia-los-rios-parcelas-campos') return '/dron-valdivia-los-rios-parcelas-campos.html';
+    if (raw === '/dron-chiloe-parcelas-campos') return '/dron-chiloe-parcelas-campos.html';
+    if (raw === '/dron-hornopiren-carretera-austral') return '/dron-hornopiren-carretera-austral.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
     if (raw === '/agenda') return '/agenda.html';
@@ -515,10 +521,10 @@
       return;
     }
 
-    var osornoSimBtn = e.target && e.target.closest ? e.target.closest('#osornoZoneGrid button, #osornoSvcGrid button') : null;
+    var osornoSimBtn = e.target && e.target.closest ? e.target.closest('#osornoZoneGrid button, #osornoSvcGrid button, #regionalZoneGrid button, #regionalSvcGrid button') : null;
     if (osornoSimBtn) {
       emitTrackedEvent('tool_use', {
-        ctaLabel: 'Simulador Campos · ' + (osornoSimBtn.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 65),
+        ctaLabel: 'Simulador Regional · ' + (osornoSimBtn.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 65),
         ctaTarget: currentPath + '#simulador-campos',
       }, false);
       return;

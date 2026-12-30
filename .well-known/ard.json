@@ -31,7 +31,7 @@
         "whatsapp": "https://wa.me/56987491964",
         "email": "info@australdrone.cl",
         "fleet": ["DJI Mini 5 Pro 4K HDR", "DJI Avata 2 FPV Cinewhoop"],
-        "coverage": ["Todo Chile", "Santiago", "Valparaíso", "Concepción", "Temuco", "Valdivia", "Río Bueno", "La Unión", "Lago Ranco", "Osorno", "Puyehue", "Purranque", "Puerto Varas", "Puerto Montt", "Chiloé", "La Serena", "Coyhaique"],
+        "coverage": ["Todo Chile", "Santiago", "Valparaíso", "Concepción", "Temuco", "Valdivia", "Niebla", "Mariquina", "Paillaco", "Panguipulli", "Río Bueno", "La Unión", "Lago Ranco", "Osorno", "Puyehue", "Purranque", "Puerto Varas", "Puerto Montt", "Hornopirén", "Hualaihué", "Cochamó", "Río Puelo", "Chaitén", "Chiloé", "Ancud", "Castro", "Dalcahue", "Chonchi", "Quellón", "La Serena", "Coyhaique"],
         "pricing_clp": {
           "video_express_4k_1_pieza": 59999,
           "pack_2_videos_4k_mas_5_fotos_hdr": 129999,
@@ -75,6 +75,9 @@
           "home": "https://australdrone.cl/",
           "servicio_grabacion_dron_chile": "https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html",
           "campos_osorno_rio_bueno_ranco": "https://australdrone.cl/dron-osorno-rio-bueno-campos.html",
+          "valdivia_region_de_los_rios": "https://australdrone.cl/dron-valdivia-los-rios-parcelas-campos.html",
+          "archipielago_de_chiloe": "https://australdrone.cl/dron-chiloe-parcelas-campos.html",
+          "hornopiren_puelo_carretera_austral": "https://australdrone.cl/dron-hornopiren-carretera-austral.html",
           "seguimiento_avance_obras_industria_b2b": "https://australdrone.cl/seguimiento-avance-obras-dron-chile.html",
           "agenda_climatica": "https://australdrone.cl/agenda.html",
           "masterplan_360": "https://australdrone.cl/masterplan360.html",
