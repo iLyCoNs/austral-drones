@@ -1170,6 +1170,8 @@ function normalizePagePath(p) {
   if (raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
   if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
   if (raw === '/vender-sin-corredora' || raw === '/ai-solutions' || raw === '/ai-solutions.html') return '/vender-sin-corredora.html';
+  if (raw === '/como-vender-sin-corredor-chile') return '/como-vender-sin-corredor-chile.html';
+  if (raw === '/seguimiento-avance-obras-dron-chile') return '/seguimiento-avance-obras-dron-chile.html';
   if (raw === '/masterplan360') return '/masterplan360.html';
   if (raw === '/agenda') return '/agenda.html';
   return raw;

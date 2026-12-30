@@ -166,6 +166,8 @@
     if (raw === '/index.html') return '/';
     if (/^\/servicio-(?:de-)?dron(?:e)?(?:-chile|-puerto-montt)?$/i.test(raw) || raw === '/servicio-grabacion-dron' || raw === '/servicio-grabacion-dron-puerto-montt') return '/servicio-grabacion-dron-puerto-montt.html';
     if (raw === '/vender-sin-corredora' || raw === '/ai-solutions' || raw === '/ai-solutions.html') return '/vender-sin-corredora.html';
+    if (raw === '/como-vender-sin-corredor-chile') return '/como-vender-sin-corredor-chile.html';
+    if (raw === '/seguimiento-avance-obras-dron-chile') return '/seguimiento-avance-obras-dron-chile.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
     if (raw === '/agenda') return '/agenda.html';
@@ -458,9 +460,10 @@
       }
     }
 
-    var quoteBtn = e.target && e.target.closest ? e.target.closest('#sendQuoteBtn') : null;
+    var quoteBtn = e.target && e.target.closest ? e.target.closest('#sendQuoteBtn, #q-sticky-wa-btn') : null;
     if (quoteBtn) {
-      var customSummary = quoteBtn.getAttribute('data-quote-summary');
+      var mainSendBtn = document.getElementById('sendQuoteBtn');
+      var customSummary = (mainSendBtn && mainSendBtn.getAttribute('data-quote-summary')) || quoteBtn.getAttribute('data-quote-summary');
       if (customSummary) {
         emitTrackedEvent('whatsapp_click', {
           ctaLabel: ('WhatsApp · Cotizador (' + customSummary + ')').slice(0, 120),
@@ -479,11 +482,33 @@
       return;
     }
 
-    var calcBtn = e.target && e.target.closest ? e.target.closest('#calcPresets button') : null;
+    var calcBtn = e.target && e.target.closest ? e.target.closest('#calcPresets button, .preset-price-btn') : null;
     if (calcBtn) {
       emitTrackedEvent('tool_use', {
         ctaLabel: 'Calculadora Ahorro · ' + (calcBtn.textContent || '').trim(),
-        ctaTarget: currentPath + '#comparativa',
+        ctaTarget: currentPath + '#calculadora',
+      }, false);
+      return;
+    }
+
+    var quoteLocBtn = e.target && e.target.closest ? e.target.closest('#q-btn-search, #q-quick-cities button') : null;
+    if (quoteLocBtn) {
+      var qLocIn = document.getElementById('q-loc-search');
+      var locVal = quoteLocBtn.id === 'q-btn-search'
+        ? (qLocIn && qLocIn.value ? qLocIn.value.trim().slice(0, 60) : 'búsqueda mapa')
+        : (quoteLocBtn.textContent || '').trim().slice(0, 60);
+      emitTrackedEvent('tool_use', {
+        ctaLabel: 'Mapa Cotizador · Lugar: ' + locVal,
+        ctaTarget: currentPath + '#cotizador-dron',
+      }, false);
+      return;
+    }
+
+    var docCheckBtn = e.target && e.target.closest ? e.target.closest('[data-doc]') : null;
+    if (docCheckBtn) {
+      emitTrackedEvent('tool_use', {
+        ctaLabel: 'Checklist Legal CBR/SAG · Documento marcado',
+        ctaTarget: currentPath + '#checklist-cbr',
       }, false);
       return;
     }
