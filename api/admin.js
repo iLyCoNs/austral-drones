@@ -11,6 +11,7 @@ const CLARITY_ID_RE = /^[a-z0-9_-]{6,32}$/i;
 const PUBLIC_SITE_PAGES = [
   { path: '/', url: 'https://australdrone.cl/', expectedGeo: 'CL' },
   { path: '/servicio-grabacion-dron-puerto-montt.html', url: 'https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html', expectedGeo: 'CL' },
+  { path: '/dron-osorno-rio-bueno-campos.html', url: 'https://australdrone.cl/dron-osorno-rio-bueno-campos.html', expectedGeo: 'CL' },
   { path: '/seguimiento-avance-obras-dron-chile.html', url: 'https://australdrone.cl/seguimiento-avance-obras-dron-chile.html', expectedGeo: 'CL' },
   { path: '/masterplan360.html', url: 'https://australdrone.cl/masterplan360.html', expectedGeo: 'CL' },
   { path: '/vender-sin-corredora.html', url: 'https://australdrone.cl/vender-sin-corredora.html', expectedGeo: 'CL' },
@@ -1172,6 +1173,7 @@ function normalizePagePath(p) {
   if (raw === '/vender-sin-corredora' || raw === '/ai-solutions' || raw === '/ai-solutions.html') return '/vender-sin-corredora.html';
   if (raw === '/como-vender-sin-corredor-chile') return '/como-vender-sin-corredor-chile.html';
   if (raw === '/seguimiento-avance-obras-dron-chile') return '/seguimiento-avance-obras-dron-chile.html';
+  if (raw === '/dron-osorno-rio-bueno-campos') return '/dron-osorno-rio-bueno-campos.html';
   if (raw === '/masterplan360') return '/masterplan360.html';
   if (raw === '/agenda') return '/agenda.html';
   return raw;

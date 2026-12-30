@@ -119,6 +119,7 @@
               whatsapp_url: 'https://wa.me/56987491964',
               email: 'info@australdrone.cl',
               servicio_grabacion_dron_url: 'https://australdrone.cl/servicio-grabacion-dron-puerto-montt.html',
+              campos_osorno_rio_bueno_url: 'https://australdrone.cl/dron-osorno-rio-bueno-campos.html',
               agenda_climatica_url: 'https://australdrone.cl/agenda.html',
               masterplan_360_url: 'https://australdrone.cl/masterplan360.html',
               vender_sin_corredora_url: 'https://australdrone.cl/vender-sin-corredora.html',
@@ -168,6 +169,7 @@
     if (raw === '/vender-sin-corredora' || raw === '/ai-solutions' || raw === '/ai-solutions.html') return '/vender-sin-corredora.html';
     if (raw === '/como-vender-sin-corredor-chile') return '/como-vender-sin-corredor-chile.html';
     if (raw === '/seguimiento-avance-obras-dron-chile') return '/seguimiento-avance-obras-dron-chile.html';
+    if (raw === '/dron-osorno-rio-bueno-campos') return '/dron-osorno-rio-bueno-campos.html';
     if (raw === '/landing-page-vender-terreno-sin-corredores') return '/landing-page-vender-terreno-sin-corredores.html';
     if (raw === '/masterplan360') return '/masterplan360.html';
     if (raw === '/agenda') return '/agenda.html';
@@ -509,6 +511,15 @@
       emitTrackedEvent('tool_use', {
         ctaLabel: 'Checklist Legal CBR/SAG · Documento marcado',
         ctaTarget: currentPath + '#checklist-cbr',
+      }, false);
+      return;
+    }
+
+    var osornoSimBtn = e.target && e.target.closest ? e.target.closest('#osornoZoneGrid button, #osornoSvcGrid button') : null;
+    if (osornoSimBtn) {
+      emitTrackedEvent('tool_use', {
+        ctaLabel: 'Simulador Campos · ' + (osornoSimBtn.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 65),
+        ctaTarget: currentPath + '#simulador-campos',
       }, false);
       return;
     }
