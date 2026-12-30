@@ -3630,10 +3630,176 @@
       // ==================== INICIALIZACIÓN UI DEL WORKSPACE ====================
       let uiBound = false;
 
+      function ensureModularDroneAddonsCatalog(ws) {
+        if (!ws) return;
+        if (Array.isArray(ws.categories) && !ws.categories.some((c) => c.id === 'adicionales-dron')) {
+          const dronIdx = ws.categories.findIndex((c) => c.id === 'dron');
+          const newCat = { id: 'adicionales-dron', label: 'Adicionales Grabación' };
+          if (dronIdx !== -1) ws.categories.splice(dronIdx + 1, 0, newCat);
+          else ws.categories.push(newCat);
+        }
+
+        const cleanBaseMap = {
+          'PACK-DUENO-PRO': {
+            defaultDesc: 'Solución llave en mano para venta directa sin comisión de corretaje: Landing Page exclusiva + dominio anual + filmación aérea Dron 4K + 15 fotos terrestres HDR + 1 video vertical RRSS.',
+          },
+          'DRON-5K': {
+            title: 'Producción Aérea Dron 4K — Sitio hasta 5.000 m²',
+            defaultDesc: 'Rodaje aéreo 4K HDR en terreno para superficie de hasta 5.000 m² (0,5 ha). Incluye 1 video vertical 4K con montaje audiovisual base, corrección de color y entrega digital en alta definición.',
+          },
+          'DRON-2HA': {
+            title: 'Producción Aérea Dron 4K — Parcela 0,5 a 2 Hectáreas',
+            defaultDesc: 'Rodaje aéreo 4K HDR en terreno para parcelas de 0,5 a 2 hectáreas destacando topografía, accesos y entorno. Incluye 2 videos verticales 4K con montaje audiovisual base, corrección de color y entrega digital.',
+            badge: '0,5 a 2 Ha',
+          },
+          'DRON-5HA': {
+            defaultDesc: 'Rodaje aéreo 4K HDR en terreno de 2 a 5 hectáreas destacando relieve, accesos, orientación y entorno natural. Incluye 2 videos 4K con montaje base (1 panorámico 16:9 + 1 vertical 9:16) y corrección de color.',
+          },
+          'DRON-10HA': {
+            defaultDesc: 'Cobertura aérea 4K HDR en terreno para campos o loteos de 5 a 10 hectáreas. Incluye 2 videos 4K con montaje audiovisual base (1 panorámico 16:9 + 1 vertical 9:16), corrección de color y entrega digital.',
+          },
+          'DRON-20HA': {
+            defaultDesc: 'Jornada extendida de grabación aérea 4K HDR para campos o loteos de 10 a 20 hectáreas. Incluye 3 videos 4K con montaje audiovisual base (1 panorámico 16:9 + 2 verticales 9:16) y corrección de color.',
+          },
+          'DRON-50HA': {
+            defaultDesc: 'Cobertura aérea exhaustiva 4K HDR para fundos de 20 a 50 hectáreas. Incluye 4 videos 4K con montaje audiovisual base (1 master panorámico 16:9 + 3 cápsulas verticales 9:16) y corrección de color.',
+          },
+          'DRON-50PLUS': {
+            defaultDesc: 'Producción aérea 4K HDR de gran extensión para fundos, estancias o loteos mayores a 50 hectáreas. Incluye 2 videos panorámicos 16:9 + 4 cápsulas verticales 9:16 con montaje base y corrección de color.',
+          },
+          'DRON-CINE': {
+            title: 'Filmación Cinematográfica 4K HDR (Narrativa Publicitaria)',
+            defaultDesc: 'Rodaje aéreo cinematográfico 4K HDR con movimientos de cámara planificados, montaje narrativo de alto impacto y etalonaje de color profesional.',
+          },
+        };
+
+        const addonServices = [
+          {
+            code: 'ADD-DESLINDES',
+            category: 'adicionales-dron',
+            title: 'Trazado Referencial de Deslindes Digitales en Video',
+            defaultDesc: 'Demarcación gráfica animada del perímetro y vértices referenciales de la propiedad sobre las tomas aéreas 4K (según plano, rol o archivo KMZ aportado por el cliente).',
+            unit: 'Parcela',
+            defaultQty: 1,
+            unitPrice: 25000,
+            internalCost: 5000,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Deslindes +$25k',
+          },
+          {
+            code: 'ADD-ROTULOS',
+            category: 'adicionales-dron',
+            title: 'Rótulos de Superficie, Rol y Atributos Comerciales',
+            defaultDesc: 'Integración de rótulos gráficos animados en pantalla con datos clave solicitados por el cliente: superficie (m² / ha), rol propio, factibilidad de agua/luz, accesos y atributos del inmueble.',
+            unit: 'Video',
+            defaultQty: 1,
+            unitPrice: 15000,
+            internalCost: 3000,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Rótulos +$15k',
+          },
+          {
+            code: 'ADD-MUSICA',
+            category: 'adicionales-dron',
+            title: 'Música Licenciada para Uso Comercial y Redes Sociales',
+            defaultDesc: 'Selección, mezcla, sincronización rítmica de edición y licencia de pista musical comercial libre de reclamos de derechos de autor para difusión en redes sociales, portales y web.',
+            unit: 'Video',
+            defaultQty: 1,
+            unitPrice: 10000,
+            internalCost: 2500,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Música +$10k',
+          },
+          {
+            code: 'ADD-CONTACTO',
+            category: 'adicionales-dron',
+            title: 'Cierre Gráfico y Contacto Directo en Pantalla',
+            defaultDesc: 'Diseño e inserción de tarjeta visual y llamado a la acción con teléfono, WhatsApp directo, correo o logotipo del propietario/proyecto en pantalla para captación directa.',
+            unit: 'Video',
+            defaultQty: 1,
+            unitPrice: 10000,
+            internalCost: 2000,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Contacto +$10k',
+          },
+          {
+            code: 'ADD-FOTOS-3HDR',
+            category: 'adicionales-dron',
+            title: 'Set 3 Fotografías Aéreas Panorámicas HDR (por Parcela)',
+            defaultDesc: 'Captura aérea dedicada y revelado digital HDR de 3 fotografías panorámicas en alta resolución (distintas alturas y ángulos) por parcela o sector, listas para portales y ficha comercial.',
+            unit: 'Parcela',
+            defaultQty: 1,
+            unitPrice: 25000,
+            internalCost: 5000,
+            defaultTax: 'IVA 19% Vta',
+            badge: '3 Fotos HDR +$25k',
+          },
+          {
+            code: 'ADD-VOZ-IA',
+            category: 'adicionales-dron',
+            title: 'Locución Comercial / Voz en Off con Inteligencia Artificial',
+            defaultDesc: 'Redacción de guión comercial persuasivo y narración en off generada con Inteligencia Artificial de voz natural y dicción clara, ecualizada y masterizada sobre el video 4K.',
+            unit: 'Video',
+            defaultQty: 1,
+            unitPrice: 25000,
+            internalCost: 5000,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Voz en Off IA +$25k',
+          },
+          {
+            code: 'ADD-SUBTITULOS',
+            category: 'adicionales-dron',
+            title: 'Subtítulos Dinámicos Sincronizados (Complemento Voz en Off)',
+            defaultDesc: 'Transcripción y animación de subtítulos dinámicos sincronizados en pantalla para maximizar retención en reproducciones sin sonido en Instagram Reels, TikTok y Facebook.',
+            unit: 'Video',
+            defaultQty: 1,
+            unitPrice: 15000,
+            internalCost: 3000,
+            defaultTax: 'IVA 19% Vta',
+            badge: 'Subtítulos +$15k',
+          },
+        ];
+
+        if (Array.isArray(ws.catalog)) {
+          for (const it of ws.catalog) {
+            if (cleanBaseMap[it.code]) Object.assign(it, cleanBaseMap[it.code]);
+          }
+          const insertAfterIdx = ws.catalog.map((c) => c.category).lastIndexOf('dron');
+          let offset = 1;
+          for (const add of addonServices) {
+            if (!ws.catalog.some((c) => c.code === add.code)) {
+              if (insertAfterIdx !== -1) {
+                ws.catalog.splice(insertAfterIdx + offset, 0, add);
+                offset += 1;
+              } else {
+                ws.catalog.push(add);
+              }
+            }
+          }
+        }
+      }
+
+      function stripLegacyBundledAddonsFromLine(item) {
+        if (!item || typeof item.desc !== 'string' || !/^DRON-/.test(String(item.code || ''))) return;
+        item.desc = item.desc
+          .replace(/\s*con trazado referencial(?: de deslindes)?,\s*r[óo]tulos de superficie\/rol\/(?:atributos|conectividad),\s*m[úu]sica licenciada y contacto directo,\s*m[áa]s 3 fotograf[íi]as a[ée]reas panor[áa]micas HDR(?:\s*por parcela)?\./i, ' con montaje audiovisual base, corrección de color y entrega digital.')
+          .replace(/^Captura a[ée]rea 4K en terreno \(tramo hasta 5\.000 m²\),\s*1 video vertical editado con t[íi]tulos animados,\s*m[úu]sica en tendencia y datos clave listo para publicaci[óo]n en redes o ficha web\.$/i, 'Rodaje aéreo 4K HDR en terreno para superficie de hasta 5.000 m² (0,5 ha). Incluye 1 video vertical 4K con montaje audiovisual base, corrección de color y entrega digital en alta definición.')
+          .replace(/^Pack completo de 2 videos verticales 4K editados con r[óo]tulos de rol,\s*factibilidad agua\/luz(?:,\s*deslindes)? y m[úu]sica en tendencia m[áa]s 5 fotograf[íi]as a[ée]reas panor[áa]micas en alta resoluci[óo]n(?: listas para integrar en la web y redes)?\.$/i, 'Rodaje aéreo 4K HDR en terreno para parcelas de 0,5 a 2 hectáreas destacando topografía, accesos y entorno. Incluye 2 videos verticales 4K con montaje audiovisual base, corrección de color y entrega digital.');
+      }
+
       function initWorkspaceUI() {
         const ws = STATE.workspace;
+        ensureModularDroneAddonsCatalog(ws);
         const badge = document.getElementById('storage-badge');
         badge.textContent = ws.storageMode === 'supabase' ? 'Nube Activa' : 'Sesión Activa';
+
+        if (Array.isArray(ws.presets)) {
+          for (const pr of ws.presets) {
+            if (pr && pr.quote && Array.isArray(pr.quote.items)) {
+              pr.quote.items.forEach(stripLegacyBundledAddonsFromLine);
+            }
+          }
+        }
 
         if (Array.isArray(ws.presets) && !ws.presets.some((p) => p.id === 'chonchi-4-parcelas')) {
           ws.presets.push({
@@ -3658,7 +3824,7 @@
                 {
                   code: 'DRON-5K',
                   title: 'Producción Aérea Dron 4K — 3 Parcelas Sector Petanes Bajo (Chonchi)',
-                  desc: 'Rodaje aéreo 4K HDR en Sector Petanes Bajo, Ruta W-650, Chonchi (GPS -42.617227, -73.850847; tramos hasta 5.000 m² c/u). Incluye 3 videos verticales 4K editados individuales (1 por parcela) con trazado referencial de deslindes, rótulos de superficie/rol/atributos, música licenciada y contacto directo, más 3 fotografías aéreas panorámicas HDR por parcela.',
+                  desc: 'Rodaje aéreo 4K HDR en Sector Petanes Bajo, Ruta W-650, Chonchi (GPS -42.617227, -73.850847; tramos hasta 5.000 m² c/u). Incluye 3 videos verticales 4K editados individuales (1 por parcela) con montaje audiovisual base, corrección de color y entrega digital.',
                   qty: 3,
                   unit: 'Serv.',
                   unitPrice: 59999,
@@ -3671,7 +3837,7 @@
                 {
                   code: 'DRON-5K',
                   title: 'Producción Aérea Dron 4K — 1 Parcela Sector Lago Natri / Molulco (Chonchi)',
-                  desc: 'Rodaje aéreo 4K HDR en Sector Lago Natri / Molulco, eje Ruta 5 Sur ~23 km al sur de Chonchi (GPS -42.831151, -73.788327; tramo hasta 5.000 m²). Incluye 1 video vertical 4K editado con trazado referencial, rótulos de superficie/rol/conectividad, música licenciada y contacto directo, más 3 fotografías aéreas panorámicas HDR.',
+                  desc: 'Rodaje aéreo 4K HDR en Sector Lago Natri / Molulco, eje Ruta 5 Sur ~23 km al sur de Chonchi (GPS -42.831151, -73.788327; tramo hasta 5.000 m²). Incluye 1 video vertical 4K editado con montaje audiovisual base, corrección de color y entrega digital.',
                   qty: 1,
                   unit: 'Serv.',
                   unitPrice: 59999,
@@ -3717,6 +3883,7 @@
         } catch (_) {}
 
         if (loaded && Array.isArray(loaded.items)) {
+          loaded.items.forEach(stripLegacyBundledAddonsFromLine);
           STATE.quote = loaded;
         } else {
           const lemuyPreset = ws.presets.find((p) => p.id === 'lemuy') || ws.presets[0];
